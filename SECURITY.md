@@ -32,6 +32,12 @@ Trial activation is a security-definer RPC and is one-time per account. Payment 
 
 Because no payment destination is invented, `manual_payment_methods` ships empty. Nothing can be purchased until an administrator publishes a real account using the admin form; the admin payment panel states this explicitly, and the pricing page refuses to render a placeholder account number.
 
+## Learner-written data
+
+Certificates are issued from `quiz_results`, so clients may read their own rows and never write them (`20261226000000`). Answer keys and explanations in `quiz_questions` are not selectable by `anon` or `authenticated`. `tests/takhta-migration.test.mjs` runs every migration on a clean Postgres and attempts both attacks.
+
+`exam_progress` holds self-reported practice. It is private to its owner and must never be used to issue a credential.
+
 ## Dependency audit
 
 The production dependency audit on 9 August 2026 reports zero known vulnerabilities. Keep `npm audit --omit=dev --audit-level=high` in the release gate and review lockfile changes before deployment.
@@ -61,7 +67,7 @@ SUPABASE_URL=<server-side Supabase project URL>
 SUPABASE_ANON_KEY=<server-side public anon key used to validate sessions>
 SUPABASE_SERVICE_ROLE_KEY=<server-only service key>
 PUBLIC_SITE_URL=<canonical HTTPS origin>
-FAHIM_ALLOWED_ORIGINS=<comma-separated production and preview origins>
+TAKHTA_UNLIMITED_ACCESS=<true during launch pricing, false to meter AI use>
 ```
 
 `STRIPE_*` and `PAYMOB_*` credentials are not part of this list because hosted checkout is retired.

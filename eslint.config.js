@@ -8,10 +8,8 @@ export default tseslint.config(
   {
     ignores: [
       'dist',
-      'components/**',
+      'archive/**',
       'src/lib/supabase/functions/**',
-      'src/components/{CTA,Features,Header,Hero,LearningPaths,Testimonials}.tsx',
-      'src/pages/{About,CommunityForum,Contact,Courses,Gamification,Login,MobileApp,Register,StudentDashboard}.tsx',
     ],
   },
   {

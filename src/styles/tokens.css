@@ -1,36 +1,59 @@
-/* Fahim Verified Learning OS — semantic theme, the single source of truth.
-   Imported after index.css so these definitions win. Every colour, shadow,
-   radius and motion token lives here; index.css only declares component-local
-   shorthands. */
+/* Takhta — the single source of truth for colour, type, shape and motion.
+   The palette comes from an Egyptian student's desk: blue ballpoint, the
+   teacher's red pen, the green board, a yellow highlighter, white paper.
+   Red always means "a mistake was marked here". It is never decoration. */
 :root {
-  --background-app: #f6f4ee;
-  --background-surface: #faf8f4;
-  --background-elevated: #efede7;
-  --text-primary: #14213d;
-  --text-secondary: #52627a;
-  --text-muted: #68778d;
-  --border-default: #e1e3e2;
-  --border-strong: #b7c0c9;
-  --brand-primary: #14213d;
-  --brand-secondary: #0f8b83;
-  --ai-accent: #0f8b83;
-  --evidence: #0f8b83;
-  --success: #15803d;
-  --success-surface: #ecfdf3;
-  --success-text: #116432;
-  --success-border: #a6e3bd;
-  --warning: #a65c09;
-  --warning-surface: #fef6e7;
-  --warning-text: #8a4b06;
-  --warning-border: #f2d9a8;
-  --danger: #dc2626;
-  --danger-surface: #fdecec;
-  --danger-text: #b01f1f;
-  --danger-border: #f3b8b8;
-  --info: #1d63d8;
-  --info-surface: #eaf2fe;
-  --info-text: #174fb0;
-  --info-border: #b9d3f8;
+  --background-app: #f5f7fc;
+  --background-surface: #ffffff;
+  --background-elevated: #ebeff9;
+  --text-primary: #141c44;
+  --text-secondary: #4a5478;
+  --text-muted: #5f6a8f;
+  --border-default: #d9e0f1;
+  --border-strong: #a9b5d6;
+  --brand-primary: #2340c7;
+  --brand-secondary: #0e6b52;
+  --ai-accent: #2340c7;
+  --evidence: #0e6b52;
+  --success: #0e6b52;
+  --success-surface: #e7f5ef;
+  --success-text: #0b5742;
+  --success-border: #a9d9c8;
+  --warning: #8a5a00;
+  --warning-surface: #fff6d1;
+  --warning-text: #6f4800;
+  --warning-border: #f0d56a;
+  --danger: #cf2a27;
+  --danger-surface: #fdeceb;
+  --danger-text: #a81f1d;
+  --danger-border: #f2b8b6;
+  --info: #2340c7;
+  --info-surface: #e9edfd;
+  --info-text: #1b339f;
+  --info-border: #b9c5f7;
+  --rule: #dbe4f7;
+  --margin-line: #f0a3a1;
+  --brand-solid: #2340c7;
+  --evidence-solid: #0e6b52;
+  --danger-solid: #b8211e;
+  --warning-solid: #8a5a00;
+  --on-solid: #fff;
+  --highlight: #ffd84d;
+  --band: #141c44;
+  --vermilion: #cf2a27;
+  --saffron: #ffd84d;
+  --dark-lapis: #a9b8ff;
+  --dark-nile: #7fd3b4;
+  --glass: rgb(255 255 255 / 82%);
+  --glass-strong: rgb(255 255 255 / 94%);
+  --glass-border: rgb(169 181 214 / 50%);
+  --glass-highlight: rgb(255 255 255 / 70%);
+  --shadow-sm: 0 1px 2px rgba(20,28,68,.05);
+  --shadow-md: 0 4px 14px rgba(20,28,68,.08);
+  --shadow-lg: 0 10px 28px rgba(20,28,68,.1);
+  --shadow-xl: 0 18px 50px rgba(20,28,68,.14);
+  --shadow-solid: none;
+
   --neutral-surface: var(--background-elevated);
   --neutral-text: var(--text-secondary);
   --neutral-border: var(--border-default);
@@ -44,46 +67,25 @@
   --border: var(--border-default);
   --lapis: var(--brand-primary);
   --nile: var(--evidence);
-  --vermilion: #c56a08;
-  --saffron: #f2b84b;
-  /* Solid fills for surfaces that carry white text. --lapis/--nile/--vermilion
-     deliberately shift to light tints in dark mode, so they cannot sit behind
-     white text; these stay dark enough for AA contrast in both themes. */
-  --brand-solid: #14213d;
-  --evidence-solid: #0f766e;
-  --danger-solid: #b91c1c;
-  --warning-solid: #b45309;
-  --on-solid: #fff;
-  /* Dark-mode tints reused by links/icons that would otherwise lose contrast. */
-  --dark-lapis: #9cc8de;
-  --dark-nile: #69d4c9;
-  --font-brand-ar: "Noto Kufi Arabic", "Cairo", Tahoma, sans-serif;
-  --font-display-ar: "Cairo", "Noto Kufi Arabic", Tahoma, sans-serif;
-  --font-body-ar: "Cairo", Tahoma, sans-serif;
-  --font-display-en: "Cairo", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-body-en: "Cairo", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+  --font-brand-ar: "Alexandria", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-display-ar: "Alexandria", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-body-ar: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-display-en: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body-en: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  /* Ruqʿah: the everyday Egyptian hand. Only for the teacher's own marks. */
+  --font-hand: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
+
   --radius-control: 8px;
   --radius-input: 10px;
-  --radius-button: 1rem;
-  --radius-card: 14px;
-  --radius-panel: 18px;
-  /* Soft shadows for in-product surfaces (panels, cards). Solid hard shadows
-     are reserved by the design system for the primary CTA and hero card only. */
-  --shadow-sm: 0 1px 2px rgba(20,33,61,.03), 0 10px 30px rgba(20,33,61,.055);
-  --shadow-md: 0 4px 12px rgba(20,33,61,.08);
-  --shadow-lg: 0 8px 24px rgba(20,33,61,.12);
-  --shadow-xl: 0 4px 10px rgba(20,33,61,.04), 0 36px 100px rgba(20,33,61,.14);
-  --shadow-solid: 3px 3px 0 #f2b84b;
-  --band: #14213d;
-  --glass: rgb(255 255 255 / 76%);
-  --glass-strong: rgb(255 255 255 / 90%);
-  --glass-border: rgb(199 205 220 / 55%);
-  --glass-highlight: rgb(255 255 255 / 70%);
-  --motion-fast: 180ms;
+  --radius-button: 10px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --motion-fast: 160ms;
   --sidebar-width: 248px;
   --content-width: 1440px;
   /* Height of the fixed top navigation; sticky content offsets derive from it. */
-  --nav-height: 4.75rem;
+  --nav-height: 4.5rem;
   /* transform-origin has no logical keywords, so mirror it through a variable. */
   --origin-inline-start: left;
   /* Physical inset shadow used as an active-row marker; mirrored for RTL below. */
@@ -97,66 +99,51 @@
   --space-12: 48px;
 }
 :root.dark {
-  --background-app: #07101f;
-  --background-surface: #0d1829;
-  --background-elevated: #152238;
-  --text-primary: #f7f0e4;
-  --text-secondary: #c4cdd7;
-  --text-muted: #a9b4c0;
-  --border-default: #273541;
-  --border-strong: #45596a;
-  --brand-primary: #70d8d1;
-  --brand-secondary: #f2b84b;
-  --ai-accent: #70d8d1;
-  --evidence: #70d8d1;
-  --success: #72d49a;
-  --success-surface: #12291d;
-  --success-text: #8fe2b3;
-  --success-border: #245c3c;
-  --warning: #f2b858;
-  --warning-surface: #2e2415;
-  --warning-text: #f5c878;
-  --warning-border: #5c4620;
-  --danger: #ff8793;
-  --danger-surface: #331a1e;
-  --danger-text: #ffa3ac;
-  --danger-border: #6b2f37;
-  --info: #7cb3ff;
-  --info-surface: #16233b;
-  --info-text: #9cc7ff;
-  --info-border: #2c4772;
-  --neutral-surface: var(--background-elevated);
-  --neutral-text: var(--text-secondary);
-  --neutral-border: var(--border-default);
-  --band: #1a2234;
-  --glass: rgb(18 21 31 / 72%);
-  --glass-strong: rgb(18 21 31 / 88%);
-  --glass-border: rgb(67 75 97 / 42%);
+  --background-app: #0a0f26;
+  --background-surface: #121937;
+  --background-elevated: #1b2448;
+  --text-primary: #f1f4ff;
+  --text-secondary: #bcc6e6;
+  --text-muted: #9ca8cf;
+  --border-default: #2a3560;
+  --border-strong: #4a5890;
+  --brand-primary: #a9b8ff;
+  --brand-secondary: #7fd3b4;
+  --ai-accent: #a9b8ff;
+  --evidence: #7fd3b4;
+  --success: #7fd3b4;
+  --success-surface: #102c2b;
+  --success-text: #9fe0c7;
+  --success-border: #235a50;
+  --warning: #ffd84d;
+  --warning-surface: #2c2814;
+  --warning-text: #ffe380;
+  --warning-border: #5f5420;
+  --danger: #ff8f8b;
+  --danger-surface: #351a2c;
+  --danger-text: #ffaaa7;
+  --danger-border: #6e2f3f;
+  --info: #a9b8ff;
+  --info-surface: #1a2552;
+  --info-text: #c3cdff;
+  --info-border: #3a4a90;
+  --rule: #1e2850;
+  --margin-line: #6e2f3f;
+  --brand-solid: #3654e0;
+  --evidence-solid: #12785d;
+  --danger-solid: #b8211e;
+  --warning-solid: #8a5a00;
+  --band: #0d1330;
+  --vermilion: #ff8f8b;
+  --saffron: #ffd84d;
+  --glass: rgb(18 25 55 / 80%);
+  --glass-strong: rgb(18 25 55 / 94%);
+  --glass-border: rgb(74 88 144 / 45%);
   --glass-highlight: rgb(255 255 255 / 6%);
-  --surface: var(--background-app);
-  --paper: var(--background-app);
-  --panel: var(--background-surface);
-  --soft: var(--background-elevated);
-  --text: var(--text-primary);
-  --ink: var(--text-primary);
-  --muted: var(--text-secondary);
-  --border: var(--border-default);
-  --lapis: var(--brand-primary);
-  --nile: var(--evidence);
-  --vermilion: #f2b84b;
-  --saffron: #f2b84b;
-  --brand-solid: #1b5d7a;
-  --evidence-solid: #0f766e;
-  --danger-solid: #b91c1c;
-  --warning-solid: #b45309;
-  --on-solid: #fff;
-  --dark-lapis: #9cc8de;
-  --dark-nile: #69d4c9;
-  /* Soft shadows lighten in dark mode; the hard CTA shadow stays warm. */
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
-  --shadow-md: 0 4px 12px rgba(0,0,0,.25);
-  --shadow-lg: 0 8px 24px rgba(0,0,0,.3);
-  --shadow-xl: 0 30px 80px rgba(0,0,0,.35);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.25);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.3);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.34);
+  --shadow-xl: 0 24px 60px rgba(0,0,0,.4);
 }
 
 [dir="rtl"] {

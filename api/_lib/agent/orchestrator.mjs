@@ -1,7 +1,7 @@
 /**
- * Fahim Agent — orchestrator (the decision loop).
+ * Takhta Agent — orchestrator (the decision loop).
  *
- * This is what makes Fahim an agent rather than a single-shot tutor: a bounded plan→act→observe
+ * This is what makes Takhta an agent rather than a single-shot tutor: a bounded plan→act→observe
  * loop where a deterministic pedagogy policy enforces the safe learning sequence and the MODEL
  * chooses only when the policy has no unambiguous next action. The orchestrator executes the tool
  * and feeds the observation into the next decision. It works two ways with one executor:
@@ -33,7 +33,7 @@ const POLICY_REASON = Object.freeze({
 });
 
 function decisionSystemPrompt(language) {
-  return `You are the FAHIM Learning Engine, an autonomous tutoring agent. Your goal is to move ONE learner toward demonstrated mastery of a concept, using measured evidence — not to hand over answers.
+  return `You are the TAKHTA Learning Engine, an autonomous tutoring agent. Your goal is to move ONE learner toward demonstrated mastery of a concept, using measured evidence — not to hand over answers.
 
 Operating rules:
 - Work in small steps. Each step, call exactly ONE tool. Never answer the concept directly without a tool.

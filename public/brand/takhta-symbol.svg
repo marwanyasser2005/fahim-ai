@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 80 392 340" role="img" aria-label="Takhta">
+  <circle cx="186" cy="152" r="45" fill="#2340c7"/>
+  <circle cx="326" cy="152" r="45" fill="#cf2a27"/>
+  <path d="M96 232v66c0 47 38 85 85 85h150c47 0 85-38 85-85v-66" fill="none" stroke="#2340c7" stroke-width="58" stroke-linecap="round"/>
+</svg>

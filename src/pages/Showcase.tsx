@@ -33,7 +33,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { Language, Theme } from '@/App';
-import FahimBrand from '@/components/brand/FahimBrand';
+import Brand from '@/components/brand/Brand';
 import { calculateEvidenceScore } from '@/lib/learningEvidence';
 import { showcaseSession } from '@/data/showcaseScenario';
 import '@/styles/showcase-deck.css';
@@ -51,7 +51,7 @@ const copy = (ar: string, en: string): LocalCopy => ({ ar, en });
 
 const chapters = [
   { id: 'story', short: copy('القصة', 'Story'), title: copy('رحلة الفهم', 'Learning story') },
-  { id: 'why', short: copy('لماذا فَهيم؟', 'Why Fahim'), title: copy('محرك إثبات الفهم', 'Proof engine') },
+  { id: 'why', short: copy('لماذا تختة؟', 'Why Takhta'), title: copy('محرك إثبات الفهم', 'Proof engine') },
   { id: 'responsible', short: copy('ذكاء مسؤول', 'Responsible AI'), title: copy('قرار يمكن تفسيره', 'Explainable decisions') },
   { id: 'trust', short: copy('الدليل والثقة', 'Evidence'), title: copy('ثقة قابلة للفحص', 'Inspectable trust') },
   { id: 'product', short: copy('إثبات المنتج', 'Product proof'), title: copy('نموذج يعمل الآن', 'Working prototype') },
@@ -62,7 +62,7 @@ const storySteps = [
     verb: copy('حدّد', 'Define'),
     eyebrow: copy('المصدر والسؤال', 'Source and question'),
     title: copy('ابدأ من مفهوم محدد', 'Start with one clear concept'),
-    body: copy('يربط فَهيم السؤال بمصدر موثوق قبل أن يبدأ الشرح.', 'Fahim anchors the question to a trusted source before teaching begins.'),
+    body: copy('تربط تختة السؤال بمصدر موثوق قبل أن يبدأ الشرح.', 'Takhta anchors the question to a trusted source before teaching begins.'),
     signal: copy('قانون نيوتن الثاني، صفحة 42', 'Newton’s second law, page 42'),
     icon: BookOpenCheck,
   },
@@ -94,7 +94,7 @@ const storySteps = [
     verb: copy('صحّح', 'Correct'),
     eyebrow: copy('إعادة المحاولة', 'Second attempt'),
     title: copy('الطالب يصلح النموذج بنفسه', 'The learner repairs the model'),
-    body: copy('لا يمنح فَهيم الإجابة فقط؛ يطلب تفسيرًا جديدًا يمكن مقارنته بالمحاولة الأولى.', 'Fahim asks for a new explanation that can be compared with the first attempt.'),
+    body: copy('لا تعطيك تختة الإجابة فقط؛ تطلب تفسيرًا جديدًا يمكن مقارنته بالمحاولة الأولى.', 'Takhta asks for a new explanation that can be compared with the first attempt.'),
     signal: copy('تفسير صحيح + تطبيق عددي', 'Correct explanation + numeric application'),
     icon: RotateCcw,
   },
@@ -216,8 +216,8 @@ export default function Showcase({ language, setLanguage, theme, setTheme }: Pro
   return (
     <main className="showcase-deck" dir={rtl ? 'rtl' : 'ltr'}>
       <header className="showcase-deck__header">
-        <Link to="/" className="showcase-deck__brand" aria-label={rtl ? 'العودة إلى فَهيم' : 'Back to Fahim'}>
-          <FahimBrand language={language} compact />
+        <Link to="/" className="showcase-deck__brand" aria-label={rtl ? 'العودة إلى تختة' : 'Back to Takhta'}>
+          <Brand language={language} compact />
         </Link>
         <nav className="showcase-deck__chapters" aria-label={rtl ? 'فصول العرض' : 'Showcase chapters'}>
           {chapters.map((item, index) => (
@@ -340,11 +340,11 @@ function ProofEngineScene({ language, selected, setSelected }: { language: Langu
   const active = proofNodes[selected];
   const Icon = active.icon;
   return <div className="showcase-focus-scene">
-    <header className="showcase-focus-scene__heading"><p className="showcase-kicker"><span /> WHY FAHIM / 02</p><h1>{language === 'ar' ? 'اختلاف يمكن رؤيته واختباره.' : 'A difference you can see and test.'}</h1><p>{language === 'ar' ? 'كل قدرة تعود إلى محرك واحد: إثبات أن الفهم تغيّر فعلًا.' : 'Every capability returns to one engine: proving that understanding actually changed.'}</p></header>
+    <header className="showcase-focus-scene__heading"><p className="showcase-kicker"><span /> WHY TAKHTA / 02</p><h1>{language === 'ar' ? 'اختلاف يمكن رؤيته واختباره.' : 'A difference you can see and test.'}</h1><p>{language === 'ar' ? 'كل قدرة تعود إلى محرك واحد: إثبات أن الفهم تغيّر فعلًا.' : 'Every capability returns to one engine: proving that understanding actually changed.'}</p></header>
     <div className="proof-engine">
       <div className="proof-engine__map">
         <div className="proof-engine__path" aria-hidden="true" />
-        <div className="proof-engine__core"><img src="/brand/fahim-symbol-v32.png" alt="" /><b>{language === 'ar' ? 'محرك إثبات الفهم' : 'Fahim Proof Engine'}</b><small>{language === 'ar' ? 'محاولة ← دليل ← إتقان' : 'Attempt → evidence → mastery'}</small></div>
+        <div className="proof-engine__core"><img src="/brand/takhta-icon-512.png" alt="" /><b>{language === 'ar' ? 'محرك إثبات الفهم' : 'Takhta Proof Engine'}</b><small>{language === 'ar' ? 'محاولة ← دليل ← إتقان' : 'Attempt → evidence → mastery'}</small></div>
         {proofNodes.map((node, index) => { const NodeIcon = node.icon; return <button key={node.title.en} type="button" className={index === selected ? 'is-active' : ''} onClick={() => setSelected(index)} style={{ '--node-index': index } as CSSProperties}><NodeIcon /><span>{node.title[language]}</span></button>; })}
       </div>
       <aside className="proof-engine__detail"><span>{String(selected + 1).padStart(2, '0')} / 05</span><Icon /><h2>{active.title[language]}</h2><p>{active.body[language]}</p><div><CircleDot />{language === 'ar' ? 'سلوك ظاهر داخل المنتج، وليس وعدًا تسويقيًا.' : 'Visible product behavior, not a marketing promise.'}</div></aside>
@@ -373,7 +373,7 @@ function TrustScene({ language, selected, setSelected }: { language: Language; s
     <header className="showcase-focus-scene__heading"><p className="showcase-kicker"><span /> EVIDENCE & TRUST / 04</p><h1>{language === 'ar' ? 'الثقة منتج، وليست عبارة.' : 'Trust is a product feature.'}</h1><p>{language === 'ar' ? 'كل ادعاء له مصدر، وكل إنجاز له سجل، وكل قرار له حدود واضحة.' : 'Every claim has a source, every achievement a record, and every decision clear limits.'}</p></header>
     <div className="trust-console">
       <div className="trust-console__list">{trustItems.map((item, index) => { const ItemIcon = item.icon; return <button key={item.title.en} type="button" className={index === selected ? 'is-active' : ''} onClick={() => setSelected(index)}><ItemIcon /><span><b>{item.title[language]}</b><small>{String(index + 1).padStart(2, '0')}</small></span><ChevronRight /></button>; })}</div>
-      <div className="trust-console__record"><span className="credential-seal"><img src="/brand/fahim-symbol-v32.png" alt="" /></span><p>{String(selected + 1).padStart(2, '0')} / 04</p><Icon /><h2>{active.title[language]}</h2><strong>{active.value[language]}</strong><div className="trust-console__verified"><BadgeCheck />{language === 'ar' ? 'قابل للفحص في نفس واجهة القرار' : 'Inspectable in the same decision interface'}</div></div>
+      <div className="trust-console__record"><span className="credential-seal"><img src="/brand/takhta-icon-512.png" alt="" /></span><p>{String(selected + 1).padStart(2, '0')} / 04</p><Icon /><h2>{active.title[language]}</h2><strong>{active.value[language]}</strong><div className="trust-console__verified"><BadgeCheck />{language === 'ar' ? 'قابل للفحص في نفس واجهة القرار' : 'Inspectable in the same decision interface'}</div></div>
     </div>
   </div>;
 }
@@ -395,7 +395,7 @@ function ProductProofScene({ language }: { language: Language }) {
         <Fact icon={Globe2} value="AR / EN" label={rtl ? 'تجربة ثنائية اللغة' : 'bilingual experience'} />
         <Fact icon={ServerCog} value="LIVE" label={rtl ? 'نموذج منشور' : 'deployed prototype'} />
       </div>
-      <div className="product-proof__cta"><div><img src="/brand/fahim-symbol-v32.png" alt="" /><span><b>{rtl ? 'الفهم الذي يمكنك إثباته' : 'Verified learning'}</b><small>{rtl ? 'ابدأ رحلة تعلم حقيقية داخل المنتج، بلا تسجيل.' : 'Start a real learning journey in the product—no sign-up.'}</small></span></div><div><Link to="/agent" className="atlas-primary">{rtl ? 'جرّب الوكيل الآن' : 'Try the agent'}<ArrowRight /></Link><Link to="/evidence" className="atlas-secondary">{rtl ? 'افحص الدليل' : 'Inspect evidence'}<ExternalLink /></Link></div></div>
+      <div className="product-proof__cta"><div><img src="/brand/takhta-icon-512.png" alt="" /><span><b>{rtl ? 'الفهم الذي يمكنك إثباته' : 'Verified learning'}</b><small>{rtl ? 'ابدأ رحلة تعلم حقيقية داخل المنتج، بلا تسجيل.' : 'Start a real learning journey in the product—no sign-up.'}</small></span></div><div><Link to="/agent" className="atlas-primary">{rtl ? 'جرّب الوكيل الآن' : 'Try the agent'}<ArrowRight /></Link><Link to="/evidence" className="atlas-secondary">{rtl ? 'افحص الدليل' : 'Inspect evidence'}<ExternalLink /></Link></div></div>
     </div>
   </div>;
 }

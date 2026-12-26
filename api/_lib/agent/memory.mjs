@@ -1,5 +1,5 @@
 /**
- * Fahim Agent — durable learner memory.
+ * Takhta Agent — durable learner memory.
  *
  * This is the persistence spine that turns the tutor into an agent with real memory:
  * per-concept mastery (BKT posterior), adaptive ability (IRT theta), and the spaced-review
@@ -121,7 +121,7 @@ export async function loadLearnerState(admin, userId, conceptKey) {
   try {
     const [{ data: mastery }, { data: due }] = await Promise.all([
       admin.from('concept_mastery').select('mastery,attempts,correct,ability,params').eq('user_id', userId).eq('concept_key', key).maybeSingle(),
-      admin.from('review_items').select('id,due_at,stability,difficulty,repetitions,last_review_at').eq('user_id', userId).eq('concept_key', key).lte('due_at', new Date().toISOString()),
+      admin.from('review_items').select('id,due_at,stability,difficulty,repetitions,last_review_at').eq('user_id', userId).eq('concept_key', key),
     ]);
     const reviewCard = Array.isArray(due) && due.length && Number.isFinite(Number(due[0].stability))
       ? {
@@ -140,7 +140,7 @@ export async function loadLearnerState(admin, userId, conceptKey) {
       correct: mastery ? Number(mastery.correct) || 0 : 0,
       ability: mastery ? Number(mastery.ability) || 0 : 0,
       reviewCard,
-      dueReviews: Array.isArray(due) ? due.length : 0,
+      dueReviews: Array.isArray(due) ? due.filter((row) => Date.parse(row.due_at) <= Date.now()).length : 0,
       persisted: Boolean(mastery),
     };
   } catch {
@@ -208,7 +208,7 @@ export async function recordEvidence(admin, userId, { conceptKey, masteryScore, 
       evidence_type: evidenceType,
       mastery_score: Math.round(clamp01(masteryScore) * 100 * 100) / 100,
       generated_by: 'ai_assisted',
-      summary: String(note || 'Fahim agent recorded a measured change in understanding.').slice(0, 500),
+      summary: String(note || 'Takhta agent recorded a measured change in understanding.').slice(0, 500),
     });
     return { persisted: !error };
   } catch {

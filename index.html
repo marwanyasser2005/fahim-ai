@@ -4,62 +4,66 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="canonical" href="https://fahim-ai-egypt.vercel.app/" />
+    <link rel="canonical" href="%SITE_URL%/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#14213D" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0d12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0f26" media="(prefers-color-scheme: dark)" />
     <script>
       (function () {
         var root = document.documentElement;
         try {
-          var theme = localStorage.getItem('fahim-theme') || 'system';
+          // First load after the rename from Fahim: the app moves these keys once it starts.
+          var read = function (key) { return localStorage.getItem('takhta-' + key) || localStorage.getItem('fahim-' + key); };
+          var theme = read('theme') || 'system';
           var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           var effective = dark ? 'dark' : 'light';
           root.classList.toggle('dark', dark);
           root.style.colorScheme = effective;
           root.dataset.theme = effective;
-          var language = localStorage.getItem('fahim-language') === 'en' ? 'en' : 'ar';
+          var language = read('language') === 'en' ? 'en' : 'ar';
           root.lang = language;
           root.dir = language === 'ar' ? 'rtl' : 'ltr';
-          root.dataset.lowBandwidth = String(localStorage.getItem('fahim-low-bandwidth') === 'true');
+          root.dataset.lowBandwidth = String(read('low-bandwidth') === 'true');
         } catch (error) {
           /* Storage can be blocked; the app re-applies theme and language after mount. */
         }
       })();
     </script>
-    <title>فَهيم | نظام تشغيل للفهم الموثق</title>
-    <meta name="description" content="فَهيم يحول المحتوى الذي تدرسه إلى تجربة تعلم تقيس فهمك، تكتشف أخطاءك، وتبني دليلًا على تقدمك. تجربة كاملة 30 يومًا دون بطاقة." />
-    <meta name="keywords" content="فهم موثق، تعليم مصر، تعلم تكيفي، مراجعة متباعدة، ذكاء اصطناعي تعليمي، مصادر موثقة، RAG عربي" />
-    <meta property="og:title" content="فَهيم | نظام تشغيل للفهم الموثق" />
-    <meta property="og:description" content="من المصدر والمحاولة إلى الخطأ والمراجعة والدليل — تجربة تعلم عربية كاملة لمدة 30 يومًا دون بطاقة." />
+    <title>تختة | استعد للثانوية العامة والبكالوريا</title>
+    <meta name="description" content="التشخيص بيلاقي أول مفهوم ضعيف عندك في الفيزياء والكيمياء والرياضيات، والتدريب بيصحح المقالي خطوة خطوة. مجانًا ومن غير حساب." />
+    <meta name="keywords" content="ثانوية عامة، بكالوريا مصرية، امتحان تجريبي، أسئلة مقالية، فيزياء، كيمياء، رياضيات، تالتة ثانوي" />
+    <meta property="og:title" content="تختة | مكانك في أول تختة" />
+    <meta property="og:description" content="التشخيص بيلاقي أول مفهوم ضعيف عندك في الفيزياء والكيمياء والرياضيات، والتدريب بيصحح المقالي خطوة خطوة. مجانًا ومن غير حساب." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://fahim-ai-egypt.vercel.app/" />
-    <meta property="og:site_name" content="فَهيم" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:site_name" content="تختة" />
     <meta property="og:locale" content="ar_EG" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:image" content="https://fahim-ai-egypt.vercel.app/brand/fahim-social-card.png" />
+    <meta property="og:image" content="%SITE_URL%/brand/takhta-social-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="فَهيم — نظام تشغيل للفهم الموثق" />
+    <meta property="og:image:alt" content="تختة: مكانك في أول تختة" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="فَهيم | نظام تشغيل للفهم الموثق" />
-    <meta name="twitter:description" content="مصدر، محاولة، خطأ، تدخل، مراجعة، تطبيق، ودليل في رحلة تعلم واحدة." />
-    <meta name="twitter:image" content="https://fahim-ai-egypt.vercel.app/brand/fahim-social-card.png" />
+    <meta name="twitter:title" content="تختة | مكانك في أول تختة" />
+    <meta name="twitter:description" content="التشخيص بيلاقي أول مفهوم ضعيف عندك في الفيزياء والكيمياء والرياضيات، والتدريب بيصحح المقالي خطوة خطوة. مجانًا ومن غير حساب." />
+    <meta name="twitter:image" content="%SITE_URL%/brand/takhta-social-card.png" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/brand/takhta-icon-192.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "EducationalOrganization",
-            "@id": "https://fahim-ai-egypt.vercel.app/#organization",
-            "name": "فَهيم",
-            "alternateName": "FAHIM",
-            "url": "https://fahim-ai-egypt.vercel.app/",
-            "logo": "https://fahim-ai-egypt.vercel.app/brand/fahim-lockup-v32.png",
-            "description": "نظام تشغيل عربي للفهم الموثق.",
+            "@id": "%SITE_URL%/#organization",
+            "name": "تختة",
+            "alternateName": "Takhta",
+            "url": "%SITE_URL%/",
+            "logo": "%SITE_URL%/brand/takhta-logo.png",
+            "description": "تحضير للثانوية العامة والبكالوريا المصرية.",
             "areaServed": "EG",
             "knowsLanguage": ["ar", "en"],
             "founder": {
@@ -70,15 +74,15 @@
           },
           {
             "@type": "SoftwareApplication",
-            "name": "فَهيم",
+            "name": "تختة",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Web",
             "inLanguage": ["ar", "en"],
-            "url": "https://fahim-ai-egypt.vercel.app/",
+            "url": "%SITE_URL%/",
             "offers": [
-              { "@type": "Offer", "name": "Fahim Free", "price": "0", "priceCurrency": "EGP" },
-              { "@type": "Offer", "name": "Fahim Plus Monthly", "price": "49", "priceCurrency": "EGP" },
-              { "@type": "Offer", "name": "Fahim Plus Annual", "price": "399", "priceCurrency": "EGP" }
+              { "@type": "Offer", "name": "Takhta Free", "price": "0", "priceCurrency": "EGP" },
+              { "@type": "Offer", "name": "Takhta Plus Monthly", "price": "49", "priceCurrency": "EGP" },
+              { "@type": "Offer", "name": "Takhta Plus Annual", "price": "399", "priceCurrency": "EGP" }
             ]
           }
         ]

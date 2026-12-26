@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "suiteId": "fahim-learning-guard-suite",
+  "suiteId": "takhta-learning-guard-suite",
   "evaluationKind": "deterministic-contract-coverage",
   "passed": 18,
   "total": 18,

@@ -279,10 +279,10 @@ export default function Admin({ language }: { language: Language }) {
           <div>
             <p className="atlas-kicker">
               <ShieldCheck className="h-4 w-4" />
-              FAHIM OPERATIONS
+              TAKHTA OPERATIONS
             </p>
             <h1 className="atlas-display mt-4 text-4xl sm:text-5xl">
-              {rtl ? "غرفة تشغيل فَهيم" : "Fahim operations room"}
+              {rtl ? "غرفة تشغيل تختة" : "Takhta operations room"}
             </h1>
             <p className="mt-3 max-w-2xl leading-7 text-[var(--muted)]">
               {rtl
@@ -317,7 +317,7 @@ export default function Admin({ language }: { language: Language }) {
               <item.icon className="h-4 w-4" />
               {item[language]}
               {Boolean(item.count) && (
-                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[var(--saffron)] px-1 text-[10px] text-[#14213D]">
+                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[var(--saffron)] px-1 text-[10px] text-[#141c44]">
                   {item.count}
                 </span>
               )}
@@ -912,7 +912,7 @@ function Payments({
           <h3 className="font-black">
             {rtl ? "الوسائل المنشورة" : "Published methods"}
           </h3>
-          {/* Fahim deliberately never publishes a placeholder or demo account number, so a
+          {/* Takhta deliberately never publishes a placeholder or demo account number, so a
               fresh deployment leaves the paid flow closed until a real destination exists.
               Say so here instead of letting it fail silently for every learner. */}
           {!methods.some((method) => method.is_active) && (
@@ -928,7 +928,7 @@ function Payments({
               <p className="mt-1 font-normal">
                 {rtl
                   ? "أضف رقمًا حقيقيًا لـ«فودافون كاش» أو «إنستاباي» من النموذج أعلاه. لا ننشر أي رقم تجريبي، لذا يبقى مسار الدفع مغلقًا حتى تُضاف وسيلة موثّقة."
-                  : "Add a real Vodafone Cash or InstaPay destination using the form above. Fahim never publishes a demo account, so the paid flow stays closed until a verified method exists."}
+                  : "Add a real Vodafone Cash or InstaPay destination using the form above. Takhta never publishes a demo account, so the paid flow stays closed until a verified method exists."}
               </p>
             </div>
           )}
@@ -1125,7 +1125,7 @@ function Content({
   return (
     <div className="grid gap-5 xl:grid-cols-2">
       <section className="atlas-panel p-5 sm:p-6">
-        <p className="atlas-section-number">FAHIM ORIGINALS</p>
+        <p className="atlas-section-number">TAKHTA ORIGINALS</p>
         <h2 className="mt-2 text-2xl font-black">
           {rtl ? "فيديو حصري" : "Exclusive video"}
         </h2>
@@ -1650,7 +1650,7 @@ function CredentialOperations({ language, users }: { language: Language; users: 
   const createCourse = async () => {
     setSubmitting(true); setError(""); setNotice("");
     try {
-      const payload = await request("POST", { action: "create_course", titleAr: newCourseAr, titleEn: newCourseEn, description: rtl ? "مسار معتمد داخليًا لإصدار شهادة إتمام من فَهيم." : "An internally reviewed Fahim completion-credential track." });
+      const payload = await request("POST", { action: "create_course", titleAr: newCourseAr, titleEn: newCourseEn, description: rtl ? "مسار معتمد داخليًا لإصدار شهادة إتمام من تختة." : "An internally reviewed Takhta completion-credential track." });
       if (payload.course) setCourseId(payload.course.id);
       setNewCourseAr(""); setNewCourseEn("");
       setNotice(rtl ? "تم إنشاء المسار المنشور ويمكن استخدامه الآن في إصدار الشهادة." : "The published course was created and can now issue a credential.");
@@ -1668,7 +1668,7 @@ function CredentialOperations({ language, users }: { language: Language; users: 
     <form onSubmit={(event) => void issue(event)} className="atlas-panel p-5 sm:p-6">
       <p className="atlas-section-number">COMPLETION CREDENTIAL</p>
       <h2 className="mt-2 text-xl font-black">{rtl ? "إصدار شهادة إتمام" : "Issue completion credential"}</h2>
-      <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{rtl ? "سجل قابل للتحقق صادر من فَهيم بعد اكتمال المسار والتقييم. لا يمثل اعتمادًا أكاديميًا أو حكوميًا." : "A verifiable Fahim record issued after course completion and assessment. It is not academic or government accreditation."}</p>
+      <p className="mt-3 text-xs leading-6 text-[var(--muted)]">{rtl ? "سجل قابل للتحقق صادر من تختة بعد اكتمال المسار والتقييم. لا يمثل اعتمادًا أكاديميًا أو حكوميًا." : "A verifiable Takhta record issued after course completion and assessment. It is not academic or government accreditation."}</p>
       <div className="mt-5 border border-[var(--border)] bg-[var(--soft)] p-4"><p className="atlas-label">{rtl ? "أضف مسارًا للشهادات عند الحاجة" : "Add a credential course when needed"}</p><div className="mt-3 grid gap-2 sm:grid-cols-2"><input className="atlas-field min-h-11" value={newCourseAr} onChange={(event) => setNewCourseAr(event.target.value)} placeholder="اسم المسار بالعربية" /><input className="atlas-field min-h-11" dir="ltr" value={newCourseEn} onChange={(event) => setNewCourseEn(event.target.value)} placeholder="Course title in English" /></div><button type="button" onClick={() => void createCourse()} disabled={submitting || newCourseAr.trim().length < 3 || newCourseEn.trim().length < 3} className="atlas-secondary mt-3 w-full justify-center disabled:opacity-40"><Plus className="h-4 w-4" />{rtl ? "إنشاء ونشر المسار" : "Create and publish course"}</button></div>
       <label className="mt-5 block"><span className="atlas-label">{rtl ? "المتعلم" : "Learner"}</span><select className="atlas-field mt-2 min-h-12" value={learnerId} onChange={(event) => setLearnerId(event.target.value)} required>{users.map((item) => <option key={item.id} value={item.id}>{item.full_name || item.email}</option>)}</select></label>
       <label className="mt-4 block"><span className="atlas-label">{rtl ? "المسار المنشور" : "Published course"}</span><select className="atlas-field mt-2 min-h-12" value={courseId} onChange={(event) => setCourseId(event.target.value)} required><option value="">{rtl ? "اختر مسارًا" : "Choose a course"}</option>{courses.map((course) => <option key={course.id} value={course.id}>{courseTitle(course)}</option>)}</select></label>

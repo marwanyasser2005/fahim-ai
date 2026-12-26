@@ -111,7 +111,7 @@ export default function PilotEvidenceCard({ pilot, classTitle, userId, language,
       </div>
     </section>
 
-    <div className="pilot-privacy-note"><LockKeyhole className="h-4 w-4" /><p>{rtl ? `لا يعرض فَهيم أي متوسط قبل ${pilot.minimum_sample_size} طلاب لديهم قياس متكامل. كل رقم هنا محسوب من تقييمات مسجلة، وليس تقدير AI.` : `Fahim shows no average before ${pilot.minimum_sample_size} learners have sufficient evidence. Every number is calculated from recorded assessments—not estimated by AI.`}</p></div>
+    <div className="pilot-privacy-note"><LockKeyhole className="h-4 w-4" /><p>{rtl ? `لا تعرض تختة أي متوسط قبل ${pilot.minimum_sample_size} طلاب لديهم قياس متكامل. كل رقم هنا محسوب من تقييمات مسجلة، وليس تقدير AI.` : `Takhta shows no average before ${pilot.minimum_sample_size} learners have sufficient evidence. Every number is calculated from recorded assessments—not estimated by AI.`}</p></div>
 
     <div className="grid gap-6 border-t border-[var(--border)] pt-6 lg:grid-cols-[1fr_.72fr]">
       <form onSubmit={submit} className="pilot-measurement-form">
@@ -128,7 +128,7 @@ export default function PilotEvidenceCard({ pilot, classTitle, userId, language,
 
       <aside className="pilot-readiness">
         <p className="atlas-section-number">REPORTING GATE</p>
-        {loading ? <Loader2 className="mt-5 h-5 w-5 animate-spin" /> : summary?.isReportable ? <><CheckCircle2 className="mt-5 h-7 w-7 text-[var(--nile)]" /><h3>{rtl ? 'العينة قابلة للتحليل' : 'Sample is reportable'}</h3><p>{rtl ? 'يمكن تصدير الأرقام مع حجم العينة والمنهجية، دون تحويلها إلى ادعاء سببي أكبر من التصميم.' : 'Metrics can be reported with sample size and method, without overstating causality.'}</p></> : <><Clock3 className="mt-5 h-7 w-7 text-[#D95D39]" /><h3>{rtl ? 'الدليل ما زال غير مكتمل' : 'Evidence is not reportable yet'}</h3><p>{rtl ? `يلزم ${Math.max(0, pilot.minimum_sample_size - (summary?.pairedLearners || 0))} طلاب إضافيين لديهم قياس pre/post متكامل.` : `${Math.max(0, pilot.minimum_sample_size - (summary?.pairedLearners || 0))} more learners need complete pre/post measurements.`}</p></>}
+        {loading ? <Loader2 className="mt-5 h-5 w-5 animate-spin" /> : summary?.isReportable ? <><CheckCircle2 className="mt-5 h-7 w-7 text-[var(--nile)]" /><h3>{rtl ? 'العينة قابلة للتحليل' : 'Sample is reportable'}</h3><p>{rtl ? 'يمكن تصدير الأرقام مع حجم العينة والمنهجية، دون تحويلها إلى ادعاء سببي أكبر من التصميم.' : 'Metrics can be reported with sample size and method, without overstating causality.'}</p></> : <><Clock3 className="mt-5 h-7 w-7 text-[#cf2a27]" /><h3>{rtl ? 'الدليل ما زال غير مكتمل' : 'Evidence is not reportable yet'}</h3><p>{rtl ? `يلزم ${Math.max(0, pilot.minimum_sample_size - (summary?.pairedLearners || 0))} طلاب إضافيين لديهم قياس pre/post متكامل.` : `${Math.max(0, pilot.minimum_sample_size - (summary?.pairedLearners || 0))} more learners need complete pre/post measurements.`}</p></>}
         {nextStatus ? <button type="button" disabled={busy} onClick={() => void advance()} className="atlas-secondary mt-6 w-full justify-center">{rtl ? 'انتقل للمرحلة التالية' : 'Advance protocol'}<ArrowRight className="h-4 w-4 rtl:rotate-180" /></button> : null}
       </aside>
     </div>

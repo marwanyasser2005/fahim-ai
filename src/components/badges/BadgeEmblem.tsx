@@ -13,7 +13,7 @@ export default function BadgeEmblem({
 }) {
   const src = badgeArtworkPath(stageOrder, earned);
 
-  return <span className={`fahim-badge-emblem is-${size} ${earned ? 'is-completed-art' : 'is-progress-art'}`}>
+  return <span className={`tk-badge-emblem is-${size} ${earned ? 'is-completed-art' : 'is-progress-art'}`}>
     <img
       src={src}
       alt={label}

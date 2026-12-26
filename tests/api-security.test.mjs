@@ -9,8 +9,8 @@ import {
 
 const request = (overrides = {}) => ({
   headers: {
-    host: 'fahim.example',
-    origin: 'https://fahim.example',
+    host: 'takhta.example',
+    origin: 'https://takhta.example',
     'content-type': 'application/json',
     'x-forwarded-for': '203.0.113.4',
     ...overrides.headers,

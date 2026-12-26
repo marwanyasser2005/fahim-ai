@@ -1,8 +1,8 @@
 /**
- * Fahim Learning Algorithms — BKT, IRT, FSRS.
+ * Takhta Learning Algorithms — BKT, IRT, FSRS.
  *
  * Deterministic, zero-token implementations of the three algorithms that own
- * learning decisions in the Fahim vNext specification:
+ * learning decisions in the Takhta vNext specification:
  *  - BKT (§33–38): per-concept mastery probability.
  *  - IRT 2PL (§39–41): adaptive item selection.
  *  - FSRS (§45–47): spaced-review scheduling.
@@ -11,6 +11,8 @@
  * structured attempt data. The TypeScript twins in src/lib/learning/ are the
  * canonical copies; this module mirrors them for the Node API runtime.
  */
+
+import { createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 
 export const BKT_DEFAULTS = Object.freeze({ p0: 0.2, learn: 0.15, slip: 0.1, guess: 0.2 });
 
@@ -106,76 +108,46 @@ export function selectNextItem(ability, items) {
 }
 
 /* ------------------------------------------------------------------ */
-/* FSRS                                                                 */
+/* FSRS — the reference implementation (ts-fsrs)                        */
+/* Keep in step with src/lib/learning/fsrs.ts.                          */
 /* ------------------------------------------------------------------ */
 
-const FSRS_W = Object.freeze([
-  0.21, 1.29, 2.38, 11.9, 0.01, 0.14, 0.54, 1.48, 0.0, 0.0, 1.0, 0.0, 0.0, 1.79, 0.0, 0.0, 0.0, 1.48, 0.1, 0.6,
-]);
-const REQUESTED_R = 0.9;
-const GRADE = Object.freeze({ again: 1, hard: 2, good: 3, easy: 4 });
+const FSRS_RATING = Object.freeze({ again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy });
+const scheduler = fsrs({ enable_fuzz: false, enable_short_term: false, request_retention: 0.9, maximum_interval: 365 });
+const round3 = (value) => Math.round(value * 1000) / 1000;
 
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
+function toFsrsCard(card, now) {
+  const last = new Date(card.lastReviewAt);
+  const reviewed = Number.isFinite(last.getTime()) && last <= now ? last : now;
+  return {
+    ...createEmptyCard(reviewed),
+    due: reviewed,
+    difficulty: Math.min(10, Math.max(1, Number(card.difficulty) * 10 || 5)),
+    stability: Math.max(0.1, Number(card.stability) || 0.1),
+    reps: Number(card.reviews) || 0,
+    lapses: Number(card.lapses) || 0,
+    state: State.Review,
+    last_review: reviewed,
+  };
 }
 
-function daysBetween(fromIso, to) {
-  const from = Date.parse(fromIso);
-  if (!Number.isFinite(from)) return 0;
-  return Math.max(0, (to.getTime() - from) / 86_400_000);
-}
-
-export function fsrsRetrievability(elapsedDays, stability) {
-  if (stability <= 0) return 0;
-  return clamp(Math.pow(1 - Math.max(0, elapsedDays) / stability, 2), 0, 1);
-}
-
-function intervalFor(stability) {
-  return Math.max(1, Math.max(0.001, stability) * (1 - Math.pow(REQUESTED_R, 0.5)));
-}
-
-function initialDifficulty(grade) {
-  const a = clamp(FSRS_W[0] - (grade - 1) * FSRS_W[1] + FSRS_W[2] * Math.log(grade), 0, 1);
-  return 1 / (1 + Math.exp(-a));
-}
-
+/** `card` is null for a new item. Difficulty is stored normalised to 0..1. */
 export function fsrsSchedule(card, grade, now = new Date()) {
-  const g = GRADE[grade] ?? 3;
-  const started = card === null || card === undefined;
-  const base = card ?? { difficulty: 0.5, stability: 0, lastReviewAt: now.toISOString(), reviews: 0, lapses: 0 };
-  const elapsed = daysBetween(base.lastReviewAt, now);
-  const r = started ? 0.5 : fsrsRetrievability(elapsed, base.stability);
-  const w = FSRS_W;
-
-  let difficulty;
-  let stability;
-  let intervalDays;
-  let lapses = base.lapses;
-
-  if (started) {
-    difficulty = initialDifficulty(g);
-    stability = clamp(w[0] * Math.pow(g, -w[1]) * Math.exp(w[2] * (1 - r)) * (w[3] + 1), 0.01, 30);
-    intervalDays = g === 1 ? 0 : g === 2 ? 1 : g === 3 ? Math.max(1, intervalFor(stability)) : Math.max(2, intervalFor(stability) * 1.5);
-  } else {
-    difficulty = clamp(initialDifficulty(3) * w[9] + (1 - w[9]) * clamp(base.difficulty + -(w[7] * (g - 1)) + w[8] * (REQUESTED_R - 0.5), 0, 1), 0, 1);
-    if (g === 1) {
-      stability = clamp(w[0] * Math.pow(Math.max(0.01, base.stability), -w[1]) * Math.exp(w[2] * (1 - r)) * 0.5, 0.01, 30);
-      lapses += 1;
-    } else {
-      const growth = 1 + w[4] * Math.pow(Math.max(0.01, base.stability), -w[5]) * Math.exp(w[6] * (1 - r)) * (g === 4 ? w[17] : g === 2 ? Math.max(0.85, 1 - 0.3 * base.difficulty) : 1);
-      stability = clamp(base.stability * growth, 0.01, 365);
-    }
-    intervalDays = g === 1 ? 0 : g === 2 ? Math.max(1, intervalFor(stability) * 0.5) : g === 3 ? Math.max(1, intervalFor(stability)) : Math.max(intervalFor(stability), intervalFor(stability) * 1.5);
-  }
-
-  const round3 = (value) => Math.round(value * 1000) / 1000;
+  const known = Boolean(card && Number(card.stability) > 0);
+  const previous = known ? toFsrsCard(card, now) : createEmptyCard(now);
+  const retrievability = known ? scheduler.get_retrievability(previous, now, false) : 0;
+  const { card: next } = scheduler.next(previous, now, FSRS_RATING[grade] ?? Rating.Good);
+  // A forgotten item returns in ten minutes, inside the same sitting.
+  const intervalDays = grade === 'again' ? 10 / 1440 : next.scheduled_days;
+  const difficulty = round3(next.difficulty / 10);
+  const stability = round3(next.stability);
   return {
     nextReviewAt: new Date(now.getTime() + intervalDays * 86_400_000).toISOString(),
     intervalDays: round3(intervalDays),
-    difficulty: round3(difficulty),
-    stability: round3(stability),
-    retrievability: round3(r),
-    card: { difficulty: round3(difficulty), stability: round3(stability), lastReviewAt: now.toISOString(), reviews: base.reviews + 1, lapses },
+    difficulty,
+    stability,
+    retrievability: round3(retrievability),
+    card: { difficulty, stability, lastReviewAt: now.toISOString(), reviews: (Number(card?.reviews) || 0) + 1, lapses: next.lapses },
   };
 }
 

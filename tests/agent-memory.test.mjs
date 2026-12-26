@@ -10,7 +10,8 @@ function fakeAdmin(store) {
         select() { return builder; },
         eq(col, val) { state.filters[col] = val; return builder; },
         limit() { return builder; },
-        lte() { return Promise.resolve({ data: store.review || [], error: null }); },
+        // Awaiting the query itself returns the rows, as supabase-js does.
+        then(resolve) { return Promise.resolve({ data: table === 'review_items' ? store.review || [] : [], error: null }).then(resolve); },
         maybeSingle() {
           if (table === 'concept_mastery') return Promise.resolve({ data: store.mastery || null, error: null });
           return Promise.resolve({ data: null, error: null });
@@ -30,6 +31,13 @@ describe('agent memory', () => {
     expect(normalizeConceptKey('  ')).toBe('general-concept');
   });
 
+  it('keeps the memory card of a concept reviewed before its due date', async () => {
+    const review = [{ id: 'r1', due_at: new Date(Date.now() + 5 * 86_400_000).toISOString(), stability: 12, difficulty: 0.4, repetitions: 3, last_review_at: new Date().toISOString() }];
+    const state = await loadLearnerState(fakeAdmin({ review, calls: [] }), 'user-1', 'Newton second law');
+    expect(state.reviewCard).toMatchObject({ stability: 12, reviews: 3 });
+    expect(state.dueReviews).toBe(0);
+  });
+
   it('returns a default state when no admin client is configured', async () => {
     const state = await loadLearnerState(null, null, 'قانون نيوتن');
     expect(state.mastery).toBeCloseTo(0.2, 5);
@@ -40,7 +48,7 @@ describe('agent memory', () => {
   it('maps persisted mastery and due reviews from the store', async () => {
     const admin = fakeAdmin({
       mastery: { mastery: 0.62, attempts: 4, correct: 3, ability: 0.5, params: {} },
-      review: [{ id: 'r1', due_at: new Date().toISOString(), stability: 3.2, difficulty: 0.4, repetitions: 2, last_review_at: new Date().toISOString() }],
+      review: [{ id: 'r1', due_at: new Date(Date.now() - 60_000).toISOString(), stability: 3.2, difficulty: 0.4, repetitions: 2, last_review_at: new Date().toISOString() }],
       calls: [],
     });
     const state = await loadLearnerState(admin, 'user-1', 'Newton second law');

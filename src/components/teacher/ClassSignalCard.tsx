@@ -37,7 +37,7 @@ export default function ClassSignalCard({ item, language, children }: { item: Co
     <section className="teacher-signal-section">
       <div className="flex items-center justify-between gap-4">
         <div><p className="atlas-section-number">MISCONCEPTION ATLAS</p><h3>{rtl ? 'الأنماط التي تستحق تدخلًا صفّيًا' : 'Patterns that deserve a class intervention'}</h3></div>
-        <BrainCircuit className="h-6 w-6 text-[#D95D39]" />
+        <BrainCircuit className="h-6 w-6 text-[#cf2a27]" />
       </div>
       {item.misconceptions.length ? <div className="mt-5 space-y-3">
         {item.misconceptions.slice(0, 5).map((signal) => {

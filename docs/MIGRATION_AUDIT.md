@@ -1,4 +1,4 @@
-# FAHIM canonical migration audit
+# TAKHTA canonical migration audit
 
 ## Decision
 
@@ -65,3 +65,25 @@ New migrations applied in order after `20260830010000`:
 
 All three are additive: no table, column or row is dropped, and the course seed refuses to run
 against a project that already has course content.
+
+## 2026-12-26 — three migrations that could not be applied, and two security gaps
+
+Running the whole chain on a clean Postgres for the first time showed that the September
+migrations above failed. They were corrected in place, because a file that cannot run has
+no applied state to preserve:
+
+| Migration | Why it failed | Fix |
+|---|---|---|
+| `20260915000000_critical_hardening` | Postgres rejects a transition table on a trigger with more than one event | One trigger for insert, one for update |
+| `20260915010000_course_completion_v1` | `lessons` from 2025 has `order_index`, not `position` | Adds and back-fills `position` |
+| `20260915020000_credential_signing_v1` | `hmac` lives in the `extensions` schema on Supabase | Function search path includes it |
+| `20250918005222_dusty_recipe` | Reads `user_roles`, which a later migration creates | Falls back to the `app_metadata` check |
+
+`20261226000000_takhta_rebrand_and_exam_progress.sql` then renames visible strings, fixes
+certificate issuance (`digest` had the same schema problem), closes the two gaps described in
+`SECURITY.md`, and adds `exam_progress`.
+
+**Before deploying:** run `scripts/verify-production.sql` against production. If
+`xp_is_protected`, `credentials_are_signed`, or `badge_triggers_split` is false, the September
+hardening never reached production; take a backup and apply the pending migrations in order.
+`tests/takhta-migration.test.mjs` now runs the full chain on every test run.

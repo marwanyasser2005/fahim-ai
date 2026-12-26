@@ -72,7 +72,7 @@ export type EvidenceGraphNode = {
   state: 'complete' | 'current' | 'pending';
 };
 
-const STORE_KEY = 'fahim-learning-sessions-v1';
+const STORE_KEY = 'takhta-learning-sessions-v1';
 const MAX_SESSIONS = 250;
 
 const bounded = (value: number) => Math.max(0, Math.min(100, Math.round(value)));
@@ -216,7 +216,7 @@ export function saveLearningSession(session: LearningSession) {
   const sessions = loadLearningSessions();
   const next = [session, ...sessions.filter((item) => item.id !== session.id)].slice(0, MAX_SESSIONS);
   writeScopedJson(STORE_KEY, next);
-  window.dispatchEvent?.(new CustomEvent('fahim-evidence', { detail: { sessionId: session.id } }));
+  window.dispatchEvent?.(new CustomEvent('takhta-evidence', { detail: { sessionId: session.id } }));
   return session;
 }
 

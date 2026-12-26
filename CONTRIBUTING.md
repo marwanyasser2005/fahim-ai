@@ -1,6 +1,6 @@
-# Contributing to Fahim
+# Contributing to Takhta
 
-Fahim is a private, proprietary product repository. Contributions require an approved task and review.
+Takhta is a private, proprietary product repository. Contributions require an approved task and review.
 
 ## Development workflow
 

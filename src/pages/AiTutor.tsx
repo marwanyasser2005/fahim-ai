@@ -31,8 +31,8 @@ import {
   Wand2,
 } from "lucide-react";
 import {
-  askFahim,
-  streamFahim,
+  askTutor,
+  streamTutor,
   type TutorMode,
   type TutorSource,
   type TutorSourceContext,
@@ -88,14 +88,14 @@ const modeLabels: Record<Language, Record<TutorMode, string>> = {
     plan: "Plan",
     summary: "Summarize",
     project: "Project",
-    teach: "Teach Fahim",
+    teach: "Teach Takhta",
     recall: "Recall",
   },
 };
 const copy = {
   ar: {
     intro:
-      "أهلًا، أنا فَهيم. قل لي ما الذي تدرسه وأين توقفت، وسنبني الفهم معًا خطوة بخطوة. أشرح بالأمثلة، أختبر فهمك، وأربط الإجابة بمصدر عندما يتوفر.",
+      "أهلًا، أنا معلّم تختة. قل لي ما الذي تدرسه وأين توقفت، وسنبني الفهم معًا خطوة بخطوة. أشرح بالأمثلة، أختبر فهمك، وأربط الإجابة بمصدر عندما يتوفر.",
     newChat: "محادثة جديدة",
     search: "ابحث في المحادثات",
     empty: "ابدأ محادثة جديدة",
@@ -104,7 +104,7 @@ const copy = {
     subject: "المادة",
     noSubject: "المادة (اختياري)",
     send: "إرسال",
-    thinking: "فَهيم يراجع السياق ويجهّز الشرح",
+    thinking: "تختة تراجع السياق وتجهّز الشرح",
     stop: "إيقاف",
     today: "اليوم",
     history: "المحادثات",
@@ -131,13 +131,13 @@ const copy = {
     gradePlaceholder: "المرحلة الدراسية",
     openVault: "إضافة مصدر من ملفاتي",
     readyTitle: "ما الذي تريد أن تفهمه اليوم؟",
-    readyBody: "ابدأ بسؤال حقيقي. سيقسّم فَهيم الفكرة، يطلب منك محاولة، ثم يقترح خطوة تالية واضحة.",
+    readyBody: "ابدأ بسؤال حقيقي. ستقسّم تختة الفكرة، وتطلب منك محاولة، ثم تقترح خطوة تالية واضحة.",
     evidence: "مصادر واضحة",
     adaptive: "شرح يناسب مستواك",
     practice: "تحقق من الفهم",
     responseTools: "إجراءات الإجابة",
     learner: "أنت",
-    assistant: "فَهيم",
+    assistant: "تختة",
     helpful: "إجابة مفيدة",
     notHelpful: "الإجابة تحتاج تحسينًا",
     messages: "رسالة",
@@ -149,7 +149,7 @@ const copy = {
   },
   en: {
     intro:
-      "Hi! I’m Fahim. Tell me what you are learning and where you got stuck, and we will build understanding step by step.\n\nI can **teach with examples**, create quizzes or flashcards, and build a practical learning plan.",
+      "Hi! I’m Takhta. Tell me what you are learning and where you got stuck, and we will build understanding step by step.\n\nI can **teach with examples**, create quizzes or flashcards, and build a practical learning plan.",
     newChat: "New conversation",
     search: "Search conversations",
     empty: "Start a new conversation",
@@ -158,7 +158,7 @@ const copy = {
     subject: "Subject",
     noSubject: "Subject (optional)",
     send: "Send",
-    thinking: "Fahim is reviewing the context and preparing an explanation",
+    thinking: "Takhta is reviewing the context and preparing an explanation",
     stop: "Stop",
     today: "Today",
     history: "Conversations",
@@ -185,13 +185,13 @@ const copy = {
     gradePlaceholder: "Learning level",
     openVault: "Add a source from my files",
     readyTitle: "What do you want to understand today?",
-    readyBody: "Start with a real question. Fahim will break it down, ask for an attempt, and recommend a clear next step.",
+    readyBody: "Start with a real question. Takhta will break it down, ask for an attempt, and recommend a clear next step.",
     evidence: "Clear sources",
     adaptive: "Level-aware teaching",
     practice: "Check understanding",
     responseTools: "Response actions",
     learner: "You",
-    assistant: "Fahim",
+    assistant: "Takhta",
     helpful: "Helpful response",
     notHelpful: "Response needs improvement",
     messages: "messages",
@@ -232,7 +232,7 @@ export default function AiTutor({ language }: { language: Language }) {
     if (params.get("vault") !== "1") return [];
     try {
       return JSON.parse(
-        sessionStorage.getItem("fahim-vault-handoff") || "[]",
+        sessionStorage.getItem("takhta-vault-handoff") || "[]",
       ) as TutorSourceContext[];
     } catch {
       return [];
@@ -252,7 +252,7 @@ export default function AiTutor({ language }: { language: Language }) {
       first.grade = params.get("grade") || "";
       first.subject = params.get("subject") || "";
     }
-    // A context handoff (lesson/video/course → ask-fahim?q=…) must open a NEW
+    // A context handoff (lesson/video/course → tutor?q=…) must open a NEW
     // conversation bound to that context, never resume an unrelated old one.
     if (contextQuestion) {
       const contextual = createConversation(language, t.intro);
@@ -459,7 +459,7 @@ export default function AiTutor({ language }: { language: Language }) {
     abortRef.current = controller;
     let streamed = "";
     try {
-      await streamFahim(
+      await streamTutor(
         {
           question,
           language,
@@ -484,7 +484,7 @@ export default function AiTutor({ language }: { language: Language }) {
       setConfigured(true);
     } catch (error) {
       if ((error as Error).name !== "AbortError" && !streamed) {
-        const reply = await askFahim({
+        const reply = await askTutor({
           question,
           language,
           grade: active.grade,
@@ -662,9 +662,9 @@ export default function AiTutor({ language }: { language: Language }) {
   );
 
   return (
-    <main className="fahim-chat">
+    <main className="tk-chat">
       {/* The immersive tutor had no top-level heading, so assistive tech had no page title. */}
-      <h1 className="sr-only">{language === "ar" ? "مساعد فَهيم التعليمي" : "Fahim learning assistant"}</h1>
+      <h1 className="sr-only">{language === "ar" ? "مساعد تختة التعليمي" : "Takhta learning assistant"}</h1>
       <div className={`chat-shell ${sidebar ? "with-sidebar" : "without-sidebar"}`}>
         {sidebar && (
           <div className="hidden min-h-0 lg:block">{sidebarPanel}</div>
@@ -796,7 +796,7 @@ export default function AiTutor({ language }: { language: Language }) {
                 active.messages[active.messages.length - 1]?.text === "" && (
                   <div className="chat-thinking">
                     <span className="chat-assistant-mark">
-                      <img src="/brand/fahim-icon.svg" alt="" />
+                      <img src="/brand/takhta-icon.svg" alt="" />
                     </span>
                     <div className="chat-thinking-card">
                       <span className="flex items-center gap-1.5">
@@ -815,7 +815,7 @@ export default function AiTutor({ language }: { language: Language }) {
           <div className="chat-composer-dock">
             <div className="chat-composer-inner">
               {!freshConversation && <div className="mb-3 flex flex-wrap gap-2">
-                <Link className="atlas-secondary min-h-11 text-xs" to={`/agent?goal=${encodeURIComponent((active.messages.filter((message) => message.role === "user").slice(-1)[0]?.text || "").slice(0, 700))}`}>{language === "ar" ? "جرّب فهمك في جلسة مع فَهيم" : "Check your understanding with Fahim"}</Link>
+                <Link className="atlas-secondary min-h-11 text-xs" to={`/agent?goal=${encodeURIComponent((active.messages.filter((message) => message.role === "user").slice(-1)[0]?.text || "").slice(0, 700))}`}>{language === "ar" ? "جرّب فهمك في جلسة مع تختة" : "Check your understanding with Takhta"}</Link>
                 <Link className="atlas-secondary min-h-11 text-xs" to={`/personal-paths?goal=${encodeURIComponent((active.messages.filter((message) => message.role === "user").slice(-1)[0]?.text || "").slice(0, 700))}`}>{language === "ar" ? "حوّل هدفك لمسار تعلّم" : "Build a path for this goal"}</Link>
               </div>}
               <div className="chat-mode-row" aria-label={language === "ar" ? "نمط المساعدة" : "Tutor mode"}>
@@ -935,7 +935,7 @@ function TutorWelcome({
   ] as const;
   return (
     <section className="chat-welcome" aria-labelledby="chat-welcome-title">
-      <div className="chat-welcome-brand"><img src="/brand/fahim-icon.svg" alt="" /><span>{language === "ar" ? "مساحة فَهيم للتعلّم" : "Fahim learning space"}</span></div>
+      <div className="chat-welcome-brand"><img src="/brand/takhta-icon.svg" alt="" /><span>{language === "ar" ? "مساحة تختة للتعلّم" : "Takhta learning space"}</span></div>
       <h2 id="chat-welcome-title">{t.readyTitle}</h2>
       <p>{t.readyBody}</p>
       <div className="chat-welcome-benefits">
@@ -987,12 +987,12 @@ function MessageBubble({
   if (!message.text) return null;
   return (
     <article
-      className={`chat-message ${user ? "from-user" : "from-fahim"}`}
+      className={`chat-message ${user ? "from-user" : "from-takhta"}`}
     >
       <span
         className={user ? "chat-user-mark" : "chat-assistant-mark"}
       >
-        {user ? language === "ar" ? "أ" : "Y" : <img src="/brand/fahim-icon.svg" alt="" />}
+        {user ? language === "ar" ? "أ" : "Y" : <img src="/brand/takhta-icon.svg" alt="" />}
       </span>
       <div
         className="chat-message-content"
@@ -1036,7 +1036,7 @@ function MessageBubble({
                         ? `مرجع ${source.citationId || index + 1}`
                         : `Source ${source.citationId || index + 1}`}
                     </span>
-                    <span className="fahim-source-badge !min-h-6 !px-2 !py-1">
+                    <span className="tk-source-badge !min-h-6 !px-2 !py-1">
                       {displayLabel(
                         source.authority || source.sourceType,
                         language,

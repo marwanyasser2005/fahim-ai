@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemPrompt } from '../api/chat.mjs';
 
-describe('FAHIM AI teaching and persistence contract', () => {
+describe('TAKHTA teaching and persistence contract', () => {
   it('contains the learning-session and evidence contracts', () => {
     const prompt = systemPrompt('ar', 'secondary', 'physics', 'explain');
     for (const term of ['SESSION CONTRACT', 'VERIFIED_SOURCE', 'INFERRED', 'TEACHING_EXPLANATION', 'GENERAL_KNOWLEDGE', 'NEEDS_REVIEW']) expect(prompt).toContain(term);

@@ -7,7 +7,7 @@ async function worker(workerId) {
   for (let index = 0; index < requestsPerWorker; index += 1) {
     const path = paths[(workerId + index) % paths.length]; const begin = performance.now();
     let ok = false;
-    try { const response = await fetch(new URL(path, target), { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'FahimLoadAudit/1.0' } }); await response.arrayBuffer(); ok = response.ok; if (!ok) failures += 1; }
+    try { const response = await fetch(new URL(path, target), { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'TakhtaLoadAudit/1.0' } }); await response.arrayBuffer(); ok = response.ok; if (!ok) failures += 1; }
     catch { failures += 1; }
     const elapsed = performance.now() - begin;
     samples.push(elapsed);

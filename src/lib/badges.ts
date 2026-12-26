@@ -1,7 +1,7 @@
 export type BadgeColorKey = 'lapis' | 'nile' | 'saffron' | 'vermilion';
 export type BadgeIconKey = 'compass' | 'attempt' | 'lens' | 'bridge' | 'return' | 'proof' | 'memory' | 'transfer' | 'finish';
 
-export type FahimBadge = {
+export type EvidenceBadge = {
   key: string;
   stageOrder: number;
   stageKey: string;
@@ -24,10 +24,10 @@ export type BadgeProgress = {
   totalCount: number;
   certificateCount: number;
   badgeXp: number;
-  badges: FahimBadge[];
+  badges: EvidenceBadge[];
 };
 
-export const BADGE_FALLBACK_CATALOG: FahimBadge[] = [
+export const BADGE_FALLBACK_CATALOG: EvidenceBadge[] = [
   ['starting_compass', 1, 'start', 'بوصلة البداية', 'Starting Compass', 'حوّلت هدفًا عامًا إلى نقطة بداية قابلة للقياس.', 'Turned a broad goal into a measurable starting point.', 'ابدأ أول تشخيص تعلّم.', 'Start your first learning diagnostic.', 'compass', 'lapis', 1, 25],
   ['brave_attempt', 2, 'practice', 'جرأة المحاولة', 'Brave Attempt', 'أظهرت فهمك الحقيقي قبل رؤية الإجابة.', 'Showed your real thinking before seeing the answer.', 'قدّم أول محاولة أصلية.', 'Submit your first original attempt.', 'attempt', 'saffron', 1, 35],
   ['gap_hunter', 3, 'insight', 'صيّاد الفجوات', 'Gap Hunter', 'حوّلت الخطأ إلى نمط يمكن فهمه ومعالجته.', 'Turned an error into an explainable, actionable pattern.', 'اكتشف أول نمط خطأ مفاهيمي.', 'Identify your first misconception pattern.', 'lens', 'vermilion', 1, 45],

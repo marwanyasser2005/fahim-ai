@@ -21,7 +21,7 @@ export function getStripeClient(secretKey = process.env.STRIPE_SECRET_KEY) {
     cachedClient = new Stripe(key, {
       maxNetworkRetries: 2,
       timeout: 15_000,
-      appInfo: { name: 'FAHIM Learning OS', version: '6.1' },
+      appInfo: { name: 'TAKHTA Learning OS', version: '6.1' },
     });
     cachedSecret = key;
   }
@@ -49,7 +49,8 @@ export async function createStripeCheckoutSession({ orderId, plan, user, fullNam
         recurring: { interval: plan.code === 'plus_annual' ? 'year' : 'month' },
         product_data: {
           name: plan.label,
-          description: 'Verified-learning access for FAHIM Learning OS',
+          description: 'Verified-learning access for TAKHTA Learning OS',
+          // Metadata keys keep the former product prefix: webhooks for open orders read them.
           metadata: { fahim_plan_code: plan.code },
         },
       },

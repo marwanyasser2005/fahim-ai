@@ -5,7 +5,7 @@ import { getStudyStats, recordStudyAction } from "@/lib/studyProgress";
 import { loadLearningSessions } from "@/lib/learningEvidence";
 import { readScopedJson, writeScopedJson } from "@/lib/userScope";
 import { displayLabel } from "@/lib/displayLabels";
-import FahimTutorSidecar from "@/components/learning/FahimTutorSidecar";
+import TutorSidecar from "@/components/learning/TutorSidecar";
 import LearningEvidencePanel from "@/components/learning/LearningEvidencePanel";
 
 export default function Workspace({ language }: { language: "ar" | "en" }) {
@@ -24,7 +24,7 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
       grade?: string;
       subject?: string;
       topic?: string;
-    }>("fahim-study-profile", {}),
+    }>("takhta-study-profile", {}),
   }));
   const [stats, setStats] = useState(getStudyStats);
   const [sessions, setSessions] = useState(loadLearningSessions);
@@ -34,11 +34,11 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
       setStats(getStudyStats());
       setSessions(loadLearningSessions());
     };
-    window.addEventListener("fahim-progress", refresh);
-    window.addEventListener("fahim-evidence", refresh);
+    window.addEventListener("takhta-progress", refresh);
+    window.addEventListener("takhta-evidence", refresh);
     return () => {
-      window.removeEventListener("fahim-progress", refresh);
-      window.removeEventListener("fahim-evidence", refresh);
+      window.removeEventListener("takhta-progress", refresh);
+      window.removeEventListener("takhta-evidence", refresh);
     };
   }, []);
   const session = sessions.find(
@@ -53,16 +53,16 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
   const start = (event: FormEvent) => {
     event.preventDefault();
     if (profile.topic.trim().length < 3) return;
-    writeScopedJson("fahim-study-profile", profile);
+    writeScopedJson("takhta-study-profile", profile);
     recordStudyAction("session", profile.topic);
-    navigate(`/ask-fahim?${params}`);
+    navigate(`/tutor?${params}`);
   };
   const map = [
     ["المفهوم", "Concept", "/workspace"],
     ["المصدر", "Source", `/library?${params}`],
     ["المحاولة", "Attempt", `/quiz-lab?${params}`],
     ["التشخيص", "Diagnosis", `/quiz-lab?${params}`],
-    ["التدخل", "Intervention", `/ask-fahim?${params}`],
+    ["التدخل", "Intervention", `/tutor?${params}`],
     ["إعادة المحاولة", "Retry", `/quiz-lab?${params}`],
     ["الدليل", "Evidence", "/passport"],
     ["الاسترجاع", "Recall", "/review"],
@@ -75,7 +75,7 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
       >
         {[
           ["content", "المحتوى", "Content"],
-          ["tutor", "فَهيم", "Fahim"],
+          ["tutor", "تختة", "Takhta"],
           ["evidence", "الدليل", "Evidence"],
         ].map(([id, arabic, english]) => (
           <button
@@ -221,7 +221,7 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
             <LearningEvidencePanel session={session} language={language} />
           </div>
         </div>
-        <FahimTutorSidecar
+        <TutorSidecar
           session={session}
           topic={profile.topic}
           language={language}

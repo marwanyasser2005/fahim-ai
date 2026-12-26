@@ -4,14 +4,14 @@ import { consumeAiSession, refundAiSession, unlimitedAccessEnabled } from '../ap
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
-afterEach(() => { delete process.env.FAHIM_UNLIMITED_ACCESS; });
+afterEach(() => { delete process.env.TAKHTA_UNLIMITED_ACCESS; });
 
 describe('AI entitlement gate — launch (unlimited) policy', () => {
   it('is unlimited by default and re-meterable via env', () => {
     expect(unlimitedAccessEnabled()).toBe(true);
-    process.env.FAHIM_UNLIMITED_ACCESS = 'false';
+    process.env.TAKHTA_UNLIMITED_ACCESS = 'false';
     expect(unlimitedAccessEnabled()).toBe(false);
-    process.env.FAHIM_UNLIMITED_ACCESS = 'true';
+    process.env.TAKHTA_UNLIMITED_ACCESS = 'true';
     expect(unlimitedAccessEnabled()).toBe(true);
   });
 
@@ -23,7 +23,7 @@ describe('AI entitlement gate — launch (unlimited) policy', () => {
   });
 
   it('meters through consume_entitlement_v1 when the launch policy is disabled', async () => {
-    process.env.FAHIM_UNLIMITED_ACCESS = 'false';
+    process.env.TAKHTA_UNLIMITED_ACCESS = 'false';
     const allow = { rpc: vi.fn().mockResolvedValue({ data: true, error: null }) };
     expect(await consumeAiSession(allow)).toEqual({ allowed: true, metered: true });
     expect(allow.rpc).toHaveBeenCalledWith('consume_entitlement_v1', { target_key: 'ai_sessions_month', amount: 1 });

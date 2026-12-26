@@ -45,7 +45,7 @@ export async function createPaymobIntention({ orderId, plan, user, fullName, pho
   const config = getPaymobConfiguration();
   if (!config) throw new PaymobConfigurationError('Paymob checkout is not configured on this deployment.');
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  const firstName = parts.shift() || 'FAHIM';
+  const firstName = parts.shift() || 'TAKHTA';
   const lastName = parts.join(' ') || 'Learner';
   const response = await fetch(`${config.baseUrl}/v1/intention/`, {
     method: 'POST',
@@ -54,7 +54,7 @@ export async function createPaymobIntention({ orderId, plan, user, fullName, pho
       amount: plan.amountCents,
       currency: plan.currency,
       payment_methods: config.methods,
-      items: [{ name: plan.label, amount: plan.amountCents, description: `FAHIM plan ${plan.code}`, quantity: 1 }],
+      items: [{ name: plan.label, amount: plan.amountCents, description: `TAKHTA plan ${plan.code}`, quantity: 1 }],
       billing_data: { first_name: firstName, last_name: lastName, email: user.email, phone_number: phone },
       customer: { first_name: firstName, last_name: lastName, email: user.email },
       extras: { fahim_order_id: orderId, plan_code: plan.code },

@@ -7,8 +7,7 @@ import TrialBanner from '@/components/TrialBanner';
 import MobileDock from '@/components/MobileDock';
 import Home from '@/pages/Home';
 import ProductSidebar from '@/components/ProductSidebar';
-import { useAuth } from '@/contexts/AuthContext';
-import { OPEN_JUDGE_MODE } from '@/config/productMode';
+import { SITE_URL } from '@/config/site';
 
 export type Language = 'ar' | 'en';
 export type Theme = 'light' | 'dark' | 'system';
@@ -48,19 +47,24 @@ const PersonalPathBuilder = lazy(() => import('@/pages/PersonalPathBuilder'));
 const PersonalPathDetail = lazy(() => import('@/pages/PersonalPathDetail'));
 const AgentStudio = lazy(() => import('@/pages/AgentStudio'));
 const AIQuality = lazy(() => import('@/pages/AIQuality'));
+const ExamHub = lazy(() => import('@/pages/exam/ExamHub'));
+const ExamRun = lazy(() => import('@/pages/exam/ExamRun'));
+const ExamMock = lazy(() => import('@/pages/exam/ExamMock'));
+const ExamPlan = lazy(() => import('@/pages/exam/ExamPlan'));
+const ExamReport = lazy(() => import('@/pages/exam/ExamReport'));
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>(() => localStorage.getItem('fahim-language') === 'en' ? 'en' : 'ar');
+  const [language, setLanguage] = useState<Language>(() => localStorage.getItem('takhta-language') === 'en' ? 'en' : 'ar');
   const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('fahim-theme');
+    const stored = localStorage.getItem('takhta-theme');
     return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
   });
-  const [lowBandwidth, setLowBandwidth] = useState(() => localStorage.getItem('fahim-low-bandwidth') === 'true');
+  const [lowBandwidth, setLowBandwidth] = useState(() => localStorage.getItem('takhta-low-bandwidth') === 'true');
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    localStorage.setItem('fahim-language', language);
+    localStorage.setItem('takhta-language', language);
   }, [language]);
 
   useEffect(() => {
@@ -72,14 +76,14 @@ export default function App() {
       document.documentElement.dataset.theme = effective;
     };
     apply();
-    localStorage.setItem('fahim-theme', theme);
+    localStorage.setItem('takhta-theme', theme);
     media.addEventListener('change', apply);
     return () => media.removeEventListener('change', apply);
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.dataset.lowBandwidth = String(lowBandwidth);
-    localStorage.setItem('fahim-low-bandwidth', String(lowBandwidth));
+    localStorage.setItem('takhta-low-bandwidth', String(lowBandwidth));
   }, [lowBandwidth]);
 
   return <BrowserRouter><AppShell language={language} setLanguage={setLanguage} theme={theme} setTheme={setTheme} lowBandwidth={lowBandwidth} setLowBandwidth={setLowBandwidth} /></BrowserRouter>;
@@ -87,23 +91,28 @@ export default function App() {
 
 function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLowBandwidth }: { language: Language; setLanguage: (language: Language) => void; theme: Theme; setTheme: (theme: Theme) => void; lowBandwidth: boolean; setLowBandwidth: (value: boolean) => void }) {
   const location = useLocation();
-  const { user } = useAuth();
-  const product = Boolean(user && /^\/(dashboard|workspace|ask-fahim|agent|ai-quality|review|passport|knowledge-vault|library|teacher|admin|profile|support|quiz-lab|learning|course\/|personal-paths|personal-path\/|certificates|videos|studio|generation\/)/.test(location.pathname));
+  const product = /^\/(exam(\/|$)|dashboard|workspace|tutor|agent|ai-quality|review|passport|knowledge-vault|library|teacher|admin|profile|support|quiz-lab|learning|course\/|personal-paths|personal-path\/|certificates|videos|studio|generation\/)/.test(location.pathname);
   const showcaseMode = location.pathname === '/showcase';
-  const immersive = location.pathname === '/ask-fahim' || showcaseMode;
+  const immersive = location.pathname === '/tutor' || showcaseMode;
   useEffect(() => { if (!immersive) window.scrollTo({ top: 0, behavior: 'auto' }); }, [immersive, location.pathname]);
 
-  return <div className={`fahim-os flex min-h-screen flex-col bg-[var(--surface)] text-[var(--text)] transition-colors ${product ? 'has-product-sidebar' : ''}`}>
+  return <div className={`tk-os flex min-h-screen flex-col bg-[var(--surface)] text-[var(--text)] transition-colors ${product ? 'has-product-sidebar' : ''}`}>
     <RouteMetadata language={language} pathname={location.pathname} />
     <a href="#main-content" className="skip-link">{language === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
     {product && <ProductSidebar language={language} />}
-    {!showcaseMode && <Navbar language={language} setLanguage={setLanguage} theme={theme} setTheme={setTheme} lowBandwidth={lowBandwidth} setLowBandwidth={setLowBandwidth} />}
+    {!showcaseMode && <Navbar language={language} setLanguage={setLanguage} theme={theme} setTheme={setTheme} lowBandwidth={lowBandwidth} setLowBandwidth={setLowBandwidth} product={product} />}
     {!showcaseMode && <TrialBanner language={language} />}
     <div id="main-content" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <div key={location.pathname} className="page-enter">
           <Suspense fallback={<PageSkeleton />}>
             <Routes location={location}>
               <Route path="/" element={<Home language={language} />} />
+              <Route path="/exam" element={<ExamHub language={language} />} />
+              <Route path="/exam/diagnose/:id" element={<ExamRun language={language} mode="diagnose" />} />
+              <Route path="/exam/practice/:id" element={<ExamRun language={language} mode="practice" />} />
+              <Route path="/exam/mock" element={<ExamMock language={language} />} />
+              <Route path="/exam/plan" element={<ExamPlan language={language} />} />
+              <Route path="/exam/report" element={<ExamReport language={language} />} />
               <Route path="/how-it-works" element={<HowItWorks language={language} />} />
               <Route path="/pricing" element={<Pricing language={language} />} />
               <Route path="/about" element={<About language={language} />} />
@@ -118,7 +127,8 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
               <Route path="/videos" element={<ProtectedRoute><Videos language={language} /></ProtectedRoute>} />
               <Route path="/library" element={<ProtectedRoute><Library language={language} /></ProtectedRoute>} />
               <Route path="/resources" element={<Resources language={language} />} />
-              <Route path="/ask-fahim" element={<ProtectedRoute><AiTutor language={language} /></ProtectedRoute>} />
+              <Route path="/tutor" element={<ProtectedRoute><AiTutor language={language} /></ProtectedRoute>} />
+              <Route path="/ask-fahim" element={<Navigate to={{ pathname: '/tutor', search: location.search }} state={location.state} replace />} />
               <Route path="/agent" element={<ProtectedRoute><AgentStudio language={language} /></ProtectedRoute>} />
               <Route path="/generation/:generationId" element={<ProtectedRoute><GenerationDetail language={language} /></ProtectedRoute>} />
               <Route path="/quiz-lab" element={<ProtectedRoute><QuizLab language={language} /></ProtectedRoute>} />
@@ -137,10 +147,10 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
               <Route path="/personal-paths" element={<ProtectedRoute><PersonalPathBuilder language={language} /></ProtectedRoute>} />
               <Route path="/personal-path/:id" element={<ProtectedRoute><PersonalPathDetail language={language} /></ProtectedRoute>} />
               <Route path="/onboarding" element={<ProtectedRoute requireOnboarding={false}><Onboarding language={language} /></ProtectedRoute>} />
-              <Route path="/login" element={OPEN_JUDGE_MODE ? <Navigate to="/dashboard" replace /> : <Auth language={language} mode="login" />} />
-              <Route path="/register" element={OPEN_JUDGE_MODE ? <Navigate to="/dashboard" replace /> : <Auth language={language} mode="register" />} />
-              <Route path="/forgot-password" element={OPEN_JUDGE_MODE ? <Navigate to="/dashboard" replace /> : <Auth language={language} mode="forgot" />} />
-              <Route path="/reset-password" element={OPEN_JUDGE_MODE ? <Navigate to="/dashboard" replace /> : <Auth language={language} mode="reset" />} />
+              <Route path="/login" element={<Auth language={language} mode="login" />} />
+              <Route path="/register" element={<Auth language={language} mode="register" />} />
+              <Route path="/forgot-password" element={<Auth language={language} mode="forgot" />} />
+              <Route path="/reset-password" element={<Auth language={language} mode="reset" />} />
               <Route path="/contact" element={<Navigate to="/resources" replace />} />
               <Route path="/gamification" element={<Navigate to="/dashboard" replace />} />
               <Route path="/community-forum" element={<Navigate to="/workspace" replace />} />
@@ -155,64 +165,70 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
           </Suspense>
         </div>
     </div>
-    <MobileDock language={language} immersive={immersive} />
-    {!immersive && <Footer language={language} />}
+    <MobileDock language={language} hidden={!product || immersive || /^\/exam\/(mock|diagnose|practice)/.test(location.pathname)} />
+    {!immersive && !product && <Footer language={language} />}
   </div>;
 }
 
 const routeTitles: Record<string, { ar: string; en: string }> = {
-  '/': { ar: 'فَهيم | نظام تشغيل للفهم الموثق', en: 'Fahim | Verified Learning OS' },
-  '/how-it-works': { ar: 'كيف يعمل فَهيم | من المصدر إلى الدليل', en: 'How Fahim works | From source to evidence' },
-  '/courses': { ar: 'مسارات فَهيم التعليمية', en: 'Fahim learning paths' },
-  '/personal-paths': { ar: 'أنشئ مسارك الشخصي بالذكاء الاصطناعي | فَهيم', en: 'Build your AI learning path | Fahim' },
-  '/pricing': { ar: 'أسعار فَهيم | 30 يومًا دون بطاقة', en: 'Fahim pricing | 30 days, no card' },
-  '/about': { ar: 'عن فَهيم والمؤسس مروان عبد الغفار', en: 'About Fahim and founder Marwan Abdelghaffar' },
-  '/showcase': { ar: 'عرض فَهيم | افهمها، اثبتها، افتكرها', en: 'Fahim Showcase | Learn it. Prove it. Remember it.' },
-  '/evidence': { ar: 'غرفة أدلة فَهيم | ما يعمل وما لم يُقَس بعد', en: 'Fahim Evidence Room | What works and what is not measured yet' },
-  '/passport': { ar: 'جواز التعلّم | فَهيم', en: 'Learning Passport | Fahim' },
-  '/certificates': { ar: 'شهاداتي القابلة للتحقق | فَهيم', en: 'My verifiable credentials | Fahim' },
-  '/dashboard': { ar: 'مهمة اليوم | فَهيم', en: 'Today | Fahim' },
-  '/teacher': { ar: 'غرفة قيادة المعلم | فَهيم', en: 'Teacher command room | Fahim' },
-  '/trust': { ar: 'مركز الثقة | فَهيم', en: 'Trust Center | Fahim' },
-  '/privacy': { ar: 'الخصوصية والبيانات | فَهيم', en: 'Privacy and data | Fahim' },
-  '/terms': { ar: 'شروط الاستخدام | فَهيم', en: 'Terms of use | Fahim' },
-  '/ai-policy': { ar: 'سياسة الذكاء الاصطناعي | فَهيم', en: 'AI policy | Fahim' },
-  '/credentials-policy': { ar: 'سياسة الشارات والشهادات | فَهيم', en: 'Badge and credential policy | Fahim' },
-  '/onboarding': { ar: 'إعداد مسارك | فَهيم', en: 'Set up your path | Fahim' },
-  '/login': { ar: 'تسجيل الدخول | فَهيم', en: 'Sign in | Fahim' },
-  '/register': { ar: 'إنشاء حساب | فَهيم', en: 'Create your account | Fahim' },
-  '/forgot-password': { ar: 'استعادة كلمة المرور | فَهيم', en: 'Recover your password | Fahim' },
-  '/reset-password': { ar: 'كلمة مرور جديدة | فَهيم', en: 'Set a new password | Fahim' },
-  '/resources': { ar: 'مصادر مصر التعليمية | فَهيم', en: 'Egypt learning sources | Fahim' },
-  '/library': { ar: 'البحث والمكتبة | فَهيم', en: 'Search & library | Fahim' },
-  '/mobile-app': { ar: 'تطبيق الجوال | فَهيم', en: 'Mobile app | Fahim' },
-  '/support': { ar: 'الدعم | فَهيم', en: 'Support | Fahim' },
-  '/workspace': { ar: 'مساحة تعلّمي | فَهيم', en: 'My learning workspace | Fahim' },
-  '/ask-fahim': { ar: 'اسأل فَهيم', en: 'Ask Fahim' },
-  '/agent': { ar: 'وكيل فَهيم المعلّم | Agent Studio', en: 'Fahim Agent Studio' },
-  '/review': { ar: 'المراجعة المتباعدة | فَهيم', en: 'Spaced review | Fahim' },
-  '/knowledge-vault': { ar: 'خزانة المعرفة | فَهيم', en: 'Knowledge vault | Fahim' },
-  '/quiz-lab': { ar: 'مختبر التقييم | فَهيم', en: 'Assessment lab | Fahim' },
-  '/learning': { ar: 'الدرس | فَهيم', en: 'Lesson | Fahim' },
-  '/videos': { ar: 'فيديوهات التعلّم | فَهيم', en: 'Learning videos | Fahim' },
-  '/studio': { ar: 'استوديو المحتوى | فَهيم', en: 'Creator studio | Fahim' },
-  '/profile': { ar: 'حسابي | فَهيم', en: 'My account | Fahim' },
-  '/admin': { ar: 'لوحة الإدارة | فَهيم', en: 'Admin console | Fahim' },
+  '/': { ar: 'تختة | استعد للثانوية العامة والبكالوريا', en: 'Takhta | Prepare for Egypt’s secondary exams' },
+  '/exam': { ar: 'التشخيص والتدريب | تختة', en: 'Diagnose and practise | Takhta' },
+  '/exam/mock': { ar: 'امتحان تجريبي | تختة', en: 'Mock exam | Takhta' },
+  '/exam/plan': { ar: 'خطة المذاكرة | تختة', en: 'Study plan | Takhta' },
+  '/exam/report': { ar: 'تقرير ولي الأمر | تختة', en: 'Parent report | Takhta' },
+  '/how-it-works': { ar: 'كيف تعمل تختة | من المصدر إلى الدليل', en: 'How Takhta works | From source to evidence' },
+  '/courses': { ar: 'مسارات تختة التعليمية', en: 'Takhta learning paths' },
+  '/personal-paths': { ar: 'أنشئ مسارك الشخصي بالذكاء الاصطناعي | تختة', en: 'Build your AI learning path | Takhta' },
+  '/pricing': { ar: 'أسعار تختة', en: 'Takhta pricing' },
+  '/about': { ar: 'عن تختة والمؤسس مروان عبد الغفار', en: 'About Takhta and founder Marwan Abdelghaffar' },
+  '/showcase': { ar: 'جولة في تختة', en: 'A tour of Takhta' },
+  '/evidence': { ar: 'ما قسناه وما لم نقسه | تختة', en: 'What we have measured | Takhta' },
+  '/passport': { ar: 'جواز التعلّم | تختة', en: 'Learning Passport | Takhta' },
+  '/certificates': { ar: 'شهاداتي القابلة للتحقق | تختة', en: 'My verifiable credentials | Takhta' },
+  '/dashboard': { ar: 'مهمة اليوم | تختة', en: 'Today | Takhta' },
+  '/teacher': { ar: 'غرفة قيادة المعلم | تختة', en: 'Teacher command room | Takhta' },
+  '/trust': { ar: 'مركز الثقة | تختة', en: 'Trust Center | Takhta' },
+  '/privacy': { ar: 'الخصوصية والبيانات | تختة', en: 'Privacy and data | Takhta' },
+  '/terms': { ar: 'شروط الاستخدام | تختة', en: 'Terms of use | Takhta' },
+  '/ai-policy': { ar: 'سياسة الذكاء الاصطناعي | تختة', en: 'AI policy | Takhta' },
+  '/credentials-policy': { ar: 'سياسة الشارات والشهادات | تختة', en: 'Badge and credential policy | Takhta' },
+  '/onboarding': { ar: 'إعداد مسارك | تختة', en: 'Set up your path | Takhta' },
+  '/login': { ar: 'تسجيل الدخول | تختة', en: 'Sign in | Takhta' },
+  '/register': { ar: 'إنشاء حساب | تختة', en: 'Create your account | Takhta' },
+  '/forgot-password': { ar: 'استعادة كلمة المرور | تختة', en: 'Recover your password | Takhta' },
+  '/reset-password': { ar: 'كلمة مرور جديدة | تختة', en: 'Set a new password | Takhta' },
+  '/resources': { ar: 'مصادر مصر التعليمية | تختة', en: 'Egypt learning sources | Takhta' },
+  '/library': { ar: 'البحث والمكتبة | تختة', en: 'Search & library | Takhta' },
+  '/mobile-app': { ar: 'تطبيق الجوال | تختة', en: 'Mobile app | Takhta' },
+  '/support': { ar: 'الدعم | تختة', en: 'Support | Takhta' },
+  '/workspace': { ar: 'مساحة تعلّمي | تختة', en: 'My learning workspace | Takhta' },
+  '/tutor': { ar: 'اسأل المعلّم', en: 'Ask the tutor' },
+  '/agent': { ar: 'وكيل تختة المعلّم | Agent Studio', en: 'Takhta Agent Studio' },
+  '/review': { ar: 'المراجعة المتباعدة | تختة', en: 'Spaced review | Takhta' },
+  '/knowledge-vault': { ar: 'خزانة المعرفة | تختة', en: 'Knowledge vault | Takhta' },
+  '/quiz-lab': { ar: 'مختبر التقييم | تختة', en: 'Assessment lab | Takhta' },
+  '/learning': { ar: 'الدرس | تختة', en: 'Lesson | Takhta' },
+  '/videos': { ar: 'فيديوهات التعلّم | تختة', en: 'Learning videos | Takhta' },
+  '/studio': { ar: 'استوديو المحتوى | تختة', en: 'Creator studio | Takhta' },
+  '/profile': { ar: 'حسابي | تختة', en: 'My account | Takhta' },
+  '/admin': { ar: 'لوحة الإدارة | تختة', en: 'Admin console | Takhta' },
 };
 
 const prefixTitles: Array<[string, { ar: string; en: string }]> = [
-  ['/course/', { ar: 'المسار التعليمي | فَهيم', en: 'Learning path | Fahim' }],
-  ['/personal-path/', { ar: 'مساري الشخصي | فَهيم', en: 'My personal learning path | Fahim' }],
-  ['/verify/', { ar: 'تحقق من شهادة | فَهيم', en: 'Verify a credential | Fahim' }],
-  ['/generation/', { ar: 'تفاصيل التوليد | فَهيم', en: 'Generation detail | Fahim' }],
+  ['/exam/diagnose/', { ar: 'التشخيص | تختة', en: 'Diagnostic | Takhta' }],
+  ['/exam/practice/', { ar: 'تدريب | تختة', en: 'Practice | Takhta' }],
+  ['/course/', { ar: 'المسار التعليمي | تختة', en: 'Learning path | Takhta' }],
+  ['/personal-path/', { ar: 'مساري الشخصي | تختة', en: 'My personal learning path | Takhta' }],
+  ['/verify/', { ar: 'تحقق من شهادة | تختة', en: 'Verify a credential | Takhta' }],
+  ['/generation/', { ar: 'تفاصيل التوليد | تختة', en: 'Generation detail | Takhta' }],
 ];
 
 function RouteMetadata({ language, pathname }: { language: Language; pathname: string }) {
   useEffect(() => {
     const exact = routeTitles[pathname] ?? prefixTitles.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? null;
-    document.title = exact?.[language] || (language === 'ar' ? 'فَهيم | نظام تشغيل للفهم الموثق' : 'Fahim | Verified Learning OS');
+    document.title = exact?.[language] || (language === 'ar' ? 'تختة | استعد للثانوية العامة والبكالوريا' : 'Takhta | Prepare for Egypt’s secondary exams');
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = `https://fahim-ai-egypt.vercel.app${pathname === '/' ? '/' : pathname}`;
+    if (canonical) canonical.href = `${SITE_URL}${pathname}`;
   }, [language, pathname]);
   return null;
 }

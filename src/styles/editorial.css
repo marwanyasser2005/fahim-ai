@@ -1,22 +1,22 @@
-/* Fahim Release 11 — editorial polish layer.
+/* Takhta Release 11 — editorial polish layer.
    Loaded after learning-os.css, so it can retune the shared class vocabulary
    that the normaliser already owns, without touching product-specific rules.
    Everything here is expressed against classes the whole site already uses
-   (atlas-*, fahim-*, learning-*), which is what makes one file reach every
+   (atlas-*, tk-*, learning-*), which is what makes one file reach every
    route: public pages, the product shell, and the credential surfaces. */
 
 /* ------------------------------------------------------------------
    1. Typography — Arabic reads thinner than Latin at the same weight, so
    the UI floor is lifted and display headings are set heavier and tighter.
    ------------------------------------------------------------------ */
-html[lang="ar"] .fahim-os {
+html[lang="ar"] .tk-os {
   /* learning-os.css pins the shell to 400, which renders Arabic UI text
      noticeably faint on Windows; 500 restores stroke weight without
      reading as bold. */
   font-weight: 500;
 }
 
-html[lang="ar"] .fahim-os :is(h1, h2, h3, h4) {
+html[lang="ar"] .tk-os :is(h1, h2, h3, h4) {
   font-family: var(--font-display-ar);
   font-weight: 800;
   letter-spacing: 0;
@@ -24,31 +24,31 @@ html[lang="ar"] .fahim-os :is(h1, h2, h3, h4) {
 }
 
 /* Display headings carry the page identity: heavier, tighter, no orphan line. */
-html[lang="ar"] .fahim-os :is(h1, h2):is(.atlas-display, .workspace-title, .showcase-title) {
+html[lang="ar"] .tk-os :is(h1, h2):is(.atlas-display, .workspace-title, .showcase-title) {
   font-weight: 800;
   line-height: 1.34;
 }
-html[lang="ar"] .fahim-os h1:is(.atlas-display, .workspace-title, .showcase-title) { line-height: 1.3; }
-.fahim-os h1:is(.atlas-display, .workspace-title, .showcase-title),
-.fahim-os :is(.evidence-room-hero, .dashboard-hero) h1 { font-weight: 800; }
+html[lang="ar"] .tk-os h1:is(.atlas-display, .workspace-title, .showcase-title) { line-height: 1.3; }
+.tk-os h1:is(.atlas-display, .workspace-title, .showcase-title),
+.tk-os :is(.evidence-room-hero, .dashboard-hero) h1 { font-weight: 800; }
 
 /* Metadata that anchors every section header must stay legible at 100% zoom. */
-.fahim-os :is(.atlas-kicker, .atlas-section-number, .section-kicker, .atlas-label) {
+.tk-os :is(.atlas-kicker, .atlas-section-number, .section-kicker, .atlas-label) {
   font-size: 0.8125rem;
   font-weight: 800;
   line-height: 1.6;
 }
-html[lang="ar"] .fahim-os :is(.atlas-kicker, .atlas-section-number, .section-kicker, .atlas-label) {
+html[lang="ar"] .tk-os :is(.atlas-kicker, .atlas-section-number, .section-kicker, .atlas-label) {
   letter-spacing: 0;
 }
 
 /* Long-form copy: avoid single-word last lines without changing rhythm. */
-.fahim-os :is(p, li, dd, blockquote) { text-wrap: pretty; }
-.fahim-os :is(h1, h2, h3) { text-wrap: balance; }
+.tk-os :is(p, li, dd, blockquote) { text-wrap: pretty; }
+.tk-os :is(h1, h2, h3) { text-wrap: balance; }
 
 /* Arabic glyphs run visually smaller than Latin at the same nominal size, so
    the 12px tier is lifted one step for Arabic only. */
-html[lang="ar"] .fahim-os [class~="text-xs"] { font-size: 0.8125rem; }
+html[lang="ar"] .tk-os [class~="text-xs"] { font-size: 0.8125rem; }
 
 .atlas-label { color: var(--muted); font-size: 0.8125rem; font-weight: 700; }
 .atlas-field {
@@ -67,36 +67,36 @@ textarea.atlas-field { min-height: 5.5rem; }
 /* ------------------------------------------------------------------
    2. Surfaces — one radius/shadow language across every card family.
    ------------------------------------------------------------------ */
-.fahim-os :is(.premium-card, .atlas-panel, .learning-panel, .atlas-metric, .atlas-ledger-row) {
+.tk-os :is(.premium-card, .atlas-panel, .learning-panel, .atlas-metric, .atlas-ledger-row) {
   border-radius: var(--radius-card);
 }
-.fahim-os :is(.atlas-primary, .premium-button, .workspace-start, .atlas-secondary, .premium-button-secondary, .atlas-tab, .atlas-filter) {
+.tk-os :is(.atlas-primary, .premium-button, .workspace-start, .atlas-secondary, .premium-button-secondary, .atlas-tab, .atlas-filter) {
   font-weight: 800;
 }
-.fahim-os .atlas-search { border-radius: var(--radius-panel); }
-.fahim-os .atlas-search input { font-weight: 600; }
-.fahim-os .atlas-index { border-radius: 0.85rem; font-weight: 800; }
+.tk-os .atlas-search { border-radius: var(--radius-panel); }
+.tk-os .atlas-search input { font-weight: 600; }
+.tk-os .atlas-index { border-radius: 0.85rem; font-weight: 800; }
 
 /* Interactive surfaces share one hover language: a short lift, never a jump. */
 @media (hover: hover) {
-  .fahim-os :is(.atlas-metric, .learning-metric, .workspace-step-card, .badge-trail-grid > li) {
+  .tk-os :is(.atlas-metric, .learning-metric, .workspace-step-card, .badge-trail-grid > li) {
     transition: transform 0.18s var(--ease-premium), border-color 0.18s var(--ease-premium),
       box-shadow 0.18s var(--ease-premium);
   }
-  .fahim-os :is(.atlas-metric, .learning-metric):hover { transform: translateY(-3px); }
+  .tk-os :is(.atlas-metric, .learning-metric):hover { transform: translateY(-3px); }
 }
 
 /* ------------------------------------------------------------------
    3. Interaction — visible, consistent feedback everywhere.
    ------------------------------------------------------------------ */
-.fahim-os :is(a, button, [role="button"], summary, input, textarea, select):focus-visible {
+.tk-os :is(a, button, [role="button"], summary, input, textarea, select):focus-visible {
   outline: 3px solid color-mix(in srgb, var(--nile) 62%, transparent);
   outline-offset: 2px;
   border-radius: var(--radius-control);
 }
-.fahim-os :is(button, a) { -webkit-tap-highlight-color: transparent; }
+.tk-os :is(button, a) { -webkit-tap-highlight-color: transparent; }
 
-::selection { background: var(--saffron); color: #14213d; }
+::selection { background: var(--saffron); color: #141c44; }
 
 /* Slim, theme-aware scrollbars keep dense product panes calm. */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
@@ -116,62 +116,62 @@ textarea.atlas-field { min-height: 5.5rem; }
 /* ------------------------------------------------------------------
    4. Media & data — predictable sizing and aligned figures.
    ------------------------------------------------------------------ */
-.fahim-os img { max-width: 100%; height: auto; }
-.fahim-os :is(svg, img) { flex-shrink: 0; }
-.fahim-os :is(table, .fahim-certificate-meta, .tabular-nums) { font-variant-numeric: tabular-nums; }
+.tk-os img { max-width: 100%; height: auto; }
+.tk-os :is(svg, img) { flex-shrink: 0; }
+.tk-os :is(table, .tk-certificate-meta, .tabular-nums) { font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------------------
    5. Motion — every animation becomes opt-in, never a barrier.
    ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .fahim-os * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .tk-os * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 /* ------------------------------------------------------------------
    6. Brand Identity V3.2 — exact symbol, responsive bilingual lockup.
    ------------------------------------------------------------------ */
-.fahim-v32-lockup { display: inline-flex; min-width: 0; align-items: center; gap: .72rem; color: var(--text); line-height: 1; }
-.fahim-v32-symbol { display: grid; width: 3rem; height: 3rem; flex: 0 0 auto; place-items: center; border-radius: .9rem; transition: transform var(--motion-fast) var(--ease-premium); }
-.fahim-v32-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.fahim-v32-copy { display: grid; min-width: 0; gap: .22rem; }
-.fahim-v32-copy strong { color: currentColor; font-family: var(--font-brand-ar); font-size: 1.28rem; font-weight: 850; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
-.fahim-v32-copy strong[lang="en"] { font-family: var(--font-display-en); font-size: 1.18rem; font-weight: 900; letter-spacing: -.035em; }
-.fahim-v32-copy strong[lang="en"] span { color: var(--muted); font-weight: 650; }
-.fahim-v32-copy small { overflow: hidden; color: var(--muted); font-family: var(--font-body-ar); font-size: .62rem; font-weight: 700; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
-[dir="ltr"] .fahim-v32-copy small { font-family: var(--font-body-en); letter-spacing: .08em; }
-.fahim-v32-lockup.is-compact .fahim-v32-symbol { width: 2.75rem; height: 2.75rem; }
-.fahim-v32-lockup.on-dark { color: #fff; }
-.fahim-v32-lockup.on-dark .fahim-v32-symbol { width: 3.55rem; height: 3.55rem; border: 1px solid rgba(255,255,255,.18); background: #f6f4ee; padding: .42rem; box-shadow: 4px 4px 0 #f2b84b; }
-.fahim-v32-lockup.on-dark .fahim-v32-copy small { color: #8fe1dc; }
-.fahim-brand-lockup:hover .fahim-v32-symbol,
-.sidebar-brand:hover .fahim-v32-symbol,
-.fahim-footer-brand:hover .fahim-v32-symbol { transform: translateY(-2px); }
-.sidebar-brand .fahim-v32-symbol { width: 2.7rem; height: 2.7rem; }
-.sidebar-brand .fahim-v32-copy strong { font-size: 1.08rem; }
-.sidebar-brand .fahim-v32-copy small { max-width: 9rem; font-size: .56rem; }
+.tk-brand-lockup { display: inline-flex; min-width: 0; align-items: center; gap: .72rem; color: var(--text); line-height: 1; }
+.tk-brand-symbol { display: grid; width: 3rem; height: 3rem; flex: 0 0 auto; place-items: center; border-radius: .9rem; transition: transform var(--motion-fast) var(--ease-premium); }
+.tk-brand-symbol img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tk-brand-copy { display: grid; min-width: 0; gap: .22rem; }
+.tk-brand-copy strong { color: currentColor; font-family: var(--font-brand-ar); font-size: 1.28rem; font-weight: 850; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
+.tk-brand-copy strong[lang="en"] { font-family: var(--font-display-en); font-size: 1.18rem; font-weight: 900; letter-spacing: -.035em; }
+.tk-brand-copy strong[lang="en"] span { color: var(--muted); font-weight: 650; }
+.tk-brand-copy small { overflow: hidden; color: var(--muted); font-family: var(--font-body-ar); font-size: .62rem; font-weight: 700; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+[dir="ltr"] .tk-brand-copy small { font-family: var(--font-body-en); letter-spacing: .08em; }
+.tk-brand-lockup.is-compact .tk-brand-symbol { width: 2.75rem; height: 2.75rem; }
+.tk-brand-lockup.on-dark { color: #fff; }
+.tk-brand-lockup.on-dark .tk-brand-symbol { width: 3.55rem; height: 3.55rem; border: 1px solid rgba(255,255,255,.18); background: #f5f7fc; padding: .42rem; box-shadow: 4px 4px 0 #ffd84d; }
+.tk-brand-lockup.on-dark .tk-brand-copy small { color: #a9d9c8; }
+.tk-brand-lockup:hover .tk-brand-symbol,
+.sidebar-brand:hover .tk-brand-symbol,
+.tk-footer-brand:hover .tk-brand-symbol { transform: translateY(-2px); }
+.sidebar-brand .tk-brand-symbol { width: 2.7rem; height: 2.7rem; }
+.sidebar-brand .tk-brand-copy strong { font-size: 1.08rem; }
+.sidebar-brand .tk-brand-copy small { max-width: 9rem; font-size: .56rem; }
 [dir="ltr"] :is(.atlas-display, .showcase-title, .showcase-section-head h2, .showcase-stage h3) { font-family: var(--font-display-en); }
 html[lang="ar"] :is(h1, h2, h3, .atlas-display) { font-family: var(--font-display-ar); }
 html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
 
 @media (max-width: 420px) {
-  .fahim-brand-lockup > .fahim-v32-lockup { display: inline-flex; }
-  .fahim-brand-lockup .fahim-v32-copy,
-  .sidebar-brand .fahim-v32-copy { display: none; }
-  .fahim-v32-symbol { width: 2.7rem; height: 2.7rem; }
+  .tk-brand-lockup > .tk-brand-lockup { display: inline-flex; }
+  .tk-brand-lockup .tk-brand-copy,
+  .sidebar-brand .tk-brand-copy { display: none; }
+  .tk-brand-symbol { width: 2.7rem; height: 2.7rem; }
 }
 
 /* Credentials inherit the V3.2 seal instead of the retired multi-colour mark. */
-.fahim-certificate { background: #f6f4ee; border-color: rgba(20,33,61,.24); }
-.fahim-certificate::after { background: radial-gradient(circle at 10% 12%, rgba(242,184,75,.17), transparent 28%), radial-gradient(circle at 88% 80%, rgba(15,139,131,.13), transparent 30%), radial-gradient(rgba(20,33,61,.055) .8px, transparent .8px); background-size: auto, auto, 24px 24px; }
-.fahim-certificate-rail { background: linear-gradient(90deg,#14213d 0 48%,#0f8b83 48% 78%,#f2b84b 78%); }
-.fahim-certificate-seal { display: grid; width: 4.5rem; height: 4.5rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(20,33,61,.18); border-radius: 999px; background: #f6f4ee; padding: .45rem; box-shadow: 0 0 0 4px rgba(242,184,75,.2); }
-.fahim-certificate-seal img { width: 100%; height: 100%; object-fit: contain; }
-.fahim-certificate-level { border-color: rgba(15,139,131,.3); background: rgba(15,139,131,.08); color: #0b6f69 !important; }
-.fahim-certificate-evidence { border-color: rgba(15,139,131,.26); background: rgba(15,139,131,.075); color: #0b6f69; }
-.fahim-certificate-award h3,
-.fahim-certificate-url { color: #0b6f69; }
-.fahim-certificate-award h2::after { background: linear-gradient(90deg,transparent,#f2b84b,#0f8b83,transparent); }
-.fahim-badge-emblem { filter: drop-shadow(0 12px 18px rgba(20,33,61,.16)); }
+.tk-certificate { background: #f5f7fc; border-color: rgba(20,28,68,.24); }
+.tk-certificate::after { background: radial-gradient(circle at 10% 12%, rgba(255,216,77,.17), transparent 28%), radial-gradient(circle at 88% 80%, rgba(15,139,131,.13), transparent 30%), radial-gradient(rgba(20,28,68,.055) .8px, transparent .8px); background-size: auto, auto, 24px 24px; }
+.tk-certificate-rail { background: linear-gradient(90deg,#141c44 0 48%,#0e6b52 48% 78%,#ffd84d 78%); }
+.tk-certificate-seal { display: grid; width: 4.5rem; height: 4.5rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(20,28,68,.18); border-radius: 999px; background: #f5f7fc; padding: .45rem; box-shadow: 0 0 0 4px rgba(255,216,77,.2); }
+.tk-certificate-seal img { width: 100%; height: 100%; object-fit: contain; }
+.tk-certificate-level { border-color: rgba(15,139,131,.3); background: rgba(15,139,131,.08); color: #0b5742 !important; }
+.tk-certificate-evidence { border-color: rgba(15,139,131,.26); background: rgba(15,139,131,.075); color: #0b5742; }
+.tk-certificate-award h3,
+.tk-certificate-url { color: #0b5742; }
+.tk-certificate-award h2::after { background: linear-gradient(90deg,transparent,#ffd84d,#0e6b52,transparent); }
+.tk-badge-emblem { filter: drop-shadow(0 12px 18px rgba(20,28,68,.16)); }
 .badge-trail-grid > li:not(.is-locked) { border-color: color-mix(in srgb,var(--nile) 28%,var(--border)); background: linear-gradient(145deg,color-mix(in srgb,var(--saffron) 5%,var(--panel)),var(--panel)); }
 
 /* ------------------------------------------------------------------
@@ -179,113 +179,113 @@ html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
    The previous mask was attached to the whole section, which also faded
    headings, search fields and filters toward the bottom of the hero.
    ------------------------------------------------------------------ */
-.fahim-os .atlas-grid {
+.tk-os .atlas-grid {
   position: relative;
   isolation: isolate;
   background-image: none;
   -webkit-mask-image: none;
   mask-image: none;
 }
-.fahim-os .atlas-grid::before {
+.tk-os .atlas-grid::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image: radial-gradient(circle at center, rgba(20,33,61,.1) 1px, transparent 1.25px);
+  background-image: radial-gradient(circle at center, rgba(20,28,68,.1) 1px, transparent 1.25px);
   background-size: 28px 28px;
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent 96%);
   mask-image: linear-gradient(to bottom, #000, transparent 96%);
   pointer-events: none;
   content: "";
 }
-.dark .fahim-os .atlas-grid::before {
+.dark .tk-os .atlas-grid::before {
   background-image: radial-gradient(circle at center, rgba(247,240,228,.1) 1px, transparent 1.25px);
 }
-.fahim-os .catalog-hero {
+.tk-os .catalog-hero {
   background:
     radial-gradient(circle at 82% 18%, color-mix(in srgb,var(--nile) 10%,transparent), transparent 28rem),
     var(--paper);
 }
-.fahim-os .catalog-hero :is(.atlas-display, p, input, button, label) { opacity: 1; }
-.fahim-os .catalog-filter-panel {
+.tk-os .catalog-hero :is(.atlas-display, p, input, button, label) { opacity: 1; }
+.tk-os .catalog-filter-panel {
   border-radius: 1.15rem .35rem 1.15rem 1.15rem;
   background: var(--panel);
   box-shadow: 5px 5px 0 var(--saffron), var(--shadow-md);
 }
-.fahim-os .catalog-control {
+.tk-os .catalog-control {
   background: var(--soft);
   box-shadow: inset 0 1px 0 var(--glass-highlight);
 }
-.fahim-os .catalog-control::placeholder,
-.fahim-os .catalog-search input::placeholder { color: var(--text-muted); opacity: 1; }
-.fahim-os .catalog-search {
+.tk-os .catalog-control::placeholder,
+.tk-os .catalog-search input::placeholder { color: var(--text-muted); opacity: 1; }
+.tk-os .catalog-search {
   border-color: var(--border-strong);
   background: var(--panel);
   box-shadow: 6px 6px 0 color-mix(in srgb,var(--saffron) 82%,transparent), var(--shadow-md);
 }
-.fahim-os .catalog-search label { background: var(--panel); }
-.fahim-os .catalog-search .atlas-search-button:disabled {
+.tk-os .catalog-search label { background: var(--panel); }
+.tk-os .catalog-search .atlas-search-button:disabled {
   background: color-mix(in srgb,var(--text) 42%,var(--panel));
   color: var(--on-solid);
   opacity: 1;
 }
-.fahim-os .catalog-filters .atlas-filter {
+.tk-os .catalog-filters .atlas-filter {
   border-color: var(--border-strong);
   background: var(--panel);
   color: var(--text-secondary);
 }
-.fahim-os .catalog-filters .atlas-filter-active {
+.tk-os .catalog-filters .atlas-filter-active {
   border-color: var(--brand-solid);
   background: var(--brand-solid);
   color: var(--on-solid);
 }
-.dark .fahim-os .catalog-hero {
+.dark .tk-os .catalog-hero {
   background:
     radial-gradient(circle at 82% 18%, rgba(112,216,209,.11), transparent 28rem),
     #0b1524;
 }
-.dark .fahim-os .catalog-filter-panel,
-.dark .fahim-os .catalog-search {
+.dark .tk-os .catalog-filter-panel,
+.dark .tk-os .catalog-search {
   border-color: var(--border-strong);
   background: #0d1829;
 }
-.dark .fahim-os .catalog-control,
-.dark .fahim-os .catalog-search label,
-.dark .fahim-os .catalog-filters .atlas-filter { background: #152238; }
+.dark .tk-os .catalog-control,
+.dark .tk-os .catalog-search label,
+.dark .tk-os .catalog-filters .atlas-filter { background: #152238; }
 
 /* ------------------------------------------------------------------
    9. Supplied achievement artwork — a live state layer around the exact
-   Fahim badge assets, with a separate transparent PNG download action.
+   Takhta badge assets, with a separate transparent PNG download action.
    ------------------------------------------------------------------ */
-.fahim-os .fahim-badge-emblem {
+.tk-os .tk-badge-emblem {
   display: grid;
   height: auto;
   aspect-ratio: 1;
   flex: 0 0 auto;
   place-items: center;
-  filter: drop-shadow(0 14px 24px rgba(20,33,61,.2));
+  filter: drop-shadow(0 14px 24px rgba(20,28,68,.2));
 }
-.fahim-os .fahim-badge-emblem.is-large { width: min(100%, 12.5rem); height: auto; }
-.fahim-os .fahim-badge-emblem.is-small { width: min(100%, 7.25rem); height: auto; }
-.fahim-os .fahim-badge-emblem img {
+.tk-os .tk-badge-emblem.is-large { width: min(100%, 12.5rem); height: auto; }
+.tk-os .tk-badge-emblem.is-small { width: min(100%, 7.25rem); height: auto; }
+.tk-os .tk-badge-emblem img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.fahim-os .fahim-badge-emblem.is-progress-art {
+.tk-os .tk-badge-emblem.is-progress-art {
   overflow: hidden;
   border: 1px solid color-mix(in srgb,var(--nile) 28%,var(--border));
   border-radius: 1.15rem .35rem 1.15rem 1.15rem;
   background: #061b2e;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
 }
-.fahim-os .fahim-badge-emblem.is-completed-art img { transform: scale(1.02); }
-.fahim-os .is-locked .fahim-badge-emblem {
-  filter: drop-shadow(0 12px 20px rgba(20,33,61,.16));
+.tk-os .tk-badge-emblem.is-completed-art img { transform: scale(1.02); }
+.tk-os .is-locked .tk-badge-emblem {
+  filter: drop-shadow(0 12px 20px rgba(20,28,68,.16));
   opacity: 1;
 }
-.fahim-os .badge-trail-grid > li { min-height: 24rem; gap: .65rem; }
-.fahim-os .badge-trail.is-compact .badge-trail-grid > li { min-height: 15.5rem; }
-.fahim-os .badge-download {
+.tk-os .badge-trail-grid > li { min-height: 24rem; gap: .65rem; }
+.tk-os .badge-trail.is-compact .badge-trail-grid > li { min-height: 15.5rem; }
+.tk-os .badge-download {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -300,20 +300,20 @@ html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
   font-weight: 800;
   transition: transform .18s var(--ease-premium), border-color .18s var(--ease-premium), background-color .18s var(--ease-premium);
 }
-.fahim-os .badge-download svg { width: 1rem; height: 1rem; }
+.tk-os .badge-download svg { width: 1rem; height: 1rem; }
 @media (hover: hover) {
-  .fahim-os .badge-download:hover {
+  .tk-os .badge-download:hover {
     transform: translateY(-2px);
     border-color: var(--nile);
     background: color-mix(in srgb,var(--nile) 14%,var(--panel));
   }
 }
 @media (max-width: 760px) {
-  .fahim-os .badge-trail-grid > li { min-height: 25rem; }
-  .fahim-os .fahim-badge-emblem.is-large { width: min(100%, 16rem); }
+  .tk-os .badge-trail-grid > li { min-height: 25rem; }
+  .tk-os .tk-badge-emblem.is-large { width: min(100%, 16rem); }
 }
 
 @media print {
-  .fahim-certificate { background: #f6f4ee !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .fahim-certificate-seal img { width: 100% !important; height: 100% !important; }
+  .tk-certificate { background: #f5f7fc !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .tk-certificate-seal img { width: 100% !important; height: 100% !important; }
 }

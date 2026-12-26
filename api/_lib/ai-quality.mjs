@@ -1,5 +1,5 @@
 /** Automatic screening, not scientific accuracy certification or human validation. */
-export const QUALITY_VERSION = 'fahim-quality-1';
+export const QUALITY_VERSION = 'takhta-quality-1';
 
 const words = (value) => String(value || '').toLowerCase().normalize('NFKC')
   .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/[\u064B-\u065F]/g, '')

@@ -8,12 +8,12 @@ const evaluator = readFileSync(new URL('../scripts/evaluate-learning-guards.mjs'
 const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
 const quiz = readFileSync(new URL('../api/quiz.mjs', import.meta.url), 'utf8');
 
-describe('competition evidence room', () => {
+describe('public evidence page', () => {
   it('publishes an inspectable, no-login evidence route', () => {
     expect(app).toContain('path="/evidence"');
     expect(app).toContain('<EvidenceRoom language={language} />');
-    expect(page).toContain('What works. What is measured.');
-    expect(page).toContain('ليست نتيجة لجنة');
+    expect(page).toContain('What we have measured, and what we have not');
+    expect(page).toContain('No accreditation from any ministry');
   });
 
   it('keeps product-contract coverage separate from outcome claims', () => {

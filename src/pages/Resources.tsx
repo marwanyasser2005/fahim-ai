@@ -7,9 +7,9 @@ type Category = 'all' | 'curriculum' | 'research' | 'platform' | 'career';
 
 const copy = {
   ar: {
-    tag: 'سجل مصادر فَهيم',
+    tag: 'سجل مصادر تختة',
     title: 'مصادر مصرية وعربية واضحة الملكية والنطاق.',
-    body: 'كل مصدر يعرض الجهة المالكة ونوع الاعتماد ونطاق المراحل وتاريخ آخر تحقق يدوي. فَهيم يوجهك إلى المصدر الأصلي ولا يدّعي اعتمادًا رسميًا.',
+    body: 'كل مصدر يعرض الجهة المالكة ونوع الاعتماد ونطاق المراحل وتاريخ آخر تحقق يدوي. تختة توجهك إلى المصدر الأصلي ولا تدّعي اعتمادًا رسميًا.',
     search: 'ابحث: فيزياء، الصف الثالث الثانوي، برمجة…',
     categories: { all: 'الكل', curriculum: 'المناهج', research: 'البحث', platform: 'منصات', career: 'المهارات' },
     open: 'فتح المصدر الأصلي',
@@ -20,9 +20,9 @@ const copy = {
     authority: { official: 'جهة رسمية', institutional: 'مؤسسة تعليمية', publisher: 'ناشر تعليمي', 'open-education': 'تعليم مفتوح' },
   },
   en: {
-    tag: 'Fahim source registry',
+    tag: 'Takhta source registry',
     title: 'Egyptian and Arabic sources with clear ownership and scope.',
-    body: 'Every entry shows its owner, authority type, stage coverage, and last manual verification date. Fahim routes to originals without claiming official accreditation.',
+    body: 'Every entry shows its owner, authority type, stage coverage, and last manual verification date. Takhta routes to originals without claiming official accreditation.',
     search: 'Search: physics, grade 12, programming…',
     categories: { all: 'All', curriculum: 'Curriculum', research: 'Research', platform: 'Platforms', career: 'Skills' },
     open: 'Open original source',
@@ -47,7 +47,7 @@ export default function Resources({ language }: ResourcesProps) {
   }), [category, language, normalized]);
 
   return <main className="min-h-[72vh] bg-[var(--surface)] pb-20">
-    <section className="atlas-grid border-b border-[var(--border)] bg-[var(--paper)] py-14 dark:bg-[#0b1116] sm:py-20">
+    <section className="atlas-grid border-b border-[var(--border)] bg-[var(--paper)] py-14 dark:bg-[#0a0f26] sm:py-20">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
         <p className="atlas-kicker"><BookOpenCheck className="h-4 w-4" />{t.tag}</p>
