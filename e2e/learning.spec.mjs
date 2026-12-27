@@ -155,6 +155,58 @@ test('public credential verification never labels an invalid signature as authen
   await page.route('**/rpc/verify_certificate_v3', route => route.fulfill({ json: { id: sessionId, certificate_number: 'FAH-2026-000000000001', status: 'issued', signature_valid: false, issued_at: '2026-10-07T00:00:00Z', learner_name: 'Synthetic learner', course_title: 'Synthetic path', evidence: { completedLessons: 1, totalLessons: 1, finalAssessmentScore: 80 } } }));
   await page.goto(`/verify/${sessionId}`);
   await expect(page.getByText('السجل موجود، لكن صحة الشهادة غير مؤكدة', { exact: false })).toBeVisible();
-  await expect(page.getByText('الشهادة صادرة وتوقيعها مطابق لسجل فَهيم.', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('دي شهادة إتمام من فَهيم، مش اعتماد حكومي', { exact: false })).toBeVisible();
+  await expect(page.getByText('الشهادة صادرة وتوقيعها مطابق لسجل رسّخلي.', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('دي شهادة إتمام من رسّخلي، مش اعتماد حكومي', { exact: false })).toBeVisible();
+});
+
+for (const lang of ['ar', 'en']) {
+  test('Rassikhli preview and tutor links in ' + lang, async ({ page }) => {
+    await fixtures(page, lang);
+    await page.goto('/');
+    await expect(page.locator(".fahim-navigation .fahim-v32-symbol img")).toBeVisible();
+    await expect(page.locator('.rs-message h1')).toContainText(lang === 'ar' ? 'افهمها' : 'Learn it');
+    const steps = page.locator('.hero-story-steps button');
+    await steps.nth(1).click();
+    await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.hero-story-content h2')).toHaveText(lang === 'ar' ? 'فرضية التشخيص' : 'Hypothesis');
+    await steps.nth(2).click();
+    const choices = page.locator(".rs-practice button");
+    await choices.first().click();
+    await expect(page.locator(".rs-practice [role=status]")).toContainText(lang === "ar" ? "جرّب تاني" : "Try again");
+    await choices.nth(1).click();
+    await expect(page.locator(".rs-practice [role=status]")).toContainText(lang === "ar" ? "صح!" : "Correct!");
+    await page.goto('/ask-fahim?source=bookmark');
+    await expect(page).toHaveURL(/\/tutor\?source=bookmark/);
+  });
+}
+
+test('study without cloud services and retry mistakes', async ({page})=>{
+  await page.route('https://fixture.supabase.co/**',r=>r.abort());
+  await page.goto('/practice');
+  for (const answer of ['3','250','8','1/2','99%','20']) {
+    await page.locator('.rs-answers').getByText(answer,{exact:true}).click();
+    await page.locator('.rs-note button').click();
+  }
+  await expect(page.locator('.rs-sheet h2')).toContainText('5 / 6');
+  await page.getByRole('button',{name:'راجع أخطائي'}).click();
+  await expect(page.locator('.rs-meter')).toContainText('1 / 1');
+  await page.locator('.rs-answers').getByText('4',{exact:true}).click();
+  await page.locator('.rs-note button').click();
+  await expect(page.locator('.rs-sheet h2')).toContainText('1 / 1');
+  await page.getByRole('button',{name:'خطة الامتحان'}).click();
+  await page.locator('.rs-sheet textarea').fill('A\nB');
+  const date = new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  await page.locator('.rs-sheet input[type=date]').fill(date);
+  await page.locator('.rs-sheet form button').click();
+  await expect(page.locator('.rs-schedule .rs-note')).toHaveCount(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('guest connection failure offers working practice without technical errors',async({page})=>{
+  await page.route('https://fixture.supabase.co/**',r=>r.abort());
+  await page.goto('/quiz-lab');
+  await expect(page.getByRole('heading',{name:'تعذر بدء جلسة الاستكشاف'})).toBeVisible({timeout:18000});
+  await expect(page.locator('main')).not.toContainText('Failed to fetch');
+  await page.getByRole('link',{name:'تدريب بدون حساب',exact:true}).click();
+  await expect(page.locator('.rs-answers button')).toHaveCount(3);
 });

@@ -11,7 +11,7 @@ describe('competition learning experience', () => {
     expect(navbar).toContain('"/quiz-lab"');
     expect(dock).toContain("to: '/quiz-lab'");
     expect(dock).toContain('primary: true');
-    expect(dock).not.toContain("to: '/ask-fahim', ar: 'اسأل'");
+    expect(dock).not.toContain("to: '/tutor', ar: 'اسأل'");
   });
 
   it('centres the dashboard on evidence, misconceptions, and retention', () => {

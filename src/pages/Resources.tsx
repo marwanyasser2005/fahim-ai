@@ -7,9 +7,9 @@ type Category = 'all' | 'curriculum' | 'research' | 'platform' | 'career';
 
 const copy = {
   ar: {
-    tag: 'سجل مصادر فَهيم',
+    tag: 'سجل مصادر رسّخلي',
     title: 'مصادر مصرية وعربية واضحة الملكية والنطاق.',
-    body: 'كل مصدر يعرض الجهة المالكة ونوع الاعتماد ونطاق المراحل وتاريخ آخر تحقق يدوي. فَهيم يوجهك إلى المصدر الأصلي ولا يدّعي اعتمادًا رسميًا.',
+    body: 'كل مصدر يعرض الجهة المالكة ونوع الاعتماد ونطاق المراحل وتاريخ آخر تحقق يدوي. رسّخلي يوجهك إلى المصدر الأصلي ولا يدّعي اعتمادًا رسميًا.',
     search: 'ابحث: فيزياء، الصف الثالث الثانوي، برمجة…',
     categories: { all: 'الكل', curriculum: 'المناهج', research: 'البحث', platform: 'منصات', career: 'المهارات' },
     open: 'فتح المصدر الأصلي',
@@ -20,9 +20,9 @@ const copy = {
     authority: { official: 'جهة رسمية', institutional: 'مؤسسة تعليمية', publisher: 'ناشر تعليمي', 'open-education': 'تعليم مفتوح' },
   },
   en: {
-    tag: 'Fahim source registry',
+    tag: 'Rassikhli source registry',
     title: 'Egyptian and Arabic sources with clear ownership and scope.',
-    body: 'Every entry shows its owner, authority type, stage coverage, and last manual verification date. Fahim routes to originals without claiming official accreditation.',
+    body: 'Every entry shows its owner, authority type, stage coverage, and last manual verification date. Rassikhli routes to originals without claiming official accreditation.',
     search: 'Search: physics, grade 12, programming…',
     categories: { all: 'All', curriculum: 'Curriculum', research: 'Research', platform: 'Platforms', career: 'Skills' },
     open: 'Open original source',

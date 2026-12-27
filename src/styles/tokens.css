@@ -1,20 +1,20 @@
-/* Fahim Verified Learning OS — semantic theme, the single source of truth.
+/* Rassikhli Verified Learning OS — semantic theme, the single source of truth.
    Imported after index.css so these definitions win. Every colour, shadow,
    radius and motion token lives here; index.css only declares component-local
    shorthands. */
 :root {
-  --background-app: #f6f4ee;
-  --background-surface: #faf8f4;
-  --background-elevated: #efede7;
-  --text-primary: #14213d;
-  --text-secondary: #52627a;
+  --background-app: #f7f6ff;
+  --background-surface: #ffffff;
+  --background-elevated: #eeebfc;
+  --text-primary: #2d2066;
+  --text-secondary: #585773;
   --text-muted: #68778d;
-  --border-default: #e1e3e2;
+  --border-default: #dedbec;
   --border-strong: #b7c0c9;
-  --brand-primary: #14213d;
-  --brand-secondary: #0f8b83;
-  --ai-accent: #0f8b83;
-  --evidence: #0f8b83;
+  --brand-primary: #2d2066;
+  --brand-secondary: #5d42bd;
+  --ai-accent: #5d42bd;
+  --evidence: #5d42bd;
   --success: #15803d;
   --success-surface: #ecfdf3;
   --success-text: #116432;
@@ -45,12 +45,12 @@
   --lapis: var(--brand-primary);
   --nile: var(--evidence);
   --vermilion: #c56a08;
-  --saffron: #f2b84b;
+  --saffron: #ffce57;
   /* Solid fills for surfaces that carry white text. --lapis/--nile/--vermilion
      deliberately shift to light tints in dark mode, so they cannot sit behind
      white text; these stay dark enough for AA contrast in both themes. */
-  --brand-solid: #14213d;
-  --evidence-solid: #0f766e;
+  --brand-solid: #2d2066;
+  --evidence-solid: #5236ab;
   --danger-solid: #b91c1c;
   --warning-solid: #b45309;
   --on-solid: #fff;
@@ -73,8 +73,8 @@
   --shadow-md: 0 4px 12px rgba(20,33,61,.08);
   --shadow-lg: 0 8px 24px rgba(20,33,61,.12);
   --shadow-xl: 0 4px 10px rgba(20,33,61,.04), 0 36px 100px rgba(20,33,61,.14);
-  --shadow-solid: 3px 3px 0 #f2b84b;
-  --band: #14213d;
+  --shadow-solid: 3px 3px 0 #ffce57;
+  --band: #2d2066;
   --glass: rgb(255 255 255 / 76%);
   --glass-strong: rgb(255 255 255 / 90%);
   --glass-border: rgb(199 205 220 / 55%);
@@ -98,7 +98,7 @@
 }
 :root.dark {
   --background-app: #07101f;
-  --background-surface: #0d1829;
+  --background-surface: #1c1832;
   --background-elevated: #152238;
   --text-primary: #f7f0e4;
   --text-secondary: #c4cdd7;
@@ -106,7 +106,7 @@
   --border-default: #273541;
   --border-strong: #45596a;
   --brand-primary: #70d8d1;
-  --brand-secondary: #f2b84b;
+  --brand-secondary: #ffce57;
   --ai-accent: #70d8d1;
   --evidence: #70d8d1;
   --success: #72d49a;
@@ -143,10 +143,10 @@
   --border: var(--border-default);
   --lapis: var(--brand-primary);
   --nile: var(--evidence);
-  --vermilion: #f2b84b;
-  --saffron: #f2b84b;
+  --vermilion: #ffce57;
+  --saffron: #ffce57;
   --brand-solid: #1b5d7a;
-  --evidence-solid: #0f766e;
+  --evidence-solid: #5236ab;
   --danger-solid: #b91c1c;
   --warning-solid: #b45309;
   --on-solid: #fff;

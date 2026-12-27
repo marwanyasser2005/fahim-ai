@@ -22,7 +22,7 @@ describe('public trust and credential boundaries', () => {
   it('does not misrepresent a completion credential as accreditation', () => {
     expect(trust).toContain('ليس توقيع جهة اعتماد أكاديمية');
     expect(trust).toContain('لا يظهر شعار جهة اعتماد أو شريك قبل اتفاق موثق');
-    expect(trust).toContain('Certificate of Completion issued by Fahim');
+    expect(trust).toContain('Certificate of Completion issued by Rassikhli');
   });
 });
 

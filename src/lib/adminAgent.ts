@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase/client';
 
 /**
- * Admin-only, privacy-safe platform overview of the Fahim tutor agent.
+ * Admin-only, privacy-safe platform overview of the Rassikhli tutor agent.
  * Backed by the SECURITY DEFINER RPC `admin_agent_overview_v1` (guarded by has_role('admin')),
  * which returns aggregates and run metadata only — never a learner's private content.
  */

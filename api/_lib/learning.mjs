@@ -1,8 +1,8 @@
 /**
- * Fahim Learning Algorithms — BKT, IRT, FSRS.
+ * Rassikhli Learning Algorithms — BKT, IRT, FSRS.
  *
  * Deterministic, zero-token implementations of the three algorithms that own
- * learning decisions in the Fahim vNext specification:
+ * learning decisions in the Rassikhli vNext specification:
  *  - BKT (§33–38): per-concept mastery probability.
  *  - IRT 2PL (§39–41): adaptive item selection.
  *  - FSRS (§45–47): spaced-review scheduling.

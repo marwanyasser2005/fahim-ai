@@ -26,8 +26,8 @@ const steps = [
   },
   {
     icon: Route,
-    ar: "فَهيم يبني المسار",
-    en: "Fahim builds the path",
+    ar: "رسّخلي يبني المسار",
+    en: "Rassikhli builds the path",
     arBody: "يختار المفاهيم السابقة والأنشطة التي تحتاجها الآن.",
     enBody: "It selects prerequisites and the activities you need now.",
   },
@@ -144,7 +144,7 @@ export default function HowItWorks({ language }: { language: "ar" | "en" }) {
         <div className="relative mx-auto max-w-6xl">
           <p className="flex w-fit items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-[var(--saffron)]">
             <Route className="h-4 w-4" />
-            {rtl ? "دورة التعلّم في فَهيم" : "Fahim learning loop"}
+            {rtl ? "دورة التعلّم في رسّخلي" : "Rassikhli learning loop"}
           </p>
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
             <div>
@@ -224,7 +224,7 @@ export default function HowItWorks({ language }: { language: "ar" | "en" }) {
                 {/* rail */}
                 <div className="flex flex-col items-center">
                   <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-[var(--shadow-sm)] transition-transform duration-200 group-hover:scale-105">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--saffron)] text-[#14213D]">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--saffron)] text-[#2d2066]">
                       <step.icon className="h-5 w-5" strokeWidth={2.25} />
                     </span>
                   </span>

@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="public/brand/fahim-logo.svg" alt="Fahim — Verified Learning OS" width="440" />
-  <h1>Fahim · فَهيم</h1>
+  <img src="public/brand/rassikhli.png" alt="Rassikhli — Verified Learning OS" width="124" />
+  <h1>Rassikhli · رسّخلي</h1>
   <p><strong>Arabic-first Verified Learning OS</strong></p>
   <p>تعلّم. حاول. افهم خطأك. وأثبت تقدّمك.</p>
   <p>
@@ -13,13 +13,13 @@
   </p>
 </div>
 
-![CI](https://img.shields.io/badge/quality%20gate-206%20tests-0f766e)
+[![Quality Gate](https://github.com/marwanyasser2005/fahim-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/marwanyasser2005/fahim-ai/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-173f5f)
 ![Supabase](https://img.shields.io/badge/Supabase-RLS-3ecf8e)
 ![Arabic first](https://img.shields.io/badge/UX-Arabic--first-f2b84b)
 ![License](https://img.shields.io/badge/license-proprietary-d95d39)
 
-Fahim turns a learning interaction into an inspectable chain of evidence:
+Rassikhli turns a learning interaction into an inspectable chain of evidence:
 
 ```text
 Source → First attempt → Misconception → Intervention → Retry → Evidence → Memory
@@ -29,7 +29,7 @@ It is not another answer chatbot or course catalogue. Its core product unit is a
 
 ## Why this exists
 
-Arabic-speaking learners can access more content than ever, yet most products still optimize for completion, watch time, or answer delivery. Those signals do not prove understanding. Fahim is designed around a harder question:
+Arabic-speaking learners can access more content than ever, yet most products still optimize for completion, watch time, or answer delivery. Those signals do not prove understanding. Rassikhli is designed around a harder question:
 
 > Can the learner explain, retrieve, transfer, and defend the concept using trustworthy sources?
 
@@ -46,13 +46,13 @@ Open [`/showcase`](https://fahim-ai-egypt.vercel.app/showcase). It is determinis
 5. Inspect five evidence dimensions and the next review decision.
 6. See the privacy-preserving teacher signal.
 
-All showcase outcomes are visibly labelled **illustrative demo data** and never enter a learner account. Fahim does not claim pilot outcomes, institutional accreditation, or partnerships that do not yet exist.
+All showcase outcomes are visibly labelled **illustrative demo data** and never enter a learner account. Rassikhli does not claim pilot outcomes, institutional accreditation, or partnerships that do not yet exist.
 
-Open [`/evidence`](https://fahim-ai-egypt.vercel.app/evidence) to inspect the weighted readiness estimate, the reproducible 12-control guard suite, the evidence ladder, and every boundary that still requires real learners or partners.
+Open [`/evidence`](https://fahim-ai-egypt.vercel.app/evidence) to inspect the weighted readiness estimate, the reproducible 18-control guard suite, the evidence ladder, and every boundary that still requires real learners or partners.
 
 ### Open Judge Mode
 
-The competition build opens the complete learner product without showing sign-in or registration. On first visit, Supabase creates a unique anonymous Auth user for that browser. It is an authenticated, device-bound identity—not public database access—so the existing owner-scoped RLS policies continue to isolate paths, attempts, files, agent memory, badges, and credentials per visitor.
+Account entry is the default. Set `VITE_OPEN_JUDGE_MODE=true` only on an isolated preview build with anonymous sign-ins enabled. The competition build opens the complete learner product without showing sign-in or registration. On first visit, Supabase creates a unique anonymous Auth user for that browser. It is an authenticated, device-bound identity—not public database access—so the existing owner-scoped RLS policies continue to isolate paths, attempts, files, agent memory, badges, and credentials per visitor.
 
 - `/login`, `/register`, and recovery routes remain in the codebase but redirect to the product while open mode is active.
 - Learner capabilities are unlocked; teacher, staff, and admin data still require explicit roles.
@@ -76,9 +76,9 @@ The competition build opens the complete learner product without showing sign-in
 | Access | Arabic/English, RTL/LTR, light/dark/system, reduced motion, low-bandwidth mode, responsive PWA |
 | Credential path | Exactly one catalog course (`physics-force-motion`) is server-backed, so it is the only one that can currently produce a credential. The other nine paths are device-local |
 
-## The Fahim Tutor Agent
+## The Rassikhli Tutor Agent
 
-Fahim ships a production-oriented **tutoring agent** (`/agent`, server route `/api/agent`), not a single-shot chatbot. Given one learner goal, it runs a bounded **plan → act → observe** loop under a deterministic pedagogical policy; GenAI is used only where semantic generation adds value (diagnosis, reasoning assessment, and targeted teaching). This keeps state transitions, budgets, mastery updates, and completion criteria auditable instead of delegating control to an unconstrained model planner.
+Rassikhli ships a production-oriented **tutoring agent** (`/agent`, server route `/api/agent`), not a single-shot chatbot. Given one learner goal, it runs a bounded **plan → act → observe** loop under a deterministic pedagogical policy; GenAI is used only where semantic generation adds value (diagnosis, reasoning assessment, and targeted teaching). This keeps state transitions, budgets, mastery updates, and completion criteria auditable instead of delegating control to an unconstrained model planner.
 
 - **Real tools:** `get_learner_state`, `search_verified_sources`, `generate_diagnostic`, `assess_answer`, `diagnose_misconception`, `select_next_item`, `explain_concept`, `schedule_review`, and `record_evidence`, plus human-in-the-loop prompts.
 - **Proof before mastery:** a correct choice alone cannot complete a concept. The policy requires explanation or transfer evidence, preventing lucky-click mastery.
@@ -155,16 +155,17 @@ npm run smoke:production   # public route/API smoke test
 npm run load:test          # controlled API load probe
 ```
 
-The repository currently contains 206 automated tests across 40 files, 33 Supabase migrations, 39 page components, and 12 top-level server API modules. Counts are implementation inventory—not claims of user impact.
+The [October baseline](https://github.com/marwanyasser2005/fahim-ai/actions/runs/37653937429) passed 345 Vitest cases and 14 Playwright runs. See CI for the current counts.
 
-The suite mixes runtime behavior tests (routing, deadline budgets, session integrity, server grading, rate limits, spaced repetition, credentials, and agent policy) with source-contract checks. **There is no committed component or browser E2E suite**—manual browser verification complements, but does not replace, this automated gap. The `evaluation:check` controls are deterministic engineering guards, not evidence of learner impact.
+
+The suite mixes runtime behavior tests (routing, deadline budgets, session integrity, server grading, rate limits, spaced repetition, credentials, and agent policy) with source-contract checks. Run `npx playwright install chromium` and `npm run test:e2e` for desktop and mobile browser coverage. Fixtures simulate external services. The `evaluation:check` controls are deterministic engineering guards, not evidence of learner impact.
 
 ## Repository map
 
 ```text
 api/                     Vercel serverless routes and server-only integrations
 api/_lib/                AI routing, security, auth, billing and ranking helpers
-public/brand/            Source SVG identity and reproducible PNG exports
+public/brand/            Current Rassikhli PNG assets and legacy artwork
 scripts/                 Quality, security, load and production smoke tooling
 src/components/          Shared product, learning and evidence UI
 src/pages/               Public, learner, teacher, admin and trust journeys
@@ -178,17 +179,17 @@ docs/                    Architecture, pilot, demo and hackathon evidence
 
 ## Hackathon positioning
 
-Fahim targets two events with one integrated product:
+Rassikhli targets two events with one integrated product:
 
 **GenAI for Education 2026 — primary theme:** Assessment Revolution; secondary: Best Arabic-Language Solution.
 
-> Fahim is the Arabic-first operating system that converts learning into evidence a learner, teacher, and parent can inspect—without exposing private conversations or pretending that completion equals mastery.
+> Rassikhli is the Arabic-first operating system that converts learning into evidence a learner, teacher, and parent can inspect—without exposing private conversations or pretending that completion equals mastery.
 
 **Agents at Work (Egyptian SMEs) — track:** an autonomous agent that does a real job for a business.
 
-> The Fahim Tutor Agent is an AI teaching assistant for an educational SME (a tutoring centre): it diagnoses each learner, grades and updates mastery, teaches from verified sources, and schedules review autonomously — saving staff hours and expanding how many students one teacher can serve. Impact is quantified in the Teacher Cockpit's Business Impact tab as *real activity × editable assumptions*, never as a fabricated result.
+> The Rassikhli Tutor Agent is an AI teaching assistant for an educational SME (a tutoring centre): it diagnoses each learner, grades and updates mastery, teaches from verified sources, and schedules review autonomously — saving staff hours and expanding how many students one teacher can serve. Impact is quantified in the Teacher Cockpit's Business Impact tab as *real activity × editable assumptions*, never as a fabricated result.
 
-The previously published internal readiness figure of **85/100** predates the 2026-09-15 hardening pass and must be treated as stale. Several gaps it was scored against have since closed (signed and verified credentials, admin revocation, a closed learning loop, a server-graded course assessment, metered quiz spend, a single migration tree, security headers on the only deploy config), while others remain open and must still be scored honestly: there is no component or E2E test layer, one course is server-backed rather than the whole catalogue, manual payment methods must be configured with real account details before the paid flow can run, and no pilot or learning-gain measurement exists. **Re-derive the score from the current repository before citing any number.** See the [Hackathon Readiness Report](docs/HACKATHON_READINESS_REPORT_2026.md).
+See [release checks](BRAND_IDENTITY.md) before rollout. No learning gains or production payment readiness are claimed.
 
 ## Evidence policy
 
@@ -214,6 +215,6 @@ The previously published internal readiness figure of **85/100** predates the 20
 
 ## Contribution and ownership
 
-This is a private, proprietary competition and product repository. Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. Security issues must be reported privately and must not include learner data in tickets.
+This is a publicly readable, proprietary competition and product repository. Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. Security issues must be reported privately and must not include learner data in tickets.
 
-Copyright © 2026 Marwan Abdelghaffar and Fahim AI. All rights reserved.
+Copyright © 2026 Marwan Abdelghaffar and Rassikhli AI. All rights reserved.

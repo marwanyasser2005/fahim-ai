@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import TrialBanner from '@/components/TrialBanner';
 import MobileDock from '@/components/MobileDock';
+import Practice from '@/pages/Practice';
 import Home from '@/pages/Home';
 import ProductSidebar from '@/components/ProductSidebar';
 import { useAuth } from '@/contexts/AuthContext';
@@ -88,9 +89,9 @@ export default function App() {
 function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLowBandwidth }: { language: Language; setLanguage: (language: Language) => void; theme: Theme; setTheme: (theme: Theme) => void; lowBandwidth: boolean; setLowBandwidth: (value: boolean) => void }) {
   const location = useLocation();
   const { user } = useAuth();
-  const product = Boolean(user && /^\/(dashboard|workspace|ask-fahim|agent|ai-quality|review|passport|knowledge-vault|library|teacher|admin|profile|support|quiz-lab|learning|course\/|personal-paths|personal-path\/|certificates|videos|studio|generation\/)/.test(location.pathname));
+  const product = Boolean(user && /^\/(dashboard|workspace|tutor|agent|ai-quality|review|passport|knowledge-vault|library|teacher|admin|profile|support|quiz-lab|learning|course\/|personal-paths|personal-path\/|certificates|videos|studio|generation\/)/.test(location.pathname));
   const showcaseMode = location.pathname === '/showcase';
-  const immersive = location.pathname === '/ask-fahim' || showcaseMode;
+  const immersive = location.pathname === '/tutor' || showcaseMode;
   useEffect(() => { if (!immersive) window.scrollTo({ top: 0, behavior: 'auto' }); }, [immersive, location.pathname]);
 
   return <div className={`fahim-os flex min-h-screen flex-col bg-[var(--surface)] text-[var(--text)] transition-colors ${product ? 'has-product-sidebar' : ''}`}>
@@ -104,6 +105,7 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
           <Suspense fallback={<PageSkeleton />}>
             <Routes location={location}>
               <Route path="/" element={<Home language={language} />} />
+              <Route path="/practice" element={<Practice language={language} />} />
               <Route path="/how-it-works" element={<HowItWorks language={language} />} />
               <Route path="/pricing" element={<Pricing language={language} />} />
               <Route path="/about" element={<About language={language} />} />
@@ -118,7 +120,8 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
               <Route path="/videos" element={<ProtectedRoute><Videos language={language} /></ProtectedRoute>} />
               <Route path="/library" element={<ProtectedRoute><Library language={language} /></ProtectedRoute>} />
               <Route path="/resources" element={<Resources language={language} />} />
-              <Route path="/ask-fahim" element={<ProtectedRoute><AiTutor language={language} /></ProtectedRoute>} />
+              <Route path="/ask-fahim" element={<Navigate replace to={{ pathname: '/tutor', search: location.search, hash: location.hash }} state={location.state} />} />
+              <Route path="/tutor" element={<ProtectedRoute><AiTutor language={language} /></ProtectedRoute>} />
               <Route path="/agent" element={<ProtectedRoute><AgentStudio language={language} /></ProtectedRoute>} />
               <Route path="/generation/:generationId" element={<ProtectedRoute><GenerationDetail language={language} /></ProtectedRoute>} />
               <Route path="/quiz-lab" element={<ProtectedRoute><QuizLab language={language} /></ProtectedRoute>} />
@@ -161,56 +164,57 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
 }
 
 const routeTitles: Record<string, { ar: string; en: string }> = {
-  '/': { ar: 'فَهيم | نظام تشغيل للفهم الموثق', en: 'Fahim | Verified Learning OS' },
-  '/how-it-works': { ar: 'كيف يعمل فَهيم | من المصدر إلى الدليل', en: 'How Fahim works | From source to evidence' },
-  '/courses': { ar: 'مسارات فَهيم التعليمية', en: 'Fahim learning paths' },
-  '/personal-paths': { ar: 'أنشئ مسارك الشخصي بالذكاء الاصطناعي | فَهيم', en: 'Build your AI learning path | Fahim' },
-  '/pricing': { ar: 'أسعار فَهيم | 30 يومًا دون بطاقة', en: 'Fahim pricing | 30 days, no card' },
-  '/about': { ar: 'عن فَهيم والمؤسس مروان عبد الغفار', en: 'About Fahim and founder Marwan Abdelghaffar' },
-  '/showcase': { ar: 'عرض فَهيم | افهمها، اثبتها، افتكرها', en: 'Fahim Showcase | Learn it. Prove it. Remember it.' },
-  '/evidence': { ar: 'غرفة أدلة فَهيم | ما يعمل وما لم يُقَس بعد', en: 'Fahim Evidence Room | What works and what is not measured yet' },
-  '/passport': { ar: 'جواز التعلّم | فَهيم', en: 'Learning Passport | Fahim' },
-  '/certificates': { ar: 'شهاداتي القابلة للتحقق | فَهيم', en: 'My verifiable credentials | Fahim' },
-  '/dashboard': { ar: 'مهمة اليوم | فَهيم', en: 'Today | Fahim' },
-  '/teacher': { ar: 'غرفة قيادة المعلم | فَهيم', en: 'Teacher command room | Fahim' },
-  '/trust': { ar: 'مركز الثقة | فَهيم', en: 'Trust Center | Fahim' },
-  '/privacy': { ar: 'الخصوصية والبيانات | فَهيم', en: 'Privacy and data | Fahim' },
-  '/terms': { ar: 'شروط الاستخدام | فَهيم', en: 'Terms of use | Fahim' },
-  '/ai-policy': { ar: 'سياسة الذكاء الاصطناعي | فَهيم', en: 'AI policy | Fahim' },
-  '/credentials-policy': { ar: 'سياسة الشارات والشهادات | فَهيم', en: 'Badge and credential policy | Fahim' },
-  '/onboarding': { ar: 'إعداد مسارك | فَهيم', en: 'Set up your path | Fahim' },
-  '/login': { ar: 'تسجيل الدخول | فَهيم', en: 'Sign in | Fahim' },
-  '/register': { ar: 'إنشاء حساب | فَهيم', en: 'Create your account | Fahim' },
-  '/forgot-password': { ar: 'استعادة كلمة المرور | فَهيم', en: 'Recover your password | Fahim' },
-  '/reset-password': { ar: 'كلمة مرور جديدة | فَهيم', en: 'Set a new password | Fahim' },
-  '/resources': { ar: 'مصادر مصر التعليمية | فَهيم', en: 'Egypt learning sources | Fahim' },
-  '/library': { ar: 'البحث والمكتبة | فَهيم', en: 'Search & library | Fahim' },
-  '/mobile-app': { ar: 'تطبيق الجوال | فَهيم', en: 'Mobile app | Fahim' },
-  '/support': { ar: 'الدعم | فَهيم', en: 'Support | Fahim' },
-  '/workspace': { ar: 'مساحة تعلّمي | فَهيم', en: 'My learning workspace | Fahim' },
-  '/ask-fahim': { ar: 'اسأل فَهيم', en: 'Ask Fahim' },
-  '/agent': { ar: 'وكيل فَهيم المعلّم | Agent Studio', en: 'Fahim Agent Studio' },
-  '/review': { ar: 'المراجعة المتباعدة | فَهيم', en: 'Spaced review | Fahim' },
-  '/knowledge-vault': { ar: 'خزانة المعرفة | فَهيم', en: 'Knowledge vault | Fahim' },
-  '/quiz-lab': { ar: 'مختبر التقييم | فَهيم', en: 'Assessment lab | Fahim' },
-  '/learning': { ar: 'الدرس | فَهيم', en: 'Lesson | Fahim' },
-  '/videos': { ar: 'فيديوهات التعلّم | فَهيم', en: 'Learning videos | Fahim' },
-  '/studio': { ar: 'استوديو المحتوى | فَهيم', en: 'Creator studio | Fahim' },
-  '/profile': { ar: 'حسابي | فَهيم', en: 'My account | Fahim' },
-  '/admin': { ar: 'لوحة الإدارة | فَهيم', en: 'Admin console | Fahim' },
+  '/': { ar: 'رسّخلي | نظام تشغيل للفهم الموثق', en: 'Rassikhli | Verified Learning OS' },
+  '/practice': { ar: 'تدريب وخطة امتحان | رسّخلي', en: 'Practice and exam planner | Rassikhli' },
+  '/how-it-works': { ar: 'كيف يعمل رسّخلي | من المصدر إلى الدليل', en: 'How Rassikhli works | From source to evidence' },
+  '/courses': { ar: 'مسارات رسّخلي التعليمية', en: 'Rassikhli learning paths' },
+  '/personal-paths': { ar: 'أنشئ مسارك الشخصي بالذكاء الاصطناعي | رسّخلي', en: 'Build your AI learning path | Rassikhli' },
+  '/pricing': { ar: 'الخطط والأسعار | رسّخلي', en: 'Plans and pricing | Rassikhli' },
+  '/about': { ar: 'عن رسّخلي والمؤسس مروان عبد الغفار', en: 'About Rassikhli and founder Marwan Abdelghaffar' },
+  '/showcase': { ar: 'عرض رسّخلي | افهمها، اثبتها، افتكرها', en: 'Rassikhli Showcase | Learn it. Prove it. Remember it.' },
+  '/evidence': { ar: 'غرفة أدلة رسّخلي | ما يعمل وما لم يُقَس بعد', en: 'Rassikhli Evidence Room | What works and what is not measured yet' },
+  '/passport': { ar: 'جواز التعلّم | رسّخلي', en: 'Learning Passport | Rassikhli' },
+  '/certificates': { ar: 'شهاداتي القابلة للتحقق | رسّخلي', en: 'My verifiable credentials | Rassikhli' },
+  '/dashboard': { ar: 'مهمة اليوم | رسّخلي', en: 'Today | Rassikhli' },
+  '/teacher': { ar: 'غرفة قيادة المعلم | رسّخلي', en: 'Teacher command room | Rassikhli' },
+  '/trust': { ar: 'مركز الثقة | رسّخلي', en: 'Trust Center | Rassikhli' },
+  '/privacy': { ar: 'الخصوصية والبيانات | رسّخلي', en: 'Privacy and data | Rassikhli' },
+  '/terms': { ar: 'شروط الاستخدام | رسّخلي', en: 'Terms of use | Rassikhli' },
+  '/ai-policy': { ar: 'سياسة الذكاء الاصطناعي | رسّخلي', en: 'AI policy | Rassikhli' },
+  '/credentials-policy': { ar: 'سياسة الشارات والشهادات | رسّخلي', en: 'Badge and credential policy | Rassikhli' },
+  '/onboarding': { ar: 'إعداد مسارك | رسّخلي', en: 'Set up your path | Rassikhli' },
+  '/login': { ar: 'تسجيل الدخول | رسّخلي', en: 'Sign in | Rassikhli' },
+  '/register': { ar: 'إنشاء حساب | رسّخلي', en: 'Create your account | Rassikhli' },
+  '/forgot-password': { ar: 'استعادة كلمة المرور | رسّخلي', en: 'Recover your password | Rassikhli' },
+  '/reset-password': { ar: 'كلمة مرور جديدة | رسّخلي', en: 'Set a new password | Rassikhli' },
+  '/resources': { ar: 'مصادر مصر التعليمية | رسّخلي', en: 'Egypt learning sources | Rassikhli' },
+  '/library': { ar: 'البحث والمكتبة | رسّخلي', en: 'Search & library | Rassikhli' },
+  '/mobile-app': { ar: 'تطبيق الجوال | رسّخلي', en: 'Mobile app | Rassikhli' },
+  '/support': { ar: 'الدعم | رسّخلي', en: 'Support | Rassikhli' },
+  '/workspace': { ar: 'مساحة تعلّمي | رسّخلي', en: 'My learning workspace | Rassikhli' },
+  '/tutor': { ar: 'اسأل رسّخلي', en: 'Ask Rassikhli' },
+  '/agent': { ar: 'وكيل رسّخلي المعلّم | Agent Studio', en: 'Rassikhli Agent Studio' },
+  '/review': { ar: 'المراجعة المتباعدة | رسّخلي', en: 'Spaced review | Rassikhli' },
+  '/knowledge-vault': { ar: 'خزانة المعرفة | رسّخلي', en: 'Knowledge vault | Rassikhli' },
+  '/quiz-lab': { ar: 'مختبر التقييم | رسّخلي', en: 'Assessment lab | Rassikhli' },
+  '/learning': { ar: 'الدرس | رسّخلي', en: 'Lesson | Rassikhli' },
+  '/videos': { ar: 'فيديوهات التعلّم | رسّخلي', en: 'Learning videos | Rassikhli' },
+  '/studio': { ar: 'استوديو المحتوى | رسّخلي', en: 'Creator studio | Rassikhli' },
+  '/profile': { ar: 'حسابي | رسّخلي', en: 'My account | Rassikhli' },
+  '/admin': { ar: 'لوحة الإدارة | رسّخلي', en: 'Admin console | Rassikhli' },
 };
 
 const prefixTitles: Array<[string, { ar: string; en: string }]> = [
-  ['/course/', { ar: 'المسار التعليمي | فَهيم', en: 'Learning path | Fahim' }],
-  ['/personal-path/', { ar: 'مساري الشخصي | فَهيم', en: 'My personal learning path | Fahim' }],
-  ['/verify/', { ar: 'تحقق من شهادة | فَهيم', en: 'Verify a credential | Fahim' }],
-  ['/generation/', { ar: 'تفاصيل التوليد | فَهيم', en: 'Generation detail | Fahim' }],
+  ['/course/', { ar: 'المسار التعليمي | رسّخلي', en: 'Learning path | Rassikhli' }],
+  ['/personal-path/', { ar: 'مساري الشخصي | رسّخلي', en: 'My personal learning path | Rassikhli' }],
+  ['/verify/', { ar: 'تحقق من شهادة | رسّخلي', en: 'Verify a credential | Rassikhli' }],
+  ['/generation/', { ar: 'تفاصيل التوليد | رسّخلي', en: 'Generation detail | Rassikhli' }],
 ];
 
 function RouteMetadata({ language, pathname }: { language: Language; pathname: string }) {
   useEffect(() => {
     const exact = routeTitles[pathname] ?? prefixTitles.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? null;
-    document.title = exact?.[language] || (language === 'ar' ? 'فَهيم | نظام تشغيل للفهم الموثق' : 'Fahim | Verified Learning OS');
+    document.title = exact?.[language] || (language === 'ar' ? 'رسّخلي | نظام تشغيل للفهم الموثق' : 'Rassikhli | Verified Learning OS');
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = `https://fahim-ai-egypt.vercel.app${pathname === '/' ? '/' : pathname}`;
   }, [language, pathname]);

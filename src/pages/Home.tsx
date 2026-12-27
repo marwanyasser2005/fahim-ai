@@ -1,27 +1,21 @@
+import { OPEN_JUDGE_MODE } from "@/config/productMode";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
-  AlertTriangle as TriangleAlert,
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   BookOpenCheck,
   Bot,
   BrainCircuit,
-  Check,
   ChevronDown,
   FileCheck2,
   FolderInput,
-  GraduationCap,
-  LockKeyhole,
   PlaySquare,
   RefreshCcw,
   Search,
-  ShieldCheck,
   Target,
 } from "lucide-react";
 import { courseCatalog } from "@/data/courseCatalog";
-import { publicPlans } from "@/config/plans";
 
 type Language = "ar" | "en";
 
@@ -54,7 +48,7 @@ const featureCards = [
     bodyAr: "يسأل ويشرح ويقارن وفق الهدف والمحاولة الحالية بدل دردشة بلا سياق.",
     bodyEn:
       "It asks, explains, and compares from the goal and current attempt—not context-free chat.",
-    href: "/ask-fahim",
+    href: "/tutor",
     statusAr: "متاح عند تهيئة مزود AI",
     statusEn: "Available when the AI provider is configured",
   },
@@ -112,14 +106,14 @@ const faqs = [
   {
     arQ: "هل أستطيع استخدام الأدوات قبل التسجيل؟",
     enQ: "Can I use the tools before signing up?",
-    arA: "يمكنك مشاهدة الجولة والمسارات والعينة. الاستخدام الحقيقي يبدأ بحساب حتى تُربط الملفات والمحاولات والمراجعات بك بأمان.",
-    enA: "You can view the tour, paths, and sample. Real use starts with an account so files, attempts, and reviews stay securely linked to you.",
+    arA: "تقدر تحل أسئلة وتعمل خطة للامتحان من غير تسجيل. المساعد الذكي ومزامنة التقدّم محتاجين جلسة متصلة.",
+    enA: "Try questions and plan an exam without registering. The AI tutor and cloud progress need a connected session.",
   },
   {
     arQ: "هل التجربة تحتاج بطاقة؟",
     enQ: "Does the trial require a card?",
-    arA: "لا. التجربة الكاملة 30 يومًا دون بطاقة، ولا يحدث أي خصم تلقائي.",
-    enA: "No. The full trial is 30 days with no card and no automatic charge.",
+    arA: "لا، التدريب مجاني. راجع صفحة الأسعار لمعرفة الخطط المتاحة.",
+    enA: "No. Practice is free. Check Pricing for available plans.",
   },
   {
     arQ: "هل إجابات الذكاء الاصطناعي موثقة دائمًا؟",
@@ -130,8 +124,8 @@ const faqs = [
   {
     arQ: "هل الشهادة معتمدة؟",
     enQ: "Is the certificate accredited?",
-    arA: "يصدر فَهيم شهادة إتمام قابلة للتحقق بعد اكتمال المسار واجتياز التقييم ومراجعة الإدارة. وهي ليست اعتمادًا أكاديميًا أو حكوميًا؛ سيظهر أي اعتماد مستقبلي فقط بعد شراكة حقيقية.",
-    enA: "Fahim issues a verifiable Certificate of Completion after course completion, assessment, and admin review. It is not academic or government accreditation; future accreditation will appear only after a real partnership.",
+    arA: "يصدر رسّخلي شهادة إتمام قابلة للتحقق بعد اكتمال المسار واجتياز التقييم ومراجعة الإدارة. وهي ليست اعتمادًا أكاديميًا أو حكوميًا؛ سيظهر أي اعتماد مستقبلي فقط بعد شراكة حقيقية.",
+    enA: "Rassikhli issues a verifiable Certificate of Completion after course completion, assessment, and admin review. It is not academic or government accreditation; future accreditation will appear only after a real partnership.",
   },
 ] as const;
 
@@ -146,90 +140,46 @@ export default function Home({ language }: { language: Language }) {
 
   return (
     <main className="overflow-hidden bg-[var(--surface)]">
-      <section className="relative border-b border-[var(--band)] bg-[var(--paper)]">
-        <div className="atlas-grid absolute inset-0 opacity-55" />
-        <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 border-b border-[var(--band)]/20 py-3 text-xs font-extrabold text-[var(--muted)]">
-            <span>
-              {rtl
-                ? "فَهيم / نظام الفهم الموثّق"
-                : "Fahim / Verified learning system"}
-            </span>
-            <span className="shrink-0">
-              {rtl ? "القاهرة · ٢٠٢٦" : "Cairo · 2026"}
-            </span>
-          </div>
-          <div className="grid min-h-[44rem] lg:grid-cols-[1.05fr_.95fr]">
-            <div className="flex min-w-0 flex-col justify-center py-14 lg:border-e lg:border-[var(--band)]/20 lg:pe-12">
-              <p className="atlas-kicker w-fit">
-                <BookOpenCheck className="h-4 w-4" />
-                {rtl
-                  ? "ثورة في تقييم الفهم، لا حفظ الإجابات"
-                  : "An assessment revolution for real understanding"}
-              </p>
-              <h1 className="atlas-display mt-7 max-w-4xl text-[clamp(3rem,6.2vw,5.6rem)]">
-                {rtl
-                  ? "الإجابة صحيحة. لكن هل تغيّر الفهم فعلًا؟"
-                  : "The answer is right. Has understanding really changed?"}
-              </h1>
-              <p className="mt-7 max-w-2xl text-base leading-9 text-[var(--muted)] sm:text-lg">
-                {rtl
-                  ? "تقييم تشخيصي يطلب سبب اختيارك، يرصد الالتباس كفرضية قابلة للمراجعة، يقدّم تدخلًا مناسبًا، ثم يبني دليل تعلّم واسترجاعًا لاحقًا."
-                  : "A diagnostic assessment asks why you chose an answer, treats misconceptions as reviewable hypotheses, provides a focused intervention, and builds evidence for later recall."}
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/quiz-lab"
-                  className="atlas-primary justify-center"
-                >
-                  {rtl
-                    ? "ابدأ أول تقييم الآن — بلا تسجيل"
-                    : "Start your first assessment — no sign-up"}
-                  <Arrow className="h-4 w-4" />
-                </Link>
-                <Link to="/showcase" className="atlas-secondary justify-center">
-                  <PlaySquare className="h-4 w-4" />
-                  {rtl ? "شاهد القصة التفاعلية" : "Open the interactive story"}
-                </Link>
-              </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-[var(--band)]/20 pt-5 text-xs font-bold text-[var(--muted)]">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[var(--nile)]" />
-                  {rtl ? "لا بطاقة مطلوبة" : "No card required"}
-                </span>
-                <span className="flex items-center gap-2">
-                  <LockKeyhole className="h-4 w-4 text-[var(--nile)]" />
-                  {rtl
-                    ? "الاستخدام الحقيقي بعد حساب آمن"
-                    : "Real use after secure signup"}
-                </span>
-                <span className="flex items-center gap-2">
-                  <TriangleAlert className="h-4 w-4 text-[#D95D39]" />
-                  {rtl
-                    ? "لا نتائج أو دفع أو شهادات وهمية"
-                    : "No fake results, payments, or certificates"}
-                </span>
-              </div>
+      <section className="rs-intro">
+        <div className="rs-intro-inner">
+          <div className="rs-message">
+            <p className="rs-label"><BookOpenCheck aria-hidden="true" size={19} />
+              {rtl ? "رسّخلي · تعلّم بالمحاولة" : "Rassikhli · Learn by doing"}
+            </p>
+            <h1>{rtl ? "افهمها النهارده." : "Learn it today."}<br />
+              <em>{rtl ? "وافتكرها بكرة." : "Recall it tomorrow."}</em>
+            </h1>
+            <p>{rtl
+              ? "جرّب سؤال، واشرح سبب إجابتك. هنعرف مع بعض إيه اللي محتاج توضيح، ونرجع له في المراجعة."
+              : "Try a question and explain your answer. Find the step that needs work, then revisit it in your next review."}</p>
+            <div className="rs-actions">
+              <Link to="/practice" className="atlas-primary">
+                {rtl ? "جرّب سؤالًا الآن" : "Try a question"}<Arrow aria-hidden="true" size={18} />
+              </Link>
+              <Link to="/practice?plan=1" className="atlas-secondary">
+                <PlaySquare aria-hidden="true" size={18} />{rtl ? "خطّط للامتحان" : "Plan your exam"}
+              </Link>
             </div>
-            <div className="flex items-center py-10 lg:ps-12">
-              <ProductPreview language={language} />
-            </div>
+            <small>{OPEN_JUDGE_MODE
+              ? rtl ? "جلسة زائر على المتصفح ده. مسح بياناته ممكن يضيّع وصولك للتقدّم." : "Guest session on this browser. Clearing site data can lose access to progress."
+              : rtl ? "التدريب فوري من غير حساب. سجّل دخولك لحفظ تقدّم المسارات." : "Practice without an account. Sign in for course progress."}</small>
           </div>
+          <div className="rs-example"><ProductPreview language={language} /></div>
         </div>
       </section>
 
-      <section className="border-b border-[var(--band)] bg-[#14213D] text-white">
+      <section className="border-b border-[var(--band)] bg-[#2d2066] text-white">
         <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2">
             {learningLoop.map(([code, ar, en], index) => (
               <div key={code} className="flex items-center gap-2">
                 <span
-                  className={`border px-3 py-2 text-[10px] font-black ${index === learningLoop.length - 1 ? "border-[#F2B84B] bg-[#F2B84B] text-[#14213D]" : "border-white/20 text-blue-100"}`}
+                  className={`border px-3 py-2 text-[10px] font-black ${index === learningLoop.length - 1 ? "border-[#ffce57] bg-[#ffce57] text-[#2d2066]" : "border-white/20 text-blue-100"}`}
                 >
                   {rtl ? ar : en}
                 </span>
                 {index < learningLoop.length - 1 && (
-                  <Arrow className="h-3.5 w-3.5 text-[#F2B84B]" />
+                  <Arrow className="h-3.5 w-3.5 text-[#ffce57]" />
                 )}
               </div>
             ))}
@@ -242,8 +192,8 @@ export default function Home({ language }: { language: Language }) {
           number="01"
           title={
             rtl
-              ? "ليست مجموعة أدوات. إنها عملية تعلم كاملة."
-              : "Not a toolbox. A complete learning process."
+              ? "عايز تذاكر إزاي؟"
+              : "How would you like to study?"
           }
           body={
             rtl
@@ -276,78 +226,13 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="border-y border-[var(--band)] bg-[var(--paper)]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <SectionHeader
-            number="02"
-            title={
-              rtl
-                ? "الخطأ لا يختفي. يتحول إلى أصل تعليمي."
-                : "Mistakes do not disappear. They become learning assets."
-            }
-            body={
-              rtl
-                ? "Mistake Portfolio يحفظ المحاولة وسبب الالتباس والتدخل والنسخة المصححة حتى ترى كيف تغيّر فهمك."
-                : "The Mistake Portfolio keeps the attempt, misconception, intervention, and corrected version so growth is visible."
-            }
-          />
-          <div className="mt-10 grid gap-4 lg:grid-cols-[.8fr_1.2fr]">
-            <article className="border border-[color-mix(in_srgb,var(--vermilion)_35%,var(--border))] bg-[color-mix(in_srgb,var(--vermilion)_10%,var(--panel))] p-6 text-[var(--text)]">
-              <p className="text-[9px] font-black tracking-widest">
-                ATTEMPT 01
-              </p>
-              <h3 className="mt-4 text-xl font-black">
-                {rtl
-                  ? "طبقت القانون الصحيح على الحالة الخطأ."
-                  : "The correct formula was used for the wrong condition."}
-              </h3>
-              <p className="mt-3 text-sm leading-7">
-                {rtl
-                  ? "نمط الالتباس: الخلط بين السرعة المتوسطة واللحظية."
-                  : "Misconception: confusing average and instantaneous velocity."}
-              </p>
-            </article>
-            <article className="border border-[color-mix(in_srgb,var(--nile)_35%,var(--border))] bg-[color-mix(in_srgb,var(--nile)_10%,var(--panel))] p-6 text-[var(--text)]">
-              <p className="text-[9px] font-black tracking-widest">
-                INTERVENTION → EVIDENCE
-              </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                {[
-                  [
-                    rtl ? "تدخل" : "Intervention",
-                    rtl ? "مثال مضاد بخط زمني" : "Counterexample on a timeline",
-                  ],
-                  [
-                    rtl ? "إعادة المحاولة" : "Retry",
-                    rtl
-                      ? "حل دون تلميح في 3:40"
-                      : "Solved without hint in 3:40",
-                  ],
-                  [
-                    rtl ? "الدليل" : "Evidence",
-                    rtl
-                      ? "المفهوم متقن مبدئيًا؛ مراجعة بعد 3 أيام"
-                      : "Initial mastery; review in 3 days",
-                  ],
-                ].map(([title, body]) => (
-                  <div key={title} className="border-s-2 border-[#0F766E] ps-3">
-                    <strong className="text-xs">{title}</strong>
-                    <p className="mt-1 text-xs leading-6">{body}</p>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeader
-          number="03"
+          number="02"
           title={
             rtl
-              ? "مسارات موجودة، لكن المشاهدة ليست الإنجاز."
-              : "Courses exist, but watching is not the outcome."
+              ? "اختار مسار يناسب هدفك"
+              : "Find your next course"
           }
           body={
             rtl
@@ -404,101 +289,10 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="border-y border-[var(--band)] bg-[#14213D] text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-20">
-          {[
-            [
-              GraduationCap,
-              rtl ? "المشروعات" : "Projects",
-              rtl
-                ? "سؤال واضح، روبرك، نسخ، مراجعة، ودليل على التحسن."
-                : "A clear brief, rubric, versions, review, and evidence of improvement.",
-            ],
-            [
-              BadgeCheck,
-              rtl ? "شهادة إتمام قابلة للتحقق" : "Verifiable completion",
-              rtl
-                ? "لا تُصدر إلا بعد تقييم الشروط؛ ليست اعتمادًا أكاديميًا."
-                : "Issued only after requirements are checked; not academic accreditation.",
-            ],
-            [
-              ShieldCheck,
-              rtl ? "حدود خصوصية حقيقية" : "Real privacy boundaries",
-              rtl
-                ? "المدرس وولي الأمر يحصلان على ما يلزم للدعم، لا نسخًا من المحادثات الخاصة."
-                : "Teachers and parents get what is needed for support—not copies of private conversations.",
-            ],
-          ].map(([Icon, title, body]) => {
-            const CardIcon = Icon as typeof GraduationCap;
-            return (
-              <article key={String(title)}>
-                <CardIcon className="h-7 w-7 text-[#F2B84B]" />
-                <h2 className="mt-6 text-2xl font-black">{String(title)}</h2>
-                <p className="mt-3 text-sm leading-8 text-blue-100">
-                  {String(body)}
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <SectionHeader
-          number="04"
-          title={
-            rtl
-              ? "سعر مصري واضح، وتجربة تكفي لاتخاذ قرار."
-              : "Clear Egyptian pricing and enough time to decide."
-          }
-          body={
-            rtl
-              ? "Plus يبدأ بـ49 جنيهًا شهريًا كسعر إطلاق، مع خطة مجانية دائمة. لا تحتاج بطاقة لبدء الثلاثين يومًا."
-              : "Plus launches at EGP 49/month, with a permanent Free plan. No card is required for the 30 days."
-          }
-        />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {publicPlans.map((plan) => (
-            <article
-              key={plan.code}
-              className={`border p-6 ${plan.code === "plus_annual" ? "border-[#14213D] bg-[#14213D] text-white shadow-[6px_6px_0_#F2B84B]" : "border-[var(--border)] bg-[var(--panel)] text-[var(--text)]"}`}
-            >
-              <p
-                className={`text-[9px] font-black tracking-widest ${plan.code === "plus_annual" ? "text-[#F2B84B]" : "text-[#D95D39]"}`}
-              >
-                {plan.launchPrice ? "LAUNCH PRICE" : "FREE FOREVER"}
-              </p>
-              <h3 className="mt-4 text-xl font-black">{plan.name[language]}</h3>
-              <p className="mt-5 text-4xl font-black">
-                {plan.priceEgp}{" "}
-                <span className="text-sm">{rtl ? "جنيه" : "EGP"}</span>
-              </p>
-              <ul className="mt-5 space-y-2">
-                {plan.features.slice(0, 2).map((feature) => (
-                  <li
-                    key={feature.en}
-                    className={`flex items-start gap-2 text-xs leading-6 ${plan.code === "plus_annual" ? "text-blue-100" : "text-[var(--muted)]"}`}
-                  >
-                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--nile)]" />
-                    {feature[language]}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8 text-center">
-          <Link to="/pricing" className="atlas-primary justify-center">
-            {rtl ? "قارن الخطط بشفافية" : "Compare plans clearly"}
-            <Arrow className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
       <section className="border-y border-[var(--border)] bg-[var(--paper)]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <SectionHeader
-            number="05"
+            number="03"
             title={
               rtl
                 ? "أسئلة مهمة قبل أن تبدأ."
@@ -526,39 +320,7 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[.55fr_1fr] lg:items-center lg:px-8 lg:py-24">
-        <img
-          src="/images/founder/marwan-abdelghaffar.webp"
-          alt={
-            rtl
-              ? "مروان عبد الغفار، مؤسس فَهيم"
-              : "Marwan Abdelghaffar, founder of Fahim"
-          }
-          width="800"
-          height="800"
-          loading="lazy"
-          className="aspect-square w-full border border-[var(--band)] object-cover shadow-[8px_8px_0_#F2B84B]"
-        />
-        <div>
-          <p className="atlas-section-number">06 / FOUNDER</p>
-          <h2 className="atlas-display mt-5 text-4xl sm:text-6xl">
-            {rtl
-              ? "بناه مهندس تعلّم آلي بدأ من سؤال تعليمي حقيقي."
-              : "Built by an AI engineer starting from a real learning problem."}
-          </h2>
-          <p className="mt-5 text-sm leading-8 text-[var(--muted)]">
-            {rtl
-              ? "مروان عبد الغفار يجمع بين هندسة الذكاء الاصطناعي، التعلّم العميق، الحوسبة الكمية، بناء المنتجات، وقيادة مجتمعات المطورين. فَهيم مبني على اعتقاد بسيط: التعلّم يجب أن ينتج دليلًا، لا نشاطًا فقط."
-              : "Marwan Abdelghaffar works across AI engineering, deep learning, quantum computing, product building, and developer communities. Fahim is built on one belief: learning should produce evidence, not just activity."}
-          </p>
-          <Link to="/about" className="atlas-secondary mt-7">
-            {rtl ? "قصة فَهيم والمؤسس" : "The Fahim and founder story"}
-            <Arrow className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-[var(--band)] bg-[#F2B84B] text-[#14213D]">
+      <section className="border-t border-[var(--band)] bg-[#ffce57] text-[#2d2066]">
         <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 lg:py-24">
           <Target className="mx-auto h-8 w-8" />
           <h2 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">
@@ -568,12 +330,12 @@ export default function Home({ language }: { language: Language }) {
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm font-bold leading-8">
             {rtl
-              ? "ابدأ فورًا بجلسة خاصة على جهازك. سيحفظ فَهيم تقدمك ومساراتك وأدلتك دون بريد أو كلمة مرور."
-              : "Start instantly with a private session on this device. Fahim saves your progress, paths, and evidence without an email or password."}
+              ? "اختار موضوعك وحدد هدفك. هنقسّم الدرس لخطوات تقدر ترجع لها في أي وقت."
+              : "Pick a topic and a goal. Break the lesson into steps you can revisit."}
           </p>
           <Link
             to="/personal-paths"
-            className="mt-8 inline-flex min-h-12 items-center gap-2 border border-[#14213D] bg-[#14213D] px-6 text-sm font-black text-white shadow-[5px_5px_0_#D95D39]"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 border border-[#2d2066] bg-[#2d2066] px-6 text-sm font-black text-white shadow-[5px_5px_0_#D95D39]"
           >
             {rtl ? "أنشئ مسارك الذكي الآن" : "Build your AI path now"}
             <Arrow className="h-4 w-4" />
@@ -609,6 +371,8 @@ function SectionHeader({
 function ProductPreview({ language }: { language: Language }) {
   const ar = language === "ar";
   const [step, setStep] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const answers = ar ? ["تزيد للضعف", "تفضل ثابتة", "تقل للنصف"] : ["Doubles", "Stays the same", "Halves"];
   const steps = [
     {
       ar: "المحاولة",
@@ -626,12 +390,12 @@ function ProductPreview({ language }: { language: Language }) {
         "Velocity and acceleration may be conflated, while the role of mass is overlooked.",
     },
     {
-      ar: "تدخل فَهيم",
+      ar: "تدخل رسّخلي",
       en: "Intervention",
       bodyAr:
-        "ماذا يحدث للعجلة إذا زادت القوة والكتلة بالنسبة نفسها؟ فكّر في العلاقة بينهما.",
+        "لو ضاعفنا القوة المحصلة وكتلة الجسم معًا، إيه اللي يحصل للعجلة؟",
       bodyEn:
-        "What happens to acceleration if force and mass increase by the same proportion? Think about their relationship.",
+        "If both net force and mass double, what happens to acceleration?",
     },
     {
       ar: "إعادة المحاولة",
@@ -691,6 +455,25 @@ function ProductPreview({ language }: { language: Language }) {
         </span>
         <h2>{ar ? steps[step].ar : steps[step].en}</h2>
         <p>{ar ? steps[step].bodyAr : steps[step].bodyEn}</p>
+        {step === 2 && (
+          <div className="rs-practice">
+            <div role="group" aria-label={ar ? "اختار إجابة" : "Choose an answer"}>
+              {answers.map((answer, index) => (
+                <button key={index} type="button" aria-pressed={choice === index}
+                  onClick={() => setChoice(index)}>{answer}</button>
+              ))}
+            </div>
+            {choice !== null && (
+              <p role="status">
+                {choice === 1
+                  ? ar ? "صح! العجلة هي القوة المحصلة مقسومة على الكتلة. ٦ ÷ ٢ و١٢ ÷ ٤ بيدّوا نفس النتيجة."
+                    : "Correct! Acceleration is net force divided by mass. Both 6 ÷ 2 and 12 ÷ 4 give 3."
+                  : ar ? "جرّب تاني. اقسم ٦ نيوتن على ٢ كجم، وقارن الناتج بـ ١٢ نيوتن على ٤ كجم."
+                    : "Try again. Compare 6 newtons divided by 2 kg with 12 newtons divided by 4 kg."}
+              </p>
+            )}
+          </div>
+        )}
       </div>
       <footer>
         <button

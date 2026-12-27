@@ -1,4 +1,4 @@
-/* Fahim Release 11 — editorial polish layer.
+/* Rassikhli Release 11 — editorial polish layer.
    Loaded after learning-os.css, so it can retune the shared class vocabulary
    that the normaliser already owns, without touching product-specific rules.
    Everything here is expressed against classes the whole site already uses
@@ -96,7 +96,7 @@ textarea.atlas-field { min-height: 5.5rem; }
 }
 .fahim-os :is(button, a) { -webkit-tap-highlight-color: transparent; }
 
-::selection { background: var(--saffron); color: #14213d; }
+::selection { background: var(--saffron); color: #2d2066; }
 
 /* Slim, theme-aware scrollbars keep dense product panes calm. */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
@@ -141,7 +141,7 @@ textarea.atlas-field { min-height: 5.5rem; }
 [dir="ltr"] .fahim-v32-copy small { font-family: var(--font-body-en); letter-spacing: .08em; }
 .fahim-v32-lockup.is-compact .fahim-v32-symbol { width: 2.75rem; height: 2.75rem; }
 .fahim-v32-lockup.on-dark { color: #fff; }
-.fahim-v32-lockup.on-dark .fahim-v32-symbol { width: 3.55rem; height: 3.55rem; border: 1px solid rgba(255,255,255,.18); background: #f6f4ee; padding: .42rem; box-shadow: 4px 4px 0 #f2b84b; }
+.fahim-v32-lockup.on-dark .fahim-v32-symbol { width: 3.55rem; height: 3.55rem; border: 1px solid rgba(255,255,255,.18); background: #f7f6ff; padding: .42rem; box-shadow: 4px 4px 0 #ffce57; }
 .fahim-v32-lockup.on-dark .fahim-v32-copy small { color: #8fe1dc; }
 .fahim-brand-lockup:hover .fahim-v32-symbol,
 .sidebar-brand:hover .fahim-v32-symbol,
@@ -161,16 +161,16 @@ html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
 }
 
 /* Credentials inherit the V3.2 seal instead of the retired multi-colour mark. */
-.fahim-certificate { background: #f6f4ee; border-color: rgba(20,33,61,.24); }
+.fahim-certificate { background: #f7f6ff; border-color: rgba(20,33,61,.24); }
 .fahim-certificate::after { background: radial-gradient(circle at 10% 12%, rgba(242,184,75,.17), transparent 28%), radial-gradient(circle at 88% 80%, rgba(15,139,131,.13), transparent 30%), radial-gradient(rgba(20,33,61,.055) .8px, transparent .8px); background-size: auto, auto, 24px 24px; }
-.fahim-certificate-rail { background: linear-gradient(90deg,#14213d 0 48%,#0f8b83 48% 78%,#f2b84b 78%); }
-.fahim-certificate-seal { display: grid; width: 4.5rem; height: 4.5rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(20,33,61,.18); border-radius: 999px; background: #f6f4ee; padding: .45rem; box-shadow: 0 0 0 4px rgba(242,184,75,.2); }
+.fahim-certificate-rail { background: linear-gradient(90deg,#2d2066 0 48%,#5d42bd 48% 78%,#ffce57 78%); }
+.fahim-certificate-seal { display: grid; width: 4.5rem; height: 4.5rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(20,33,61,.18); border-radius: 999px; background: #f7f6ff; padding: .45rem; box-shadow: 0 0 0 4px rgba(242,184,75,.2); }
 .fahim-certificate-seal img { width: 100%; height: 100%; object-fit: contain; }
 .fahim-certificate-level { border-color: rgba(15,139,131,.3); background: rgba(15,139,131,.08); color: #0b6f69 !important; }
 .fahim-certificate-evidence { border-color: rgba(15,139,131,.26); background: rgba(15,139,131,.075); color: #0b6f69; }
 .fahim-certificate-award h3,
 .fahim-certificate-url { color: #0b6f69; }
-.fahim-certificate-award h2::after { background: linear-gradient(90deg,transparent,#f2b84b,#0f8b83,transparent); }
+.fahim-certificate-award h2::after { background: linear-gradient(90deg,transparent,#ffce57,#5d42bd,transparent); }
 .fahim-badge-emblem { filter: drop-shadow(0 12px 18px rgba(20,33,61,.16)); }
 .badge-trail-grid > li:not(.is-locked) { border-color: color-mix(in srgb,var(--nile) 28%,var(--border)); background: linear-gradient(145deg,color-mix(in srgb,var(--saffron) 5%,var(--panel)),var(--panel)); }
 
@@ -246,7 +246,7 @@ html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
 .dark .fahim-os .catalog-filter-panel,
 .dark .fahim-os .catalog-search {
   border-color: var(--border-strong);
-  background: #0d1829;
+  background: #1c1832;
 }
 .dark .fahim-os .catalog-control,
 .dark .fahim-os .catalog-search label,
@@ -254,7 +254,7 @@ html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
 
 /* ------------------------------------------------------------------
    9. Supplied achievement artwork — a live state layer around the exact
-   Fahim badge assets, with a separate transparent PNG download action.
+   Rassikhli badge assets, with a separate transparent PNG download action.
    ------------------------------------------------------------------ */
 .fahim-os .fahim-badge-emblem {
   display: grid;
@@ -314,6 +314,6 @@ html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0 !important; }
 }
 
 @media print {
-  .fahim-certificate { background: #f6f4ee !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .fahim-certificate { background: #f7f6ff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .fahim-certificate-seal img { width: 100% !important; height: 100% !important; }
 }

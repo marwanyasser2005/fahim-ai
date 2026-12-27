@@ -77,7 +77,7 @@ export default function Learning({ language }: LearningProps) {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              to="/ask-fahim"
+              to="/tutor"
               className="atlas-primary"
             >
               <BrainCircuit className="h-4 w-4" />

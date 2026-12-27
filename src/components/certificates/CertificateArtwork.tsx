@@ -54,7 +54,7 @@ function svgLines(lines: string[], x: number, startY: number, lineHeight: number
 function courseName(credential: PublicCredential, language: Language) {
   return typeof credential.course_title === 'string'
     ? credential.course_title
-    : credential.course_title?.[language] || credential.course_title?.en || credential.course_title?.ar || 'Fahim learning path';
+    : credential.course_title?.[language] || credential.course_title?.en || credential.course_title?.ar || 'Rassikhli learning path';
 }
 
 async function imageAssetDataUrl(path: string) {
@@ -85,7 +85,7 @@ export default function CertificateArtwork({ credential, language, compact = fal
 
   useEffect(() => {
     let active = true;
-    void QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: 'H', margin: 1, width: 420, color: { dark: '#14213D', light: '#F6F4EE' } })
+    void QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: 'H', margin: 1, width: 420, color: { dark: '#2d2066', light: '#f7f6ff' } })
       .then((value) => { if (active) setQrDataUrl(value); });
     return () => { active = false; };
   }, [verificationUrl]);
@@ -98,48 +98,48 @@ export default function CertificateArtwork({ credential, language, compact = fal
       const height = 1697;
       const completion = credential.evidence?.completionPercent ?? 100;
       const score = credential.evidence?.finalAssessmentScore;
-      const brandMarkDataUrl = await imageAssetDataUrl('/brand/fahim-symbol-v32.png');
+      const brandMarkDataUrl = await imageAssetDataUrl('/brand/rassikhli.png');
       const learnerLines = wrapCertificateText(credential.learner_name, 30);
       const courseLines = wrapCertificateText(title, 46);
       const evidenceLine = score == null
-        ? `${completion}% course completion verified in the Fahim registry`
+        ? `${completion}% course completion verified in the Rassikhli registry`
         : `${completion}% course completion · Final assessment ${score}% · ${credentialLevelLabel(level, 'en')} level`;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
         <defs>
-          <pattern id="grid" width="58" height="58" patternUnits="userSpaceOnUse"><path d="M58 0H0V58" fill="none" stroke="#14213D" stroke-opacity=".045" stroke-width="2"/></pattern>
-          <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071B38"/><stop offset="1" stop-color="#14213D"/></linearGradient>
+          <pattern id="grid" width="58" height="58" patternUnits="userSpaceOnUse"><path d="M58 0H0V58" fill="none" stroke="#2d2066" stroke-opacity=".045" stroke-width="2"/></pattern>
+          <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21154c"/><stop offset="1" stop-color="#2d2066"/></linearGradient>
         </defs>
-        <rect width="2400" height="1697" rx="42" fill="#F6F4EE"/>
+        <rect width="2400" height="1697" rx="42" fill="#f7f6ff"/>
         <rect width="2400" height="1697" rx="42" fill="url(#grid)"/>
         <path d="M0 0H520L250 1697H0Z" fill="url(#ink)"/>
-        <path d="M2140 0H2400V1697H1880Z" fill="#F2B84B" opacity=".82"/>
-        <rect x="58" y="58" width="2284" height="1581" rx="30" fill="none" stroke="#14213D" stroke-width="4"/>
-        <rect x="82" y="82" width="2236" height="1533" rx="22" fill="none" stroke="#0F8B83" stroke-width="2" stroke-dasharray="8 14"/>
-        <g transform="translate(150 125)"><rect width="180" height="180" rx="36" fill="#F6F4EE"/><image href="${brandMarkDataUrl}" x="15" y="15" width="150" height="150" preserveAspectRatio="xMidYMid meet"/></g>
-        <text x="420" y="205" font-family="'Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="36" font-weight="800" fill="#14213D">FAHIM AI · VERIFIED LEARNING</text>
-        <text x="420" y="258" font-family="'Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#0F8B83">COMPLETION CREDENTIAL · ${xml(credentialLevelLabel(level, 'en').toUpperCase())}</text>
-        <line x1="420" y1="302" x2="2050" y2="302" stroke="#14213D" stroke-opacity=".22" stroke-width="3"/>
+        <path d="M2140 0H2400V1697H1880Z" fill="#ffce57" opacity=".82"/>
+        <rect x="58" y="58" width="2284" height="1581" rx="30" fill="none" stroke="#2d2066" stroke-width="4"/>
+        <rect x="82" y="82" width="2236" height="1533" rx="22" fill="none" stroke="#5d42bd" stroke-width="2" stroke-dasharray="8 14"/>
+        <g transform="translate(150 125)"><rect width="180" height="180" rx="36" fill="#f7f6ff"/><image href="${brandMarkDataUrl}" x="15" y="15" width="150" height="150" preserveAspectRatio="xMidYMid meet"/></g>
+        <text x="420" y="205" font-family="'Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="36" font-weight="800" fill="#2d2066">RASSIKHLI AI · VERIFIED LEARNING</text>
+        <text x="420" y="258" font-family="'Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#5d42bd">COMPLETION CREDENTIAL · ${xml(credentialLevelLabel(level, 'en').toUpperCase())}</text>
+        <line x1="420" y1="302" x2="2050" y2="302" stroke="#2d2066" stroke-opacity=".22" stroke-width="3"/>
         <text x="420" y="455" font-family="'Noto Kufi Arabic','Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="35" fill="#596577">This completion credential is awarded to</text>
-        <text font-family="'Noto Kufi Arabic','Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="78" font-weight="900" fill="#14213D">${svgLines(learnerLines, 420, 560, 82)}</text>
-        <line x1="420" y1="730" x2="1980" y2="730" stroke="#F2B84B" stroke-width="9"/>
+        <text font-family="'Noto Kufi Arabic','Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="78" font-weight="900" fill="#2d2066">${svgLines(learnerLines, 420, 560, 82)}</text>
+        <line x1="420" y1="730" x2="1980" y2="730" stroke="#ffce57" stroke-width="9"/>
         <text x="420" y="802" font-family="'Noto Kufi Arabic','Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="30" fill="#596577">for successfully completing the verified learning requirements of</text>
-        <text font-family="'Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="56" font-weight="850" fill="#0F8B83">${svgLines(courseLines, 420, 885, 66)}</text>
-        <text x="420" y="1035" font-family="'Noto Kufi Arabic','Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="27" font-weight="700" fill="#14213D">${xml(evidenceLine)}</text>
+        <text font-family="'Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="56" font-weight="850" fill="#5d42bd">${svgLines(courseLines, 420, 885, 66)}</text>
+        <text x="420" y="1035" font-family="'Noto Kufi Arabic','Cairo','Segoe UI',Arial,Tahoma,sans-serif" font-size="27" font-weight="700" fill="#2d2066">${xml(evidenceLine)}</text>
         <g transform="translate(420 1115)">
-          <text x="0" y="80" font-family="'Segoe Script','Brush Script MT',cursive" font-size="58" font-style="italic" fill="#14213D">Marwan Abdelghaffar</text>
-          <line x1="0" y1="105" x2="550" y2="105" stroke="#14213D" stroke-width="3"/>
-          <text x="0" y="150" font-family="Arial,Tahoma,sans-serif" font-size="25" font-weight="800" fill="#596577">Founder of Fahim AI</text>
+          <text x="0" y="80" font-family="'Segoe Script','Brush Script MT',cursive" font-size="58" font-style="italic" fill="#2d2066">Marwan Abdelghaffar</text>
+          <line x1="0" y1="105" x2="550" y2="105" stroke="#2d2066" stroke-width="3"/>
+          <text x="0" y="150" font-family="Arial,Tahoma,sans-serif" font-size="25" font-weight="800" fill="#596577">Founder of Rassikhli AI</text>
         </g>
         <g transform="translate(420 1390)">
-          <text font-family="Arial,Tahoma,sans-serif" font-size="22" font-weight="800" fill="#596577">ISSUED</text><text x="112" font-family="Arial,Tahoma,sans-serif" font-size="22" font-weight="800" fill="#14213D">${xml(issuedDate)}</text>
-          <text y="48" font-family="Arial,Tahoma,sans-serif" font-size="22" font-weight="800" fill="#596577">ID</text><text x="112" y="48" font-family="monospace" font-size="22" font-weight="800" fill="#14213D">${xml(credential.certificate_number)}</text>
+          <text font-family="Arial,Tahoma,sans-serif" font-size="22" font-weight="800" fill="#596577">ISSUED</text><text x="112" font-family="Arial,Tahoma,sans-serif" font-size="22" font-weight="800" fill="#2d2066">${xml(issuedDate)}</text>
+          <text y="48" font-family="Arial,Tahoma,sans-serif" font-size="22" font-weight="800" fill="#596577">ID</text><text x="112" y="48" font-family="monospace" font-size="22" font-weight="800" fill="#2d2066">${xml(credential.certificate_number)}</text>
         </g>
         <g transform="translate(1740 1130)">
-          <rect width="360" height="410" rx="28" fill="#F6F4EE" stroke="#14213D" stroke-width="3"/>
+          <rect width="360" height="410" rx="28" fill="#f7f6ff" stroke="#2d2066" stroke-width="3"/>
           ${qrDataUrl ? `<image href="${qrDataUrl}" x="50" y="32" width="260" height="260"/>` : ''}
-          <text x="180" y="330" text-anchor="middle" font-family="Arial,Tahoma,sans-serif" font-size="20" font-weight="900" fill="#0F8B83">VERIFY THIS CREDENTIAL</text>
+          <text x="180" y="330" text-anchor="middle" font-family="Arial,Tahoma,sans-serif" font-size="20" font-weight="900" fill="#5d42bd">VERIFY THIS CREDENTIAL</text>
           <text x="180" y="365" text-anchor="middle" font-family="monospace" font-size="15" fill="#596577">fahim-ai-egypt.vercel.app/verify/</text>
-          <text x="180" y="390" text-anchor="middle" font-family="monospace" font-size="14" fill="#14213D">${xml(credential.certificate_number)}</text>
+          <text x="180" y="390" text-anchor="middle" font-family="monospace" font-size="14" fill="#2d2066">${xml(credential.certificate_number)}</text>
         </g>
         <text x="1200" y="1620" text-anchor="middle" font-family="Arial,Tahoma,sans-serif" font-size="18" fill="#596577">Evidence-backed completion credential · Not academic or government accreditation · Public registry record</text>
       </svg>`;
@@ -157,7 +157,7 @@ export default function CertificateArtwork({ credential, language, compact = fal
       const downloadUrl = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = downloadUrl;
-      anchor.download = `Fahim-${credential.certificate_number}.png`;
+      anchor.download = `Rassikhli-${credential.certificate_number}.png`;
       anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
     } catch (reason) {
@@ -182,7 +182,7 @@ export default function CertificateArtwork({ credential, language, compact = fal
     const record = {
       certificateNumber: credential.certificate_number,
       credentialType: credential.credential_type,
-      issuer: { name: credential.issuer_name, title: credential.issuer_title || 'Founder of Fahim AI' },
+      issuer: { name: credential.issuer_name, title: credential.issuer_title || 'Founder of Rassikhli AI' },
       learnerName: credential.learner_name,
       courseTitle: credential.course_title,
       issuedAt: credential.issued_at,
@@ -197,7 +197,7 @@ export default function CertificateArtwork({ credential, language, compact = fal
     const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `Fahim-${credential.certificate_number}-registry.json`;
+    anchor.download = `Rassikhli-${credential.certificate_number}-registry.json`;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -206,7 +206,7 @@ export default function CertificateArtwork({ credential, language, compact = fal
     <article className="fahim-certificate" aria-label={rtl ? `شهادة إتمام ${title}` : `${title} completion certificate`}>
       <div className="fahim-certificate-rail" aria-hidden="true" />
       <div className="fahim-certificate-content">
-        <header className="fahim-certificate-header"><div className="flex items-center gap-3"><span className="fahim-certificate-seal"><img src="/brand/fahim-symbol-v32.png" width="64" height="64" alt="" /></span><div><p>FAHIM AI</p><span>{rtl ? 'الفهم الذي يمكنك إثباته' : 'VERIFIED LEARNING'}</span></div></div><div className="fahim-certificate-badges"><span className="fahim-certificate-kind">{rtl ? 'شهادة إتمام قابلة للتحقق' : 'VERIFIABLE COMPLETION CREDENTIAL'}</span><span className="fahim-certificate-level" data-level={level}><BadgeCheck />{levelLabel}</span></div></header>
+        <header className="fahim-certificate-header"><div className="flex items-center gap-3"><span className="fahim-certificate-seal"><img src="/brand/rassikhli.png" width="64" height="64" alt="" /></span><div><p>RASSIKHLI AI</p><span>{rtl ? 'الفهم الذي يمكنك إثباته' : 'VERIFIED LEARNING'}</span></div></div><div className="fahim-certificate-badges"><span className="fahim-certificate-kind">{rtl ? 'شهادة إتمام قابلة للتحقق' : 'VERIFIABLE COMPLETION CREDENTIAL'}</span><span className="fahim-certificate-level" data-level={level}><BadgeCheck />{levelLabel}</span></div></header>
         <div className="fahim-certificate-award"><p>{rtl ? 'تُمنح شهادة الإتمام إلى' : 'This completion credential is awarded to'}</p><h2>{credential.learner_name}</h2><span>{rtl ? 'بعد استكمال متطلبات مسار' : 'after completing the verified requirements of'}</span><h3>{title}</h3></div>
         <div className="fahim-certificate-proof" aria-label={rtl ? 'سلسلة إثبات الشهادة' : 'Credential evidence chain'}>
           <div><span>{rtl ? 'المسار' : 'Path'}</span><strong>{rtl ? 'مكتمل' : 'Complete'}</strong><small><bdi>{credential.evidence?.completionPercent ?? 100}%</bdi></small></div>
@@ -215,12 +215,12 @@ export default function CertificateArtwork({ credential, language, compact = fal
         </div>
         <div className="fahim-certificate-evidence"><ShieldCheck className="h-5 w-5" /><p>{rtl ? `أصدر تلقائيًا من دليل الإنجاز · مستوى ${levelLabel}` : `Automatically issued from completion evidence · ${levelLabel} level`}</p></div>
         <footer className="fahim-certificate-footer">
-          <div className="fahim-founder-signature"><strong>Marwan Abdelghaffar</strong><span>Founder of Fahim AI</span></div>
+          <div className="fahim-founder-signature"><strong>Marwan Abdelghaffar</strong><span>Founder of Rassikhli AI</span></div>
           <dl className="fahim-certificate-meta"><div><dt>{rtl ? 'تاريخ الإصدار' : 'Issued'}</dt><dd>{issuedDate}</dd></div><div><dt>{rtl ? 'رقم التحقق' : 'Verification ID'}</dt><dd><bdi>{credential.certificate_number}</bdi></dd></div></dl>
           <div className="fahim-certificate-qr">{qrDataUrl ? <img src={qrDataUrl} width="104" height="104" alt={rtl ? 'رمز QR للتحقق من الشهادة' : 'QR code to verify this credential'} /> : <QrCode className="h-12 w-12" />}<span>{rtl ? 'امسح للتحقق' : 'Scan to verify'}</span></div>
         </footer>
         <a className="fahim-certificate-url" href={verificationUrl}>{verificationUrl.replace(/^https?:\/\//, '')}</a>
-        <p className="fahim-certificate-disclaimer">{rtl ? 'شهادة إتمام قائمة على سجل فَهيم العام؛ تثبت متطلبات المسار الموضحة أعلاه ولا تمثل اعتمادًا أكاديميًا أو حكوميًا.' : 'A Fahim public-registry completion credential proving the requirements shown above; not academic or government accreditation.'}</p>
+        <p className="fahim-certificate-disclaimer">{rtl ? 'شهادة إتمام قائمة على سجل رسّخلي العام؛ تثبت متطلبات المسار الموضحة أعلاه ولا تمثل اعتمادًا أكاديميًا أو حكوميًا.' : 'A Rassikhli public-registry completion credential proving the requirements shown above; not academic or government accreditation.'}</p>
       </div>
     </article>
     {!compact && <div className="no-print"><div className="certificate-actions"><button type="button" className="atlas-primary" onClick={() => void download()} disabled={downloading || !qrDataUrl}>{downloading ? <span className="spinner" /> : <Download className="h-4 w-4" />}{rtl ? 'تحميل PNG عالي الدقة' : 'Download high-resolution PNG'}</button><button type="button" className="atlas-secondary" onClick={() => window.print()}><Printer className="h-4 w-4" />{rtl ? 'طباعة أو حفظ PDF' : 'Print or save PDF'}</button><button type="button" className="atlas-secondary" onClick={() => void copyVerificationLink()}>{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? (rtl ? 'تم نسخ الرابط' : 'Link copied') : (rtl ? 'نسخ رابط التحقق' : 'Copy verification link')}</button><button type="button" className="atlas-secondary" onClick={downloadRegistryRecord}><FileJson className="h-4 w-4" />{rtl ? 'تنزيل سجل الدليل JSON' : 'Download evidence JSON'}</button><a href={verificationUrl} className="atlas-secondary"><ExternalLink className="h-4 w-4" />{rtl ? 'فتح سجل التحقق' : 'Open verification record'}</a></div>{exportError && <p role="alert" className="mt-3 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-surface)] p-3 text-xs font-bold text-[var(--danger-text)]">{exportError}</p>}</div>}

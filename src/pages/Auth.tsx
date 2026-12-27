@@ -21,7 +21,7 @@ const text = {
     resetSent: 'تم إرسال رابط الاستعادة. صلاحيته عشر دقائق؛ بعد ذلك اطلب رابطًا جديدًا.', updated: 'تم تحديث كلمة المرور بنجاح.', mismatch: 'كلمتا المرور غير متطابقتين.',
     minPassword: 'استخدم 10 أحرف على الأقل، وتأكد من وجود حروف وأرقام.', required: 'أكمل الحقول المطلوبة.', notConfigured: 'المصادقة غير مهيأة على هذا النطاق.',
     recoveryChecking: 'نتحقق من صلاحية رابط الاسترداد…', recoveryExpired: 'انتهت مهلة الاسترداد. اطلب رابطًا جديدًا لحماية حسابك.', recoveryInvalid: 'رابط الاسترداد غير صالح أو تم استخدامه من قبل.', recoveryRemaining: 'الوقت المتبقي', requestAgain: 'اطلب رابطًا جديدًا',
-    expiredEmailLink: 'انتهت صلاحية رابط البريد. اكتب بريدك ثم أرسل رابط تحقق جديدًا.', resendVerification: 'إرسال رابط تحقق جديد', verificationResent: 'أرسلنا رابط تحقق جديدًا بتصميم فَهيم إلى بريدك.',
+    expiredEmailLink: 'انتهت صلاحية رابط البريد. اكتب بريدك ثم أرسل رابط تحقق جديدًا.', resendVerification: 'إرسال رابط تحقق جديد', verificationResent: 'أرسلنا رابط تحقق جديدًا بتصميم رسّخلي إلى بريدك.',
     privacy: 'تتم المصادقة عبر Supabase باستخدام جلسات PKCE مشفّرة. لا نخزن كلمة المرور داخل التطبيق.',
     sessionExpired: 'انتهت جلستك بأمان. سجّل الدخول مرة أخرى وسنعيدك إلى نفس الخطوة دون فقد بيانات الحساب.',
     valueA: 'محادثات محفوظة', valueB: 'تقدّم متزامن', valueC: 'خصوصية وتحكم',
@@ -32,12 +32,12 @@ const text = {
     forgotSub: 'We will send a secure link that remains valid for ten minutes.', resetSub: 'Choose a strong password before the recovery window closes.',
     name: 'Full name', email: 'Email address', password: 'Password', confirm: 'Confirm password',
     submitLogin: 'Secure sign in', submitRegister: 'Start learning', submitForgot: 'Send recovery link', submitReset: 'Save password',
-    magic: 'Email me a magic link', or: 'or continue with', noAccount: 'New to Fahim?', hasAccount: 'Already have an account?',
+    magic: 'Email me a magic link', or: 'or continue with', noAccount: 'New to Rassikhli?', hasAccount: 'Already have an account?',
     forgotLink: 'Forgot password?', verify: 'Account created. Check your email to verify it.', magicSent: 'A sign-in link was sent to your email.',
     resetSent: 'A recovery link was sent. It is valid for ten minutes; request a new one after that.', updated: 'Your password was updated.', mismatch: 'Passwords do not match.',
     minPassword: 'Use at least 10 characters with both letters and numbers.', required: 'Complete the required fields.', notConfigured: 'Authentication is not configured on this domain.',
     recoveryChecking: 'Checking the recovery link…', recoveryExpired: 'The recovery window has expired. Request a new link to protect your account.', recoveryInvalid: 'This recovery link is invalid or has already been used.', recoveryRemaining: 'Time remaining', requestAgain: 'Request a new link',
-    expiredEmailLink: 'This email link expired. Enter your email and send a fresh verification link.', resendVerification: 'Send a new verification link', verificationResent: 'A new Fahim-branded verification link was sent to your email.',
+    expiredEmailLink: 'This email link expired. Enter your email and send a fresh verification link.', resendVerification: 'Send a new verification link', verificationResent: 'A new Rassikhli-branded verification link was sent to your email.',
     privacy: 'Authentication is handled by Supabase with encrypted PKCE sessions. The app never stores your password.',
     sessionExpired: 'Your session ended safely. Sign in again and we will return you to the same step without losing account data.',
     valueA: 'Saved conversations', valueB: 'Synced progress', valueC: 'Privacy and control',
@@ -152,7 +152,7 @@ export default function Auth({ language, mode }: Props) {
         : mode === 'forgot' ? await resetPassword(email)
           : await updatePassword(password);
     setLoading(false);
-    if (result.error) { setError(result.error); return; }
+    if (result.error) { setError(/network|failed to fetch|load failed|timeout/i.test(result.error) ? (language === "ar" ? "الاتصال بالخدمة متعذّر. جرّب التدريب المحلي أو أعد المحاولة." : "Connection unavailable. Try local practice or retry.") : result.error); return; }
     if (mode === 'register' && result.needsVerification) setNotice(t.verify);
     else if (mode === 'forgot') setNotice(t.resetSent);
     else if (mode === 'reset') { setNotice(t.updated); window.setTimeout(() => navigate('/dashboard'), 900); }
@@ -165,7 +165,7 @@ export default function Auth({ language, mode }: Props) {
     setLoading(true);
     const result = await sendMagicLink(email);
     setLoading(false);
-    if (result.error) setError(result.error); else setNotice(t.magicSent);
+    if (result.error) setError(/network|failed to fetch|load failed|timeout/i.test(result.error) ? (language === "ar" ? "الاتصال بالخدمة متعذّر. جرّب التدريب المحلي أو أعد المحاولة." : "Connection unavailable. Try local practice or retry.") : result.error); else setNotice(t.magicSent);
   };
 
   const resendEmailVerification = async () => {
@@ -174,7 +174,7 @@ export default function Auth({ language, mode }: Props) {
     setLoading(true);
     const result = await resendVerification(email);
     setLoading(false);
-    if (result.error) setError(result.error); else setNotice(t.verificationResent);
+    if (result.error) setError(/network|failed to fetch|load failed|timeout/i.test(result.error) ? (language === "ar" ? "الاتصال بالخدمة متعذّر. جرّب التدريب المحلي أو أعد المحاولة." : "Connection unavailable. Try local practice or retry.") : result.error); else setNotice(t.verificationResent);
   };
 
   const Arrow = rtl ? ArrowLeft : ArrowRight;
@@ -182,13 +182,14 @@ export default function Auth({ language, mode }: Props) {
     <div className="atlas-grid absolute inset-0 opacity-45" />
     <div className="fahim-auth-shell relative mx-auto grid max-w-6xl overflow-hidden bg-[var(--panel)] lg:grid-cols-[.88fr_1.12fr]">
       <section className="fahim-auth-aside hidden p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
-        <div><div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-black text-[var(--saffron)]"><BrainCircuit className="h-4 w-4" />{language === 'ar' ? 'فَهيم · نظام الفهم الموثّق' : 'Fahim · Verified learning system'}</div><h1 className="mt-9 text-4xl font-black leading-[1.3]">{language === 'ar' ? 'مساحة واحدة لكل رحلة التعلّم.' : 'One workspace for your entire learning journey.'}</h1><p className="mt-5 max-w-md text-base leading-8 text-slate-300">{language === 'ar' ? 'شرح بالذكاء الاصطناعي، فيديوهات، ملاحظات، اختبارات وتقدّم محفوظ في تجربة هادئة ومترابطة.' : 'AI explanations, videos, notes, quizzes, and saved progress in one calm, connected experience.'}</p></div>
+        <div><div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-black text-[var(--saffron)]"><BrainCircuit className="h-4 w-4" />{language === 'ar' ? 'رسّخلي · نظام الفهم الموثّق' : 'Rassikhli · Verified learning system'}</div><h1 className="mt-9 text-4xl font-black leading-[1.3]">{language === 'ar' ? 'مساحة واحدة لكل رحلة التعلّم.' : 'One workspace for your entire learning journey.'}</h1><p className="mt-5 max-w-md text-base leading-8 text-slate-300">{language === 'ar' ? 'شرح بالذكاء الاصطناعي، فيديوهات، ملاحظات، اختبارات وتقدّم محفوظ في تجربة هادئة ومترابطة.' : 'AI explanations, videos, notes, quizzes, and saved progress in one calm, connected experience.'}</p></div>
         <div className="grid gap-3">{[t.valueA, t.valueB, t.valueC].map((item) => <div key={item} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.055] p-4 text-sm font-bold"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--saffron)]/10"><CheckCircle2 className="h-5 w-5 text-[var(--saffron)]" /></span>{item}</div>)}</div>
       </section>
       <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28, ease: [0.22, 1, 0.36, 1] }} className="fahim-auth-form p-6 sm:p-10 lg:p-14">
         <span className="fahim-icon-tile"><LockKeyhole className="h-5 w-5" /></span>
         <h2 className="mt-7 text-3xl font-black leading-[1.3] text-[var(--text)] sm:text-4xl">{heading}</h2>
         <p className="mt-3 text-base leading-8 text-[var(--muted)]">{subtitle}</p>
+        <Link className="mt-4 inline-flex min-h-11 items-center font-bold underline" to="/practice">{language === 'ar' ? 'ابدأ تدريبًا من غير حساب' : 'Practice without an account'}</Link>
         {!configured && <div role="alert" className="fahim-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.notConfigured}</div>}
         {sessionExpired && <div role="status" className="fahim-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.sessionExpired}</div>}
         {mode === 'reset' && <RecoveryStatus state={recoveryState} remainingSeconds={remainingSeconds} language={language} />}

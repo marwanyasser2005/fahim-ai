@@ -27,7 +27,7 @@ function scoreResult(item, query, yearFrom) {
 
 async function wikipedia(query, language) {
   const host = language === 'ar' ? 'ar.wikipedia.org' : 'en.wikipedia.org';
-  const response = await fetch(`https://${host}/w/rest.php/v1/search/page?q=${encodeURIComponent(query)}&limit=8`, { headers: { Accept: 'application/json', 'User-Agent': 'FahimAI/3.0 learning-search' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const response = await fetch(`https://${host}/w/rest.php/v1/search/page?q=${encodeURIComponent(query)}&limit=8`, { headers: { Accept: 'application/json', 'User-Agent': 'Rassikhli/3.0 learning-search' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error('Wikipedia unavailable');
   const data = await response.json();
   return (data.pages || []).map((page) => ({ id: `wiki-${page.id}`, source: 'wikipedia', authority: 'open-reference', kind: 'encyclopedia', title: clean(page.title), description: clean(page.description), excerpt: clean(page.excerpt), thumbnail: page.thumbnail?.url, url: `https://${host}/wiki/${encodeURIComponent(page.key)}`, language, citations: 0 }));
@@ -39,7 +39,7 @@ async function openAlex(query, language, yearFrom, openAccess) {
   url.searchParams.set('search', query); url.searchParams.set('per-page', '8');
   url.searchParams.set('select', 'id,doi,display_name,publication_year,type,language,cited_by_count,open_access,primary_location,authorships');
   if (filters) url.searchParams.set('filter', filters);
-  const response = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'FahimAI/3.0 (learning search)' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const response = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'Rassikhli/3.0 (learning search)' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error('OpenAlex unavailable');
   const data = await response.json();
   return (data.results || []).filter((work) => !work.is_retracted).map((work) => ({
@@ -54,7 +54,7 @@ async function crossref(query, yearFrom) {
   url.searchParams.set('query.bibliographic', query); url.searchParams.set('rows', '7');
   url.searchParams.set('select', 'DOI,title,author,published-print,published-online,type,publisher,URL,is-referenced-by-count,abstract,license');
   if (yearFrom) url.searchParams.set('filter', `from-pub-date:${yearFrom}-01-01`);
-  const response = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'FahimAI/3.0 (mailto:research@fahim.ai)' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const response = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'Rassikhli/3.0 (+https://fahim-ai-egypt.vercel.app)' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error('Crossref unavailable');
   const data = await response.json();
   return (data.message?.items || []).map((work) => ({

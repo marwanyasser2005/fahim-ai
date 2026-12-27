@@ -61,12 +61,12 @@ export default function GenerationDetail({ language }: { language: 'ar' | 'en' }
   if (loading) return <main className="grid min-h-[70vh] place-items-center" aria-busy="true"><Loader2 className="h-7 w-7 animate-spin text-[var(--nile)]" /></main>;
 
   return <main className="min-h-[75vh] bg-[var(--surface)] px-4 py-12 sm:px-6"><div className="mx-auto max-w-4xl">
-    <Link to="/ask-fahim" className="inline-flex items-center gap-2 text-xs font-black text-[var(--nile)]"><ArrowLeft className="h-4 w-4 rtl:rotate-180" />{rtl ? 'العودة إلى فَهيم' : 'Back to Fahim'}</Link>
+    <Link to="/tutor" className="inline-flex items-center gap-2 text-xs font-black text-[var(--nile)]"><ArrowLeft className="h-4 w-4 rtl:rotate-180" />{rtl ? 'العودة إلى رسّخلي' : 'Back to Rassikhli'}</Link>
     {error ? <section className="mt-7 border border-amber-400 bg-amber-50 p-7 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100"><AlertTriangle className="h-7 w-7" /><h1 className="mt-4 text-2xl font-black">{rtl ? 'السجل غير متاح' : 'Record unavailable'}</h1><p className="mt-3 text-sm leading-7">{error}</p></section> : record && <>
       <header className="mt-7 border border-[var(--border)] bg-[var(--panel)] p-6 shadow-[6px_6px_0_var(--saffron)] sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4"><div><p className="atlas-kicker w-fit"><ShieldCheck className="h-4 w-4" />{rtl ? 'سجل AI خاص وموثّق' : 'Private AI generation record'}</p><h1 className="mt-4 text-3xl font-black">{rtl ? 'أثر الإجابة' : 'Generation trace'}</h1><p className="mt-2 break-all font-mono text-[10px] text-[var(--muted)]">{record.id}</p></div><StatusBadge status={record.status} language={language} /></div>
         <dl className="mt-7 grid gap-px bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
-          <Metric icon={<Bot />} label={rtl ? 'المحرك' : 'Engine'} value={rtl ? 'محرك فَهيم للتعلّم' : 'Fahim Learning Engine'} />
+          <Metric icon={<Bot />} label={rtl ? 'المحرك' : 'Engine'} value={rtl ? 'محرك رسّخلي للتعلّم' : 'Rassikhli Learning Engine'} />
           <Metric icon={<Database />} label={rtl ? 'الاستهلاك' : 'Tokens'} value={`${record.input_tokens || 0} + ${record.output_tokens || 0}`} />
           <Metric icon={<Clock3 />} label={rtl ? 'وقت الإنشاء' : 'Created'} value={new Intl.DateTimeFormat(rtl ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(record.created_at))} />
           <Metric icon={<ShieldCheck />} label={rtl ? 'التكلفة التقديرية' : 'Estimated cost'} value={cost} />

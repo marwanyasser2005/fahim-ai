@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "فَهيم — نظام تشغيل للفهم الموثق",
-  "short_name": "فَهيم",
+  "name": "رسّخلي — نظام تشغيل للفهم الموثق",
+  "short_name": "رسّخلي",
   "description": "من المصدر والمحاولة إلى المراجعة ودليل التعلّم في رحلة عربية واحدة.",
   "lang": "ar",
   "dir": "rtl",
@@ -10,16 +10,16 @@
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#F4F1E9",
-  "theme_color": "#14213D",
+  "background_color": "#f7f6ff",
+  "theme_color": "#2d2066",
   "categories": ["education", "productivity"],
   "icons": [
-    { "src": "/brand/fahim-icon-transparent.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/brand/fahim-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/brand/rassikhli.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/rassikhli-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "مهمة اليوم", "short_name": "اليوم", "url": "/dashboard?source=shortcut", "icons": [{ "src": "/brand/fahim-icon-transparent.png", "sizes": "512x512" }] },
-    { "name": "اسأل فَهيم", "short_name": "اسأل", "url": "/ask-fahim?source=shortcut", "icons": [{ "src": "/brand/fahim-icon-transparent.png", "sizes": "512x512" }] },
-    { "name": "المراجعة", "short_name": "راجع", "url": "/review?source=shortcut", "icons": [{ "src": "/brand/fahim-icon-transparent.png", "sizes": "512x512" }] }
+    { "name": "مهمة اليوم", "short_name": "اليوم", "url": "/dashboard?source=shortcut", "icons": [{ "src": "/brand/rassikhli.png", "sizes": "512x512" }] },
+    { "name": "اسأل رسّخلي", "short_name": "اسأل", "url": "/tutor?source=shortcut", "icons": [{ "src": "/brand/rassikhli.png", "sizes": "512x512" }] },
+    { "name": "المراجعة", "short_name": "راجع", "url": "/review?source=shortcut", "icons": [{ "src": "/brand/rassikhli.png", "sizes": "512x512" }] }
   ]
 }

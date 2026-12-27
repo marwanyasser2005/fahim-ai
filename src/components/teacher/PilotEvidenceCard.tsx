@@ -111,7 +111,7 @@ export default function PilotEvidenceCard({ pilot, classTitle, userId, language,
       </div>
     </section>
 
-    <div className="pilot-privacy-note"><LockKeyhole className="h-4 w-4" /><p>{rtl ? `لا يعرض فَهيم أي متوسط قبل ${pilot.minimum_sample_size} طلاب لديهم قياس متكامل. كل رقم هنا محسوب من تقييمات مسجلة، وليس تقدير AI.` : `Fahim shows no average before ${pilot.minimum_sample_size} learners have sufficient evidence. Every number is calculated from recorded assessments—not estimated by AI.`}</p></div>
+    <div className="pilot-privacy-note"><LockKeyhole className="h-4 w-4" /><p>{rtl ? `لا يعرض رسّخلي أي متوسط قبل ${pilot.minimum_sample_size} طلاب لديهم قياس متكامل. كل رقم هنا محسوب من تقييمات مسجلة، وليس تقدير AI.` : `Rassikhli shows no average before ${pilot.minimum_sample_size} learners have sufficient evidence. Every number is calculated from recorded assessments—not estimated by AI.`}</p></div>
 
     <div className="grid gap-6 border-t border-[var(--border)] pt-6 lg:grid-cols-[1fr_.72fr]">
       <form onSubmit={submit} className="pilot-measurement-form">

@@ -25,7 +25,7 @@ export default function FahimTutorSidecar({
           <BrainCircuit size={18} />
         </span>
         <div>
-          <h2>{ar ? "فَهيم معك" : "Fahim, beside you"}</h2>
+          <h2>{ar ? "رسّخلي معك" : "Rassikhli, beside you"}</h2>
           <p>
             {ar
               ? "مساعدة مرتبطة بما تتعلمه"
@@ -40,8 +40,8 @@ export default function FahimTutorSidecar({
         <p>
           {hypothesis?.summary ||
             (ar
-              ? "ابدأ بمحاولة واشرح سبب إجابتك، ليبني فَهيم تدخله على تفكيرك."
-              : "Start with an attempt and explain your reasoning so Fahim can respond to your thinking.")}
+              ? "ابدأ بمحاولة واشرح سبب إجابتك، ليبني رسّخلي تدخله على تفكيرك."
+              : "Start with an attempt and explain your reasoning so Rassikhli can respond to your thinking.")}
         </p>
       </section>
       {hypothesis && (
@@ -71,7 +71,7 @@ export default function FahimTutorSidecar({
         ].map(([label, mode]) => (
           <Link
             key={mode}
-            to={`/ask-fahim?${new URLSearchParams({ q: topic, mode })}`}
+            to={`/tutor?${new URLSearchParams({ q: topic, mode })}`}
             className="sidecar-action"
           >
             {label}
@@ -94,8 +94,8 @@ export default function FahimTutorSidecar({
             ? "قد يخطئ الذكاء الاصطناعي. راجع المصدر وجرّب الفكرة بنفسك."
             : "AI can be wrong. Review the source and test the idea yourself."}
         </p>
-        <Link to={`/ask-fahim?${query}`} className="atlas-primary">
-          {ar ? "اسأل فَهيم" : "Ask Fahim"}
+        <Link to={`/tutor?${query}`} className="atlas-primary">
+          {ar ? "اسأل رسّخلي" : "Ask Rassikhli"}
           <BrainCircuit size={16} />
         </Link>
       </footer>

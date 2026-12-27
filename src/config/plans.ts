@@ -13,7 +13,7 @@ export type PublicPlan = {
 export const publicPlans: PublicPlan[] = [
   {
     code: 'free',
-    name: { ar: 'فَهيم المجاني', en: 'Fahim Free' },
+    name: { ar: 'رسّخلي المجاني', en: 'Rassikhli Free' },
     priceEgp: 0,
     billingPeriod: 'none',
     launchPrice: false,
@@ -25,7 +25,7 @@ export const publicPlans: PublicPlan[] = [
   },
   {
     code: 'plus_monthly',
-    name: { ar: 'فَهيم بلس', en: 'Fahim Plus' },
+    name: { ar: 'رسّخلي بلس', en: 'Rassikhli Plus' },
     priceEgp: 49,
     billingPeriod: 'month',
     launchPrice: true,
@@ -38,7 +38,7 @@ export const publicPlans: PublicPlan[] = [
   },
   {
     code: 'plus_annual',
-    name: { ar: 'فَهيم بلس سنوي', en: 'Fahim Plus Annual' },
+    name: { ar: 'رسّخلي بلس سنوي', en: 'Rassikhli Plus Annual' },
     priceEgp: 399,
     billingPeriod: 'year',
     launchPrice: true,

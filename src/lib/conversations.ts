@@ -62,7 +62,7 @@ export function conversationTitle(question: string) {
 }
 
 export function exportConversationMarkdown(conversation: Conversation) {
-  const body = conversation.messages.map((message) => `## ${message.role === 'user' ? 'Learner' : 'Fahim AI'}\n\n${message.text}`).join('\n\n---\n\n');
+  const body = conversation.messages.map((message) => `## ${message.role === 'user' ? 'Learner' : 'Rassikhli AI'}\n\n${message.text}`).join('\n\n---\n\n');
   return `# ${conversation.title}\n\n${body}\n`;
 }
 

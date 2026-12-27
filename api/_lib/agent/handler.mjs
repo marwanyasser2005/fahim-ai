@@ -1,5 +1,5 @@
 /**
- * Fahim Agent — HTTP handler (sub-route of /api/ai).
+ * Rassikhli Agent — HTTP handler (sub-route of /api/ai).
  *
  * Exposed as /api/agent via a vercel.json rewrite to /api/ai?route=agent, so it adds ZERO new
  * serverless functions (the deploy is at the Hobby 12-function ceiling). It reuses the same
