@@ -1,3 +1,4 @@
+import { isFirstPartyApi } from './apiTarget';
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
@@ -95,6 +96,8 @@ export async function getFreshSession(options: { force?: boolean } = {}): Promis
  * server-side auth check and never loops when the refreshed token is rejected.
  */
 export async function authenticatedFetch(input: RequestInfo | URL, init: RequestInit = {}) {
+  const url = input instanceof Request ? input.url : String(input);
+  if (!isFirstPartyApi(url, window.location.origin)) throw new TypeError("Expected a first-party API URL");
   const initial = await getFreshSession();
   if (!initial.session?.access_token) {
     throw new AuthenticatedRequestError(initial.error || AUTH_SESSION_EXPIRED);
@@ -106,7 +109,7 @@ export async function authenticatedFetch(input: RequestInfo | URL, init: Request
   const send = (target: RequestInfo | URL, accessToken: string) => {
     const headers = new Headers(init.headers ?? requestHeaders);
     headers.set('Authorization', `Bearer ${accessToken}`);
-    return fetch(target, { ...init, headers });
+    return fetch(target, { ...init, headers, redirect: 'error' });
   };
 
   const response = await send(firstInput, initial.session.access_token);

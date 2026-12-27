@@ -1,7 +1,7 @@
+import { OPEN_JUDGE_MODE } from "@/config/productMode";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
-  AlertTriangle as TriangleAlert,
   ArrowLeft,
   ArrowRight,
   BadgeCheck,
@@ -13,7 +13,6 @@ import {
   FileCheck2,
   FolderInput,
   GraduationCap,
-  LockKeyhole,
   PlaySquare,
   RefreshCcw,
   Search,
@@ -54,7 +53,7 @@ const featureCards = [
     bodyAr: "يسأل ويشرح ويقارن وفق الهدف والمحاولة الحالية بدل دردشة بلا سياق.",
     bodyEn:
       "It asks, explains, and compares from the goal and current attempt—not context-free chat.",
-    href: "/ask-fahim",
+    href: "/tutor",
     statusAr: "متاح عند تهيئة مزود AI",
     statusEn: "Available when the AI provider is configured",
   },
@@ -130,8 +129,8 @@ const faqs = [
   {
     arQ: "هل الشهادة معتمدة؟",
     enQ: "Is the certificate accredited?",
-    arA: "يصدر فَهيم شهادة إتمام قابلة للتحقق بعد اكتمال المسار واجتياز التقييم ومراجعة الإدارة. وهي ليست اعتمادًا أكاديميًا أو حكوميًا؛ سيظهر أي اعتماد مستقبلي فقط بعد شراكة حقيقية.",
-    enA: "Fahim issues a verifiable Certificate of Completion after course completion, assessment, and admin review. It is not academic or government accreditation; future accreditation will appear only after a real partnership.",
+    arA: "يصدر رسّخلي شهادة إتمام قابلة للتحقق بعد اكتمال المسار واجتياز التقييم ومراجعة الإدارة. وهي ليست اعتمادًا أكاديميًا أو حكوميًا؛ سيظهر أي اعتماد مستقبلي فقط بعد شراكة حقيقية.",
+    enA: "Rassikhli issues a verifiable Certificate of Completion after course completion, assessment, and admin review. It is not academic or government accreditation; future accreditation will appear only after a real partnership.",
   },
 ] as const;
 
@@ -146,90 +145,46 @@ export default function Home({ language }: { language: Language }) {
 
   return (
     <main className="overflow-hidden bg-[var(--surface)]">
-      <section className="relative border-b border-[var(--band)] bg-[var(--paper)]">
-        <div className="atlas-grid absolute inset-0 opacity-55" />
-        <div className="relative mx-auto max-w-[100rem] px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 border-b border-[var(--band)]/20 py-3 text-xs font-extrabold text-[var(--muted)]">
-            <span>
-              {rtl
-                ? "فَهيم / نظام الفهم الموثّق"
-                : "Fahim / Verified learning system"}
-            </span>
-            <span className="shrink-0">
-              {rtl ? "القاهرة · ٢٠٢٦" : "Cairo · 2026"}
-            </span>
-          </div>
-          <div className="grid min-h-[44rem] lg:grid-cols-[1.05fr_.95fr]">
-            <div className="flex min-w-0 flex-col justify-center py-14 lg:border-e lg:border-[var(--band)]/20 lg:pe-12">
-              <p className="atlas-kicker w-fit">
-                <BookOpenCheck className="h-4 w-4" />
-                {rtl
-                  ? "ثورة في تقييم الفهم، لا حفظ الإجابات"
-                  : "An assessment revolution for real understanding"}
-              </p>
-              <h1 className="atlas-display mt-7 max-w-4xl text-[clamp(3rem,6.2vw,5.6rem)]">
-                {rtl
-                  ? "الإجابة صحيحة. لكن هل تغيّر الفهم فعلًا؟"
-                  : "The answer is right. Has understanding really changed?"}
-              </h1>
-              <p className="mt-7 max-w-2xl text-base leading-9 text-[var(--muted)] sm:text-lg">
-                {rtl
-                  ? "تقييم تشخيصي يطلب سبب اختيارك، يرصد الالتباس كفرضية قابلة للمراجعة، يقدّم تدخلًا مناسبًا، ثم يبني دليل تعلّم واسترجاعًا لاحقًا."
-                  : "A diagnostic assessment asks why you chose an answer, treats misconceptions as reviewable hypotheses, provides a focused intervention, and builds evidence for later recall."}
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/quiz-lab"
-                  className="atlas-primary justify-center"
-                >
-                  {rtl
-                    ? "ابدأ أول تقييم الآن — بلا تسجيل"
-                    : "Start your first assessment — no sign-up"}
-                  <Arrow className="h-4 w-4" />
-                </Link>
-                <Link to="/showcase" className="atlas-secondary justify-center">
-                  <PlaySquare className="h-4 w-4" />
-                  {rtl ? "شاهد القصة التفاعلية" : "Open the interactive story"}
-                </Link>
-              </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-[var(--band)]/20 pt-5 text-xs font-bold text-[var(--muted)]">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[var(--nile)]" />
-                  {rtl ? "لا بطاقة مطلوبة" : "No card required"}
-                </span>
-                <span className="flex items-center gap-2">
-                  <LockKeyhole className="h-4 w-4 text-[var(--nile)]" />
-                  {rtl
-                    ? "الاستخدام الحقيقي بعد حساب آمن"
-                    : "Real use after secure signup"}
-                </span>
-                <span className="flex items-center gap-2">
-                  <TriangleAlert className="h-4 w-4 text-[#D95D39]" />
-                  {rtl
-                    ? "لا نتائج أو دفع أو شهادات وهمية"
-                    : "No fake results, payments, or certificates"}
-                </span>
-              </div>
+      <section className="rs-intro">
+        <div className="rs-intro-inner">
+          <div className="rs-message">
+            <p className="rs-label"><BookOpenCheck aria-hidden="true" size={19} />
+              {rtl ? "رسّخلي · تعلّم بالمحاولة" : "Rassikhli · Learn by doing"}
+            </p>
+            <h1>{rtl ? "افهمها النهارده." : "Learn it today."}<br />
+              <em>{rtl ? "وافتكرها بكرة." : "Recall it tomorrow."}</em>
+            </h1>
+            <p>{rtl
+              ? "جرّب سؤال، واشرح سبب إجابتك. هنعرف مع بعض إيه اللي محتاج توضيح، ونرجع له في المراجعة."
+              : "Try a question and explain your answer. Find the step that needs work, then revisit it in your next review."}</p>
+            <div className="rs-actions">
+              <Link to="/quiz-lab" className="atlas-primary">
+                {rtl ? "ابدأ تقييمك" : "Start assessment"}<Arrow aria-hidden="true" size={18} />
+              </Link>
+              <Link to="/showcase" className="atlas-secondary">
+                <PlaySquare aria-hidden="true" size={18} />{rtl ? "شاهد مثالًا" : "See an example"}
+              </Link>
             </div>
-            <div className="flex items-center py-10 lg:ps-12">
-              <ProductPreview language={language} />
-            </div>
+            <small>{OPEN_JUDGE_MODE
+              ? rtl ? "جلسة زائر على المتصفح ده. مسح بياناته ممكن يضيّع وصولك للتقدّم." : "Guest session on this browser. Clearing site data can lose access to progress."
+              : rtl ? "المثال متاح للجميع. سجّل دخولك لحفظ تقدّمك." : "Preview freely. Sign in to save your progress."}</small>
           </div>
+          <div className="rs-example"><ProductPreview language={language} /></div>
         </div>
       </section>
 
-      <section className="border-b border-[var(--band)] bg-[#14213D] text-white">
+      <section className="border-b border-[var(--band)] bg-[#2d2066] text-white">
         <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2">
             {learningLoop.map(([code, ar, en], index) => (
               <div key={code} className="flex items-center gap-2">
                 <span
-                  className={`border px-3 py-2 text-[10px] font-black ${index === learningLoop.length - 1 ? "border-[#F2B84B] bg-[#F2B84B] text-[#14213D]" : "border-white/20 text-blue-100"}`}
+                  className={`border px-3 py-2 text-[10px] font-black ${index === learningLoop.length - 1 ? "border-[#ffce57] bg-[#ffce57] text-[#2d2066]" : "border-white/20 text-blue-100"}`}
                 >
                   {rtl ? ar : en}
                 </span>
                 {index < learningLoop.length - 1 && (
-                  <Arrow className="h-3.5 w-3.5 text-[#F2B84B]" />
+                  <Arrow className="h-3.5 w-3.5 text-[#ffce57]" />
                 )}
               </div>
             ))}
@@ -330,7 +285,7 @@ export default function Home({ language }: { language: Language }) {
                       : "Initial mastery; review in 3 days",
                   ],
                 ].map(([title, body]) => (
-                  <div key={title} className="border-s-2 border-[#0F766E] ps-3">
+                  <div key={title} className="border-s-2 border-[#5236ab] ps-3">
                     <strong className="text-xs">{title}</strong>
                     <p className="mt-1 text-xs leading-6">{body}</p>
                   </div>
@@ -404,7 +359,7 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="border-y border-[var(--band)] bg-[#14213D] text-white">
+      <section className="border-y border-[var(--band)] bg-[#2d2066] text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-20">
           {[
             [
@@ -432,7 +387,7 @@ export default function Home({ language }: { language: Language }) {
             const CardIcon = Icon as typeof GraduationCap;
             return (
               <article key={String(title)}>
-                <CardIcon className="h-7 w-7 text-[#F2B84B]" />
+                <CardIcon className="h-7 w-7 text-[#ffce57]" />
                 <h2 className="mt-6 text-2xl font-black">{String(title)}</h2>
                 <p className="mt-3 text-sm leading-8 text-blue-100">
                   {String(body)}
@@ -461,10 +416,10 @@ export default function Home({ language }: { language: Language }) {
           {publicPlans.map((plan) => (
             <article
               key={plan.code}
-              className={`border p-6 ${plan.code === "plus_annual" ? "border-[#14213D] bg-[#14213D] text-white shadow-[6px_6px_0_#F2B84B]" : "border-[var(--border)] bg-[var(--panel)] text-[var(--text)]"}`}
+              className={`border p-6 ${plan.code === "plus_annual" ? "border-[#2d2066] bg-[#2d2066] text-white shadow-[6px_6px_0_#ffce57]" : "border-[var(--border)] bg-[var(--panel)] text-[var(--text)]"}`}
             >
               <p
-                className={`text-[9px] font-black tracking-widest ${plan.code === "plus_annual" ? "text-[#F2B84B]" : "text-[#D95D39]"}`}
+                className={`text-[9px] font-black tracking-widest ${plan.code === "plus_annual" ? "text-[#ffce57]" : "text-[#D95D39]"}`}
               >
                 {plan.launchPrice ? "LAUNCH PRICE" : "FREE FOREVER"}
               </p>
@@ -531,13 +486,13 @@ export default function Home({ language }: { language: Language }) {
           src="/images/founder/marwan-abdelghaffar.webp"
           alt={
             rtl
-              ? "مروان عبد الغفار، مؤسس فَهيم"
-              : "Marwan Abdelghaffar, founder of Fahim"
+              ? "مروان عبد الغفار، مؤسس رسّخلي"
+              : "Marwan Abdelghaffar, founder of Rassikhli"
           }
           width="800"
           height="800"
           loading="lazy"
-          className="aspect-square w-full border border-[var(--band)] object-cover shadow-[8px_8px_0_#F2B84B]"
+          className="aspect-square w-full border border-[var(--band)] object-cover shadow-[8px_8px_0_#ffce57]"
         />
         <div>
           <p className="atlas-section-number">06 / FOUNDER</p>
@@ -548,17 +503,17 @@ export default function Home({ language }: { language: Language }) {
           </h2>
           <p className="mt-5 text-sm leading-8 text-[var(--muted)]">
             {rtl
-              ? "مروان عبد الغفار يجمع بين هندسة الذكاء الاصطناعي، التعلّم العميق، الحوسبة الكمية، بناء المنتجات، وقيادة مجتمعات المطورين. فَهيم مبني على اعتقاد بسيط: التعلّم يجب أن ينتج دليلًا، لا نشاطًا فقط."
-              : "Marwan Abdelghaffar works across AI engineering, deep learning, quantum computing, product building, and developer communities. Fahim is built on one belief: learning should produce evidence, not just activity."}
+              ? "مروان عبد الغفار يجمع بين هندسة الذكاء الاصطناعي، التعلّم العميق، الحوسبة الكمية، بناء المنتجات، وقيادة مجتمعات المطورين. رسّخلي مبني على اعتقاد بسيط: التعلّم يجب أن ينتج دليلًا، لا نشاطًا فقط."
+              : "Marwan Abdelghaffar works across AI engineering, deep learning, quantum computing, product building, and developer communities. Rassikhli is built on one belief: learning should produce evidence, not just activity."}
           </p>
           <Link to="/about" className="atlas-secondary mt-7">
-            {rtl ? "قصة فَهيم والمؤسس" : "The Fahim and founder story"}
+            {rtl ? "قصة رسّخلي والمؤسس" : "The Rassikhli and founder story"}
             <Arrow className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
-      <section className="border-t border-[var(--band)] bg-[#F2B84B] text-[#14213D]">
+      <section className="border-t border-[var(--band)] bg-[#ffce57] text-[#2d2066]">
         <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 lg:py-24">
           <Target className="mx-auto h-8 w-8" />
           <h2 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">
@@ -568,12 +523,12 @@ export default function Home({ language }: { language: Language }) {
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm font-bold leading-8">
             {rtl
-              ? "ابدأ فورًا بجلسة خاصة على جهازك. سيحفظ فَهيم تقدمك ومساراتك وأدلتك دون بريد أو كلمة مرور."
-              : "Start instantly with a private session on this device. Fahim saves your progress, paths, and evidence without an email or password."}
+              ? "اختار موضوعك وحدد هدفك. هنقسّم الدرس لخطوات تقدر ترجع لها في أي وقت."
+              : "Pick a topic and a goal. Break the lesson into steps you can revisit."}
           </p>
           <Link
             to="/personal-paths"
-            className="mt-8 inline-flex min-h-12 items-center gap-2 border border-[#14213D] bg-[#14213D] px-6 text-sm font-black text-white shadow-[5px_5px_0_#D95D39]"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 border border-[#2d2066] bg-[#2d2066] px-6 text-sm font-black text-white shadow-[5px_5px_0_#D95D39]"
           >
             {rtl ? "أنشئ مسارك الذكي الآن" : "Build your AI path now"}
             <Arrow className="h-4 w-4" />
@@ -626,7 +581,7 @@ function ProductPreview({ language }: { language: Language }) {
         "Velocity and acceleration may be conflated, while the role of mass is overlooked.",
     },
     {
-      ar: "تدخل فَهيم",
+      ar: "تدخل رسّخلي",
       en: "Intervention",
       bodyAr:
         "ماذا يحدث للعجلة إذا زادت القوة والكتلة بالنسبة نفسها؟ فكّر في العلاقة بينهما.",

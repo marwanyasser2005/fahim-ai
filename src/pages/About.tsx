@@ -73,7 +73,7 @@ export default function About({ language }: { language: "ar" | "en" }) {
           <div className="min-w-0">
             <p className="atlas-kicker">
               <BookOpenCheck className="h-4 w-4" />
-              {rtl ? "عن فَهيم" : "About Fahim"}
+              {rtl ? "عن رسّخلي" : "About Rassikhli"}
             </p>
           <h1 className="about-hero-title atlas-display mt-7 text-[clamp(2.75rem,6vw,5.35rem)]">
               {rtl
@@ -82,13 +82,13 @@ export default function About({ language }: { language: "ar" | "en" }) {
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-9 text-[var(--muted)] sm:text-lg">
               {rtl
-                ? "فَهيم يُبنى كنظام تشغيل للفهم الموثق: يجمع المصدر والمحاولة والخطأ والتدخل والمراجعة والتطبيق في مسار يمكن للمتعلم رؤيته وفحصه."
-                : "Fahim is being built as an operating system for verified understanding: source, attempt, error, intervention, review, and application form a trail the learner can inspect."}
+                ? "رسّخلي يُبنى كنظام تشغيل للفهم الموثق: يجمع المصدر والمحاولة والخطأ والتدخل والمراجعة والتطبيق في مسار يمكن للمتعلم رؤيته وفحصه."
+                : "Rassikhli is being built as an operating system for verified understanding: source, attempt, error, intervention, review, and application form a trail the learner can inspect."}
             </p>
           </div>
-          <blockquote className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#14213D] p-7 text-white shadow-[8px_8px_0_#F2B84B] sm:p-9">
-            <span className="absolute -end-8 -top-10 h-32 w-32 rounded-full bg-[#0F766E]/20 blur-2xl" />
-            <Quote className="relative h-8 w-8 text-[#F2B84B]" />
+          <blockquote className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#2d2066] p-7 text-white shadow-[8px_8px_0_#ffce57] sm:p-9">
+            <span className="absolute -end-8 -top-10 h-32 w-32 rounded-full bg-[#5236ab]/20 blur-2xl" />
+            <Quote className="relative h-8 w-8 text-[#ffce57]" />
             <p className="relative mt-6 text-lg font-black leading-9 sm:text-xl sm:leading-10">
               {rtl
                 ? "المشكلة ليست نقص المحتوى. المشكلة أن الطالب لا يعرف: ماذا فهمت؟ لماذا أخطأت؟ ماذا أراجع الآن؟ وما الدليل على تقدمي؟"
@@ -102,7 +102,7 @@ export default function About({ language }: { language: "ar" | "en" }) {
         <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
           <div>
             <p className="atlas-section-number">
-              01 / {rtl ? "لماذا يوجد فَهيم؟" : "Why Fahim exists"}
+              01 / {rtl ? "لماذا يوجد رسّخلي؟" : "Why Rassikhli exists"}
             </p>
             <h2 className="mt-4 text-3xl font-black text-[var(--text)]">
               {rtl
@@ -158,9 +158,9 @@ export default function About({ language }: { language: "ar" | "en" }) {
         </div>
       </section>
 
-      <section className="border-y border-[var(--band)] bg-[#14213D] text-white">
+      <section className="border-y border-[var(--band)] bg-[#2d2066] text-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <p className="atlas-section-number !text-[#F2B84B]">
+          <p className="atlas-section-number !text-[#ffce57]">
             02 / {rtl ? "منظومة التعلّم" : "The learning system"}
           </p>
           <h2 className="mt-6 max-w-5xl text-3xl font-black leading-[1.35] sm:text-5xl sm:leading-[1.25]">
@@ -215,13 +215,13 @@ export default function About({ language }: { language: "ar" | "en" }) {
             </div>
           </div>
           <div>
-            <figure className="relative overflow-hidden border border-[var(--band)] bg-[var(--paper)] p-3 shadow-[8px_8px_0_#F2B84B]">
+            <figure className="relative overflow-hidden border border-[var(--band)] bg-[var(--paper)] p-3 shadow-[8px_8px_0_#ffce57]">
               <img
                 src="/images/founder/marwan-abdelghaffar.webp"
                 alt={
                   rtl
-                    ? "مروان عبد الغفار، مؤسس فَهيم"
-                    : "Marwan Abdelghaffar, founder of Fahim"
+                    ? "مروان عبد الغفار، مؤسس رسّخلي"
+                    : "Marwan Abdelghaffar, founder of Rassikhli"
                 }
                 width="800"
                 height="800"
@@ -230,7 +230,7 @@ export default function About({ language }: { language: "ar" | "en" }) {
               />
               <figcaption className="flex items-center justify-between gap-3 border-t border-[var(--border)] px-2 pt-3 text-[10px] font-black text-[var(--muted)]">
                 <span>{rtl ? "القاهرة · مصر" : "Cairo · Egypt"}</span>
-                <span>{rtl ? "مؤسس فَهيم" : "Founder of Fahim"}</span>
+                <span>{rtl ? "مؤسس رسّخلي" : "Founder of Rassikhli"}</span>
               </figcaption>
             </figure>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -280,7 +280,7 @@ export default function About({ language }: { language: "ar" | "en" }) {
                   key={name}
                   className="flex items-start gap-4 border border-[var(--border)] bg-[var(--panel)] p-4"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#F2B84B] text-[#14213D]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center bg-[#ffce57] text-[#2d2066]">
                     <Award className="h-4 w-4" />
                   </span>
                   <div>
@@ -307,8 +307,8 @@ export default function About({ language }: { language: "ar" | "en" }) {
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[var(--muted)]">
           {rtl
-            ? "الاستكشاف الكامل مفتوح الآن. ينشئ فَهيم جلسة معزولة لهذا الجهاز حتى تبقى ملفاتك ومحاولاتك وأدلتك خاصة بك."
-            : "Full exploration is open now. Fahim creates an isolated session for this device so your files, attempts, and evidence stay private."}
+            ? "الاستكشاف الكامل مفتوح الآن. ينشئ رسّخلي جلسة معزولة لهذا الجهاز حتى تبقى ملفاتك ومحاولاتك وأدلتك خاصة بك."
+            : "Full exploration is open now. Rassikhli creates an isolated session for this device so your files, attempts, and evidence stay private."}
         </p>
         <Link
           to="/dashboard"

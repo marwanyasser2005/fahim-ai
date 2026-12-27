@@ -9,7 +9,7 @@ export default function MobileDock({ language, immersive }: { language: Language
   const location = useLocation();
   if (!user || immersive) return null;
   const today = productNav.find((entry) => entry.to === '/dashboard')!;
-  const askFahim = productNav.find((entry) => entry.to === '/ask-fahim')!;
+  const askFahim = productNav.find((entry) => entry.to === '/tutor')!;
   const review = productNav.find((entry) => entry.to === '/review')!;
   const items = [
     { to: today.to, text: label(today, language), icon: today.icon },

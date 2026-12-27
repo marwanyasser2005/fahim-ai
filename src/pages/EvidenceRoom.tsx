@@ -38,7 +38,7 @@ const evidenceLadder = [
 ] as const;
 
 const measurement = [
-  { number: '01', ar: 'خط أساس', en: 'Baseline', bodyAr: 'اختبار قبلي ومحاولة تفسير حرة قبل تدخل فَهيم.', bodyEn: 'A pre-test and open explanation before Fahim intervenes.' },
+  { number: '01', ar: 'خط أساس', en: 'Baseline', bodyAr: 'اختبار قبلي ومحاولة تفسير حرة قبل تدخل رسّخلي.', bodyEn: 'A pre-test and open explanation before Rassikhli intervenes.' },
   { number: '02', ar: 'تدخل قابل للتتبع', en: 'Traceable intervention', bodyAr: 'تسجيل المصدر والتشخيص ونوع التدخل وإعادة المحاولة.', bodyEn: 'Record source, diagnosis, intervention type, and retry.' },
   { number: '03', ar: 'قياس مؤجل', en: 'Delayed measure', bodyAr: 'استرجاع بعد مدة وسؤال انتقال في سياق جديد.', bodyEn: 'Delayed recall and a transfer question in a new context.' },
   { number: '04', ar: 'بوابة نشر', en: 'Reporting gate', bodyAr: 'لا متوسطات تحت الحد الأدنى للعينة، ولا ادعاء بلا سجل قابل للتدقيق.', bodyEn: 'No averages below the sample threshold and no claim without an auditable record.' },
@@ -152,7 +152,7 @@ export default function EvidenceRoom({ language }: Props) {
           </div>
           <div className="evidence-final-ask">
             <UsersRound />
-            <div><strong>{rtl ? `الخطوة التي ترفع فَهيم من ${totalScore} إلى نطاق 90+` : `The step that can move Fahim from ${totalScore} into the 90+ range`}</strong><p>{rtl ? 'معلم واحد و12–20 متعلمًا وأربعة أسابيع على مفهوم واحد، مع موافقة واضحة وقياس قبلي/بعدي/مؤجل.' : 'One teacher, 12–20 learners, and four weeks on one concept, with explicit consent and pre/post/delayed measurement.'}</p></div>
+            <div><strong>{rtl ? `الخطوة التي ترفع رسّخلي من ${totalScore} إلى نطاق 90+` : `The step that can move Rassikhli from ${totalScore} into the 90+ range`}</strong><p>{rtl ? 'معلم واحد و12–20 متعلمًا وأربعة أسابيع على مفهوم واحد، مع موافقة واضحة وقياس قبلي/بعدي/مؤجل.' : 'One teacher, 12–20 learners, and four weeks on one concept, with explicit consent and pre/post/delayed measurement.'}</p></div>
             <Link to="/teacher" className="atlas-primary">{rtl ? 'افتح بنية الـPilot' : 'Open the pilot infrastructure'}<Arrow className="h-4 w-4" /></Link>
           </div>
         </div>

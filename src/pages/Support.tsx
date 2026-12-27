@@ -353,8 +353,8 @@ export default function Support({ language }: { language: Language }) {
                       <p className="text-[10px] font-black uppercase tracking-wider opacity-60">
                         {message.sender_role === "admin"
                           ? rtl
-                            ? "فريق فَهيم"
-                            : "Fahim team"
+                            ? "فريق رسّخلي"
+                            : "Rassikhli team"
                           : rtl
                             ? "أنت"
                             : "You"}

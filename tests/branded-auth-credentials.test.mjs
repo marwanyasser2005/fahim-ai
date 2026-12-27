@@ -9,7 +9,7 @@ describe('branded authentication and verifiable credentials', () => {
     const recovery = read('supabase/templates/recovery.html');
     const magic = read('supabase/templates/magic_link.html');
     const changed = read('supabase/templates/password_changed.html');
-    expect(confirmation).toContain('Fahim AI');
+    expect(confirmation).toContain('Rassikhli AI');
     expect(confirmation).toContain('{{ .ConfirmationURL }}');
     expect(recovery).toContain('token_hash={{ .TokenHash }}&type=recovery');
     expect(recovery).toContain('10');
@@ -38,7 +38,7 @@ describe('branded authentication and verifiable credentials', () => {
   it('prints the founder signature, public registry link, and non-accreditation disclosure', () => {
     const artwork = read('src/components/certificates/CertificateArtwork.tsx');
     expect(artwork).toContain('Marwan Abdelghaffar');
-    expect(artwork).toContain('Founder of Fahim AI');
+    expect(artwork).toContain('Founder of Rassikhli AI');
     expect(artwork).toContain('QRCode.toDataURL');
     expect(artwork).toContain('not academic or government accreditation');
   });

@@ -37,7 +37,7 @@ async function createOpenSession(): Promise<Session> {
     anonymousBootstrap = client.auth.signInAnonymously({
       options: {
         data: {
-          full_name: 'Fahim Explorer',
+          full_name: 'Rassikhli Explorer',
           role: 'student',
           open_judge_mode: true,
         },

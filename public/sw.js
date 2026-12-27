@@ -1,12 +1,12 @@
-const CACHE = 'fahim-shell-v5-brand-v32';
-const SHELL = ['/', '/mobile-app', '/manifest.webmanifest', '/brand/fahim-symbol-v32.png', '/brand/fahim-lockup-v32.png', '/brand/fahim-icon-transparent.png', '/brand/fahim-app-icon-512.png', '/fonts/cairo-arabic.woff2', '/fonts/cairo-latin.woff2', '/fonts/noto-kufi-arabic-variable.ttf'];
+const CACHE = 'rassikhli-shell-v1';
+const SHELL = ['/', '/mobile-app', '/manifest.webmanifest', '/brand/rassikhli.png', '/brand/rassikhli-mask.png', '/fonts/cairo-arabic.woff2', '/fonts/cairo-latin.woff2', '/fonts/noto-kufi-arabic-variable.ttf'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => /^(fahim-shell-|rassikhli-shell-)/.test(key) && key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (event) => {

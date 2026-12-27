@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/learning-os.css';
 import './styles/chat.css';
 import './styles/editorial.css';
+import './styles/rassikhli.css';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { ProductAccessProvider } from '@/contexts/ProductAccessContext';
 

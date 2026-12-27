@@ -1,22 +1,22 @@
 {
-  "name": "فَهيم — نظام تشغيل للفهم الموثق",
-  "short_name": "فَهيم",
+  "name": "رسّخلي — نظام تشغيل للفهم الموثق",
+  "short_name": "رسّخلي",
   "description": "من المصدر والمحاولة إلى المراجعة والدليل في رحلة تعلم عربية واحدة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F1E9",
-  "theme_color": "#14213D",
+  "background_color": "#f7f6ff",
+  "theme_color": "#2d2066",
   "icons": [
     {
-      "src": "/brand/fahim-icon-transparent.png",
+      "src": "/brand/rassikhli.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand/fahim-app-icon-512.png",
+      "src": "/brand/rassikhli-mask.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

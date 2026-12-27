@@ -21,7 +21,7 @@ export function getStripeClient(secretKey = process.env.STRIPE_SECRET_KEY) {
     cachedClient = new Stripe(key, {
       maxNetworkRetries: 2,
       timeout: 15_000,
-      appInfo: { name: 'FAHIM Learning OS', version: '6.1' },
+      appInfo: { name: 'RASSIKHLI Learning OS', version: '6.1' },
     });
     cachedSecret = key;
   }
@@ -49,7 +49,7 @@ export async function createStripeCheckoutSession({ orderId, plan, user, fullNam
         recurring: { interval: plan.code === 'plus_annual' ? 'year' : 'month' },
         product_data: {
           name: plan.label,
-          description: 'Verified-learning access for FAHIM Learning OS',
+          description: 'Verified-learning access for RASSIKHLI Learning OS',
           metadata: { fahim_plan_code: plan.code },
         },
       },

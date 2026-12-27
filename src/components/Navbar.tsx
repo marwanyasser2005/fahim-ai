@@ -53,7 +53,7 @@ const extraPublicNav: NavEntry[] = [
   },
   {
     to: "/about",
-    ar: "عن فَهيم",
+    ar: "عن رسّخلي",
     en: "About",
     hintAr: "القصة والمؤسس",
     hintEn: "The story and the founder",
@@ -76,7 +76,7 @@ const copy = {
     how: "كيف يعمل",
     courses: "المسارات",
     pricing: "الأسعار",
-    about: "عن فَهيم",
+    about: "عن رسّخلي",
     showcase: "العرض التفاعلي",
     evidence: "غرفة الأدلة",
     passport: "جواز التعلّم",
@@ -86,7 +86,7 @@ const copy = {
     search: "البحث",
     vault: "ملفاتي",
     review: "المراجعة",
-    tutor: "اسأل فَهيم",
+    tutor: "اسأل رسّخلي",
     assessment: "ابدأ تقييمًا",
     teacher: "المعلم",
     login: "دخول",
@@ -112,7 +112,7 @@ const copy = {
     search: "Search",
     vault: "My files",
     review: "Review",
-    tutor: "Ask Fahim",
+    tutor: "Ask Rassikhli",
     assessment: "Start assessment",
     teacher: "Teacher",
     login: "Sign in",
@@ -234,7 +234,7 @@ export default function Navbar({
             {appReady ? (
               <Link
                 to="/quiz-lab"
-                className="hidden h-11 items-center gap-2 rounded-xl border border-[#14213D] bg-[#14213D] px-4 text-sm font-black text-white shadow-[3px_3px_0_#F2B84B] transition hover:bg-[#0F766E] sm:flex"
+                className="hidden h-11 items-center gap-2 rounded-xl border border-[#2d2066] bg-[#2d2066] px-4 text-sm font-black text-white shadow-[3px_3px_0_#ffce57] transition hover:bg-[#5236ab] sm:flex"
               >
                 <ClipboardCheck className="h-4 w-4" />
                 {t.assessment}
@@ -242,7 +242,7 @@ export default function Navbar({
             ) : user && !OPEN_JUDGE_MODE ? (
               <Link
                 to="/onboarding"
-                className="hidden h-11 items-center gap-2 rounded-xl border border-[#14213D] bg-[#F2B84B] px-4 text-sm font-black text-[#14213D] sm:flex"
+                className="hidden h-11 items-center gap-2 rounded-xl border border-[#2d2066] bg-[#ffce57] px-4 text-sm font-black text-[#2d2066] sm:flex"
               >
                 {t.setup}
               </Link>
@@ -366,7 +366,7 @@ export default function Navbar({
                 <Link
                   to="/register"
                   onClick={() => setOpen(false)}
-                  className="mt-2 flex items-center justify-center bg-[#14213D] px-4 py-3 text-sm font-black text-white sm:col-span-2"
+                  className="mt-2 flex items-center justify-center bg-[#2d2066] px-4 py-3 text-sm font-black text-white sm:col-span-2"
                 >
                   {t.start}
                 </Link>

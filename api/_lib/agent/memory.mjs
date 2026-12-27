@@ -1,5 +1,5 @@
 /**
- * Fahim Agent — durable learner memory.
+ * Rassikhli Agent — durable learner memory.
  *
  * This is the persistence spine that turns the tutor into an agent with real memory:
  * per-concept mastery (BKT posterior), adaptive ability (IRT theta), and the spaced-review
@@ -208,7 +208,7 @@ export async function recordEvidence(admin, userId, { conceptKey, masteryScore, 
       evidence_type: evidenceType,
       mastery_score: Math.round(clamp01(masteryScore) * 100 * 100) / 100,
       generated_by: 'ai_assisted',
-      summary: String(note || 'Fahim agent recorded a measured change in understanding.').slice(0, 500),
+      summary: String(note || 'Rassikhli agent recorded a measured change in understanding.').slice(0, 500),
     });
     return { persisted: !error };
   } catch {

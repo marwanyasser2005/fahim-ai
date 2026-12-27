@@ -10,7 +10,7 @@ import { getFreshSession, supabase } from '@/lib/supabase/client';
 import Dialog from '@/components/Dialog';
 import type { Language } from '@/App';
 
-const banners = ['from-[#173F5F] via-[#14213D] to-[#0F766E]', 'from-[#14213D] via-[#173F5F] to-[#D95D39]', 'from-[#D95D39] via-[#B9472D] to-[#F2B84B]', 'from-[#0F766E] via-[#115E59] to-[#173F5F]'];
+const banners = ['from-[#173F5F] via-[#2d2066] to-[#5236ab]', 'from-[#2d2066] via-[#173F5F] to-[#D95D39]', 'from-[#D95D39] via-[#B9472D] to-[#ffce57]', 'from-[#5236ab] via-[#115E59] to-[#173F5F]'];
 
 export default function Profile({ language }: { language: Language }) {
   const { user, signOut } = useAuth();
@@ -26,7 +26,7 @@ export default function Profile({ language }: { language: Language }) {
   const [banner, setBanner] = useState(Number(metadata.banner_index || 0));
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
-  const displayName = name || user?.email?.split('@')[0] || (language === 'ar' ? 'متعلم فَهيم' : 'Fahim learner');
+  const displayName = name || user?.email?.split('@')[0] || (language === 'ar' ? 'متعلم رسّخلي' : 'Rassikhli learner');
   const xp = stats.total * 35 + events.filter((event) => event.action === 'quiz').length * 50 + badgeProgress.badgeXp;
 
   const saveProfile = async (event: FormEvent) => {

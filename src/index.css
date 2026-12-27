@@ -49,7 +49,7 @@
 .evidence-node[data-state="complete"] { color: var(--text); }
 .evidence-node[data-state="complete"] .evidence-node-marker { border-color: var(--nile); background: var(--nile); color: white; }
 .evidence-node[data-state="current"] { color: var(--vermilion); }
-.evidence-node[data-state="current"] .evidence-node-marker { border-color: var(--saffron); background: var(--saffron); color: #14213D; box-shadow: 0 0 0 5px color-mix(in srgb, var(--saffron) 16%, transparent); }
+.evidence-node[data-state="current"] .evidence-node-marker { border-color: var(--saffron); background: var(--saffron); color: #2d2066; box-shadow: 0 0 0 5px color-mix(in srgb, var(--saffron) 16%, transparent); }
 .evidence-graph-compact { grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 1.5rem; }
 .evidence-graph-compact .evidence-node { display: flex; min-width: 0; min-height: auto; flex-direction: column; gap: .5rem; text-align: center; }
 .evidence-graph-compact .evidence-node:not(:last-child)::after { inset-inline-start: calc(50% + 1.25rem); top: 1.2rem; width: calc(100% - 2.5rem); height: 1px; }
@@ -66,7 +66,7 @@
 .showcase-stage-meta span:last-child { display: flex; align-items: center; gap: .45rem; color: var(--muted); }
 .showcase-stage-body { display: grid; }
 .showcase-stage-body > div:first-child { padding: clamp(1.25rem, 4vw, 3rem); }
-.showcase-stage-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .9rem; background: var(--saffron); color: #14213D; }
+.showcase-stage-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .9rem; background: var(--saffron); color: #2d2066; }
 .showcase-stage-icon svg { width: 1.3rem; height: 1.3rem; }
 .showcase-stage h3 { margin-top: 1.5rem; max-width: 22ch; color: var(--text); font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 950; line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
 [dir="rtl"] .showcase-stage h3 { line-height: 1.35; letter-spacing: 0; }
@@ -226,7 +226,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid rgba(15, 139, 131, .5); outline-offset: 3px; }
-::selection { background: #f2b84b; color: #14213d; }
+::selection { background: #ffce57; color: #2d2066; }
 .premium-card { position: relative; border: 1px solid var(--border); border-radius: var(--radius-card); background: color-mix(in srgb, var(--panel) 98%, transparent); box-shadow: var(--shadow-sm); transition: border-color .2s var(--ease-premium), box-shadow .2s var(--ease-premium), transform .2s var(--ease-premium); }
 .premium-card:hover { border-color: color-mix(in srgb, var(--nile) 48%, var(--border)); box-shadow: 7px 7px 0 rgba(242, 184, 75, .28); }
 .dark .premium-card { box-shadow: 5px 5px 0 rgba(242, 184, 75, .09); }
@@ -253,13 +253,13 @@ button:disabled { cursor: not-allowed; }
 .metric-icon > svg { height: 1.2rem; width: 1.2rem; }
 .metric-icon-violet { background: #e4f1ef; color: var(--nile); }
 .metric-icon-orange { background: #ffedd5; color: #ea580c; }
-.metric-icon-teal { background: #ccfbf1; color: #0f766e; }
+.metric-icon-teal { background: #ccfbf1; color: #5236ab; }
 .metric-icon-blue { background: #dbeafe; color: #2563eb; }
 .metric-glow { position: absolute; inset-inline-end: -2rem; top: -2rem; height: 7rem; width: 7rem; border-radius: 999px; filter: blur(35px); opacity: .16; }
 .metric-glow-violet { background: var(--nile); }.metric-glow-orange { background: var(--vermilion); }.metric-glow-teal { background: #14b8a6; }.metric-glow-blue { background: var(--lapis); }
 .premium-button { display: inline-flex; min-height: 3rem; align-items: center; gap: .5rem; border: 1px solid var(--band); border-radius: var(--radius-button); background: var(--lapis); padding: .75rem 1.15rem; color: white; font-size: .875rem; font-weight: 900; box-shadow: 3px 3px 0 var(--saffron); transition: transform .2s var(--ease-premium), background-color .2s var(--ease-premium), box-shadow .2s var(--ease-premium); }
 .premium-button:hover { transform: translateY(-1px); background: var(--nile); box-shadow: 0 16px 36px rgba(15, 118, 110, .18); }
-.dark .premium-button { background: var(--saffron); color: #14213d; }
+.dark .premium-button { background: var(--saffron); color: #2d2066; }
 .dark .premium-button:hover { background: #ffd16f; }
 .premium-button-secondary { display: inline-flex; min-height: 3rem; align-items: center; gap: .5rem; border: 1px solid var(--band); border-radius: var(--radius-button); background: var(--panel); padding: .75rem 1.15rem; color: var(--text); font-size: .875rem; font-weight: 900; transition: transform .2s var(--ease-premium), background-color .2s var(--ease-premium); }
 .premium-button-secondary:hover { transform: translateY(-1px); background: var(--soft); }
@@ -273,7 +273,7 @@ button:disabled { cursor: not-allowed; }
 .dark .fahim-grid { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); }
 .content-auto { content-visibility: auto; contain-intrinsic-size: 480px; }
 
-/* Identity bridge: older feature surfaces inherit Fahim's Learning Atlas palette. */
+/* Identity bridge: older feature surfaces inherit Rassikhli's Learning Atlas palette. */
 main [class*="text-violet-"], main [class*="text-indigo-"] { color: var(--nile) !important; }
 main [class*="bg-violet-"], main [class*="bg-indigo-"] { background-color: color-mix(in srgb, var(--nile) 11%, var(--panel)) !important; }
 main [class*="border-violet-"], main [class*="border-indigo-"] { border-color: color-mix(in srgb, var(--nile) 50%, var(--border)) !important; }
@@ -294,7 +294,7 @@ main [class*="shadow-violet-"], main [class*="shadow-indigo-"] { --tw-shadow-col
 .atlas-primary:hover { transform: translate(-1px,-1px); background: var(--nile); box-shadow: 6px 6px 0 var(--saffron); }
 .atlas-primary:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--saffron); }
 .atlas-secondary { display: inline-flex; min-height: 3rem; align-items: center; gap: .55rem; border: 1px solid var(--band); border-radius: var(--radius-button); background: var(--panel); padding: .75rem 1.15rem; color: var(--text); font-size: .875rem; font-weight: 850; transition: background-color .18s var(--ease-premium), color .18s var(--ease-premium), transform .18s var(--ease-premium); }
-.atlas-secondary:hover { background: var(--saffron); color: #14213d; }
+.atlas-secondary:hover { background: var(--saffron); color: #2d2066; }
 .atlas-search { display: flex; align-items: stretch; overflow: hidden; border: 1px solid var(--band); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--shadow-lg); }
 .dark .atlas-search { box-shadow: 6px 6px 0 rgba(242,184,75,.22); }
 .atlas-search-button { display: inline-flex; min-width: 8rem; align-items: center; justify-content: center; gap: .5rem; background: var(--lapis); padding: 0 1.25rem; color: white; font-size: .75rem; font-weight: 900; transition: background-color .18s ease; }
@@ -312,7 +312,7 @@ main [class*="shadow-violet-"], main [class*="shadow-indigo-"] { --tw-shadow-col
 .atlas-tab { min-height: 2.75rem; white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); padding: .65rem 1rem; color: var(--muted); font-size: .78rem; font-weight: 850; }
 .atlas-tab-active { border-color: var(--lapis); background: var(--lapis); color: white; box-shadow: 3px 3px 0 var(--saffron); }
 .atlas-hero { background: radial-gradient(circle at 12% 20%, rgba(242,184,75,.22), transparent 28rem), linear-gradient(135deg, var(--paper), var(--surface)); }
-.atlas-chip { display: inline-flex; min-height: 2.4rem; align-items: center; gap: .5rem; border: 1px solid #14213d; padding: .45rem .85rem; box-shadow: 2px 2px 0 #14213d; }
+.atlas-chip { display: inline-flex; min-height: 2.4rem; align-items: center; gap: .5rem; border: 1px solid #2d2066; padding: .45rem .85rem; box-shadow: 2px 2px 0 #2d2066; }
 .atlas-plan { border: 1px solid var(--border); background: var(--panel); color: var(--text); transition: transform .2s ease, box-shadow .2s ease; }
 .atlas-plan:hover { transform: translateY(-4px); box-shadow: 7px 7px 0 color-mix(in srgb, var(--lapis) 18%, transparent); }
 .atlas-plan-featured { border-color: var(--ink); background: var(--lapis); color: white; box-shadow: 8px 8px 0 var(--saffron); }
@@ -330,12 +330,12 @@ main [class*="shadow-violet-"], main [class*="shadow-indigo-"] { --tw-shadow-col
 .atlas-mobile-hero { overflow: hidden; background: radial-gradient(circle at 88% 20%, rgba(15,118,110,.18), transparent 30rem), var(--paper); }
 .atlas-mobile-hero > div:nth-child(2), .atlas-mobile-hero > div:nth-child(2) > div { min-width: 0; }
 .atlas-mobile-hero .atlas-display { max-width: 100%; overflow-wrap: normal; }
-.atlas-phone-frame { position: relative; margin-inline: auto; min-height: 34rem; width: min(100%, 20rem); overflow: hidden; border: 9px solid #14213d; border-radius: 2.75rem; background: #fffdf8; color: #14213d; box-shadow: 18px 22px 0 var(--saffron), 0 30px 80px rgba(20,33,61,.18); transform: rotate(2deg); }
-.atlas-phone-island { position: absolute; inset-inline-start: 50%; top: .65rem; height: 1.3rem; width: 6.5rem; transform: translateX(-50%); border-radius: 99px; background: #14213d; }
+.atlas-phone-frame { position: relative; margin-inline: auto; min-height: 34rem; width: min(100%, 20rem); overflow: hidden; border: 9px solid #2d2066; border-radius: 2.75rem; background: #fffdf8; color: #2d2066; box-shadow: 18px 22px 0 var(--saffron), 0 30px 80px rgba(20,33,61,.18); transform: rotate(2deg); }
+.atlas-phone-island { position: absolute; inset-inline-start: 50%; top: .65rem; height: 1.3rem; width: 6.5rem; transform: translateX(-50%); border-radius: 99px; background: #2d2066; }
 .mobile-dock { position: fixed; inset-inline: .65rem; bottom: max(.65rem, env(safe-area-inset-bottom)); z-index: 70; display: none; grid-template-columns: repeat(5, 1fr); align-items: end; border: 1px solid var(--border); border-radius: 1.25rem; background: color-mix(in srgb, var(--panel) 92%, transparent); padding: .4rem; padding-bottom: max(.4rem, env(safe-area-inset-bottom)); box-shadow: 0 16px 50px rgba(20,33,61,.2); backdrop-filter: blur(18px); }
 .mobile-dock a { display: flex; min-height: 3.25rem; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; color: var(--muted); font-size: .75rem; font-weight: 850; }
 .mobile-dock a.mobile-dock-active { color: var(--vermilion); }
-.mobile-dock a.mobile-dock-primary { margin-top: -1.2rem; min-height: 4.15rem; border: 1px solid #14213d; background: var(--saffron); color: #14213d; box-shadow: 3px 3px 0 #14213d; }
+.mobile-dock a.mobile-dock-primary { margin-top: -1.2rem; min-height: 4.15rem; border: 1px solid #2d2066; background: var(--saffron); color: #2d2066; box-shadow: 3px 3px 0 #2d2066; }
 @media (max-width: 639px) { .atlas-search { flex-direction: column; } .atlas-search-button { min-height: 3rem; width: 100%; } }
 @media (max-width: 639px) {
   body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
@@ -417,11 +417,11 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 .fahim-icon-tile { display: grid; height: 3rem; width: 3rem; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb, var(--nile) 28%, var(--border)); border-radius: 1rem; background: color-mix(in srgb, var(--nile) 9%, var(--panel)); color: var(--nile); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), var(--shadow-sm); }
 .fahim-source-badge { display: inline-flex; min-height: 1.75rem; align-items: center; gap: .4rem; border: 1px solid color-mix(in srgb, var(--nile) 32%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--nile) 9%, var(--panel)); padding: .3rem .65rem; color: var(--nile); font-size: .75rem; font-weight: 850; line-height: 1.2; }
 .fahim-auth-shell { border: 1px solid var(--border); border-radius: 1.5rem; box-shadow: 0 32px 90px rgba(20,33,61,.14), 8px 8px 0 color-mix(in srgb, var(--saffron) 72%, transparent); }
-.fahim-auth-aside { background: radial-gradient(circle at 20% 15%, rgba(242,184,75,.14), transparent 18rem), linear-gradient(145deg, #14213d, #173f5f); }
+.fahim-auth-aside { background: radial-gradient(circle at 20% 15%, rgba(242,184,75,.14), transparent 18rem), linear-gradient(145deg, #2d2066, #173f5f); }
 .fahim-auth-form { background: color-mix(in srgb, var(--panel) 96%, transparent); }
 .fahim-status { border: 1px solid var(--border); border-radius: .875rem; padding: 1rem; font-size: .875rem; font-weight: 750; line-height: 1.75; }
 
-/* Fahim Learning Intelligence — restrained, source-owned component layer. */
+/* Rassikhli Learning Intelligence — restrained, source-owned component layer. */
 .learning-dashboard { min-height: 80vh; background: var(--surface); padding: clamp(2rem, 5vw, 4.5rem) 1rem; }
 .learning-dashboard-shell { margin-inline: auto; width: min(100%, 88rem); }
 .section-kicker { display: inline-flex; align-items: center; gap: .45rem; color: var(--nile); font-size: .75rem; font-weight: 900; line-height: 1.4; }
@@ -556,7 +556,7 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 }
 @media (min-width: 640px) { .fahim-brand-subtitle { display: block; } }
 
-/* Fahim Release 7 — Human Learning Atlas: editorial clarity with product-grade depth. */
+/* Rassikhli Release 7 — Human Learning Atlas: editorial clarity with product-grade depth. */
 .fahim-navigation {
   border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
   background: color-mix(in srgb, var(--paper) 82%, transparent);
@@ -636,30 +636,30 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 .credential-eligibility dd { color: var(--text); font-size: .74rem; font-weight: 900; }
 .credential-progress { height: .4rem; margin-top: 1rem; overflow: hidden; border-radius: 99px; background: var(--soft); }
 .credential-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--nile),var(--saffron)); transition: width .3s var(--ease-premium); }
-.fahim-certificate { position: relative; isolation: isolate; width: 100%; overflow: hidden; border: 1px solid rgba(20,33,61,.25); border-radius: 1.75rem; background: #fffdf8; color: #14213d; box-shadow: 0 34px 90px rgba(20,33,61,.18); }
+.fahim-certificate { position: relative; isolation: isolate; width: 100%; overflow: hidden; border: 1px solid rgba(20,33,61,.25); border-radius: 1.75rem; background: #fffdf8; color: #2d2066; box-shadow: 0 34px 90px rgba(20,33,61,.18); }
 .fahim-certificate::before { position: absolute; inset: 1rem; z-index: -1; border: 1px solid rgba(20,33,61,.1); border-radius: 1.15rem; content: ""; pointer-events: none; }
 .fahim-certificate::after { position: absolute; inset: 0; z-index: -2; content: ""; background: radial-gradient(circle at 10% 12%, rgba(242,184,75,.17), transparent 28%), radial-gradient(circle at 88% 80%, rgba(15,118,110,.12), transparent 30%), radial-gradient(rgba(20,33,61,.06) .8px, transparent .8px); background-size: auto, auto, 24px 24px; }
-.fahim-certificate-rail { height: .65rem; background: linear-gradient(90deg, #14213d 0 28%, #f2b84b 28% 43%, #0f766e 43% 78%, #d95d39 78%); }
+.fahim-certificate-rail { height: .65rem; background: linear-gradient(90deg, #2d2066 0 28%, #ffce57 28% 43%, #5236ab 43% 78%, #d95d39 78%); }
 .fahim-certificate-content { padding: clamp(1.5rem, 5vw, 4rem); }
 .fahim-certificate-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(20,33,61,.16); padding-bottom: 1.35rem; }
 .fahim-certificate-header p { font-size: 1rem; font-weight: 950; letter-spacing: .2em; }
 .fahim-certificate-header span { color: #596577; font-size: .62rem; font-weight: 850; letter-spacing: .12em; }
 .fahim-certificate-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .55rem; }
-.fahim-certificate-kind { border: 1px solid rgba(20,33,61,.2); border-radius: 999px; padding: .5rem .85rem; color: #14213d !important; }
-.fahim-certificate-level { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid rgba(15,118,110,.28); border-radius: 999px; background: rgba(15,118,110,.08); padding: .5rem .75rem; color: #0f766e !important; letter-spacing: 0 !important; }
+.fahim-certificate-kind { border: 1px solid rgba(20,33,61,.2); border-radius: 999px; padding: .5rem .85rem; color: #2d2066 !important; }
+.fahim-certificate-level { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid rgba(15,118,110,.28); border-radius: 999px; background: rgba(15,118,110,.08); padding: .5rem .75rem; color: #5236ab !important; letter-spacing: 0 !important; }
 .fahim-certificate-level svg { width: .9rem; height: .9rem; }
 .fahim-certificate-level[data-level="mastery"] { border-color: rgba(217,93,57,.34); background: rgba(242,184,75,.17); color: #9a3412 !important; }
 .fahim-certificate-award { margin: clamp(2rem, 5vw, 4.25rem) auto 1.5rem; max-width: 58rem; text-align: center; }
 .fahim-certificate-award > p, .fahim-certificate-award > span { color: #596577; font-size: clamp(.75rem, 1.2vw, .95rem); font-weight: 700; }
-.fahim-certificate-award h2 { margin: .65rem auto; color: #14213d; font-family: Cairo, "Segoe UI", sans-serif; font-size: clamp(2.15rem, 6vw, 5rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; }
-.fahim-certificate-award h2::after { display: block; width: min(15rem,55%); height: 3px; margin: .85rem auto 1.25rem; border-radius: 99px; background: linear-gradient(90deg, transparent, #f2b84b, #d95d39, transparent); content: ""; }
-.fahim-certificate-award h3 { margin: .7rem auto 0; max-width: 48rem; color: #0f766e; font-size: clamp(1.25rem, 2.8vw, 2.15rem); font-weight: 900; line-height: 1.3; text-wrap: balance; }
+.fahim-certificate-award h2 { margin: .65rem auto; color: #2d2066; font-family: Cairo, "Segoe UI", sans-serif; font-size: clamp(2.15rem, 6vw, 5rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; }
+.fahim-certificate-award h2::after { display: block; width: min(15rem,55%); height: 3px; margin: .85rem auto 1.25rem; border-radius: 99px; background: linear-gradient(90deg, transparent, #ffce57, #d95d39, transparent); content: ""; }
+.fahim-certificate-award h3 { margin: .7rem auto 0; max-width: 48rem; color: #5236ab; font-size: clamp(1.25rem, 2.8vw, 2.15rem); font-weight: 900; line-height: 1.3; text-wrap: balance; }
 .fahim-certificate-proof { display: grid; max-width: 52rem; margin: 0 auto 1rem; overflow: hidden; border: 1px solid rgba(20,33,61,.14); border-radius: 1.15rem; background: rgba(255,253,248,.72); grid-template-columns: repeat(3,minmax(0,1fr)); }
 .fahim-certificate-proof > div { display: grid; align-content: center; min-height: 5.5rem; gap: .2rem; padding: .85rem 1rem; text-align: center; }
 .fahim-certificate-proof > div + div { border-inline-start: 1px solid rgba(20,33,61,.14); }
 .fahim-certificate-proof span, .fahim-certificate-proof small { color: #596577; font-size: .6rem; font-weight: 800; }
-.fahim-certificate-proof strong { color: #14213d; font-size: .9rem; font-weight: 950; }
-.fahim-certificate-evidence { display: flex; width: fit-content; align-items: center; gap: .5rem; margin: 0 auto 2.2rem; border: 1px solid rgba(15,118,110,.25); border-radius: 999px; background: rgba(15,118,110,.07); padding: .55rem .85rem; color: #0f766e; font-size: .75rem; font-weight: 900; }
+.fahim-certificate-proof strong { color: #2d2066; font-size: .9rem; font-weight: 950; }
+.fahim-certificate-evidence { display: flex; width: fit-content; align-items: center; gap: .5rem; margin: 0 auto 2.2rem; border: 1px solid rgba(15,118,110,.25); border-radius: 999px; background: rgba(15,118,110,.07); padding: .55rem .85rem; color: #5236ab; font-size: .75rem; font-weight: 900; }
 .fahim-certificate-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1.5rem; border-top: 1px solid rgba(20,33,61,.16); padding-top: 1.5rem; }
 .fahim-founder-signature { display: flex; flex-direction: column; }
 .fahim-founder-signature strong { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: clamp(1.1rem, 2vw, 1.65rem); font-style: italic; font-weight: 600; }
@@ -667,10 +667,10 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 .fahim-certificate-meta { display: grid; gap: .3rem; text-align: center; }
 .fahim-certificate-meta div { display: grid; gap: .15rem; }
 .fahim-certificate-meta dt { color: #596577; font-size: .56rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
-.fahim-certificate-meta dd { max-width: 18rem; overflow-wrap: anywhere; color: #14213d; font-size: .7rem; font-weight: 900; }
+.fahim-certificate-meta dd { max-width: 18rem; overflow-wrap: anywhere; color: #2d2066; font-size: .7rem; font-weight: 900; }
 .fahim-certificate-qr { display: flex; align-items: center; justify-self: end; gap: .65rem; }
 .fahim-certificate-qr img { border: 1px solid rgba(20,33,61,.15); border-radius: .75rem; background: #fff; padding: .35rem; }
-.fahim-certificate-url { display: block; margin-top: 1rem; overflow-wrap: anywhere; color: #0f766e; font-size: .62rem; font-weight: 800; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+.fahim-certificate-url { display: block; margin-top: 1rem; overflow-wrap: anywhere; color: #5236ab; font-size: .62rem; font-weight: 800; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
 .fahim-certificate-disclaimer { margin: .65rem auto 0; max-width: 45rem; color: #6b7280; font-size: .56rem; line-height: 1.7; text-align: center; }
 .certificate-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 
@@ -712,7 +712,7 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 @media (min-width: 900px) { .mastery-journey-heading { grid-template-columns: minmax(0,1fr) minmax(18rem,.6fr); align-items: end; } }
 @media (max-width: 760px) { .mastery-journey-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .mastery-journey-grid li:nth-child(4n) { border-inline-end: 1px solid var(--border); } .mastery-journey-grid li:nth-child(2n) { border-inline-end: 0; } .mastery-journey-grid li:nth-last-child(-n+4) { border-bottom: 1px solid var(--border); } .mastery-journey-grid li:nth-last-child(-n+2) { border-bottom: 0; } }
 
-/* Evidence badge trail — original Fahim medallions, not decorative gamification. */
+/* Evidence badge trail — original Rassikhli medallions, not decorative gamification. */
 .badge-trail { overflow: hidden; border: 1px solid color-mix(in srgb, var(--lapis) 24%, var(--border)); border-radius: 2rem; background: radial-gradient(circle at 90% 0, rgba(242,184,75,.14), transparent 24rem), linear-gradient(150deg,var(--panel),color-mix(in srgb,var(--nile) 4%,var(--panel))); box-shadow: var(--shadow-lg); }
 .badge-trail-heading { display: grid; gap: 1.5rem; padding: clamp(1.35rem,3.5vw,2.4rem); border-bottom: 1px solid var(--border); }
 .badge-trail-heading .atlas-section-number { display: inline-flex; align-items: center; gap: .4rem; }
@@ -747,7 +747,7 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 .badge-next-step span { color: #9fe1d8; font-size: .58rem; font-weight: 950; letter-spacing: .12em; }
 .badge-next-step strong { font-size: 1rem; font-weight: 950; }
 .badge-next-step p { color: rgba(255,255,255,.72); font-size: .7rem; }
-.badge-next-step a { display: inline-flex; min-height: 2.75rem; flex: 0 0 auto; align-items: center; gap: .4rem; border-radius: .8rem; background: var(--saffron); padding: .6rem .9rem; color: #14213d; font-size: .7rem; font-weight: 950; }
+.badge-next-step a { display: inline-flex; min-height: 2.75rem; flex: 0 0 auto; align-items: center; gap: .4rem; border-radius: .8rem; background: var(--saffron); padding: .6rem .9rem; color: #2d2066; font-size: .7rem; font-weight: 950; }
 .badge-next-step a svg { width: .9rem; height: .9rem; }
 .badge-trail.is-compact .badge-trail-heading { padding: 1.3rem 1.5rem; }
 .badge-trail.is-compact .badge-trail-heading h2 { font-size: 1.45rem; }
@@ -757,14 +757,14 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 .badge-trail.is-compact .badge-card-copy h3 { font-size: .72rem; }
 .badge-trail.is-compact .badge-stage { inset-block-start: .55rem; inset-inline-start: .6rem; }
 .badge-trail.is-compact .badge-state { font-size: .52rem; }
-.badge-certificate-gate { align-content: center !important; background: linear-gradient(155deg,var(--lapis),#0f766e) !important; color: white; }
+.badge-certificate-gate { align-content: center !important; background: linear-gradient(155deg,var(--lapis),#5236ab) !important; color: white; }
 .badge-certificate-gate > span { display: grid; width: 3.2rem; height: 3.2rem; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 1rem; background: rgba(255,255,255,.1); color: var(--saffron); }
 .badge-certificate-gate > span svg { width: 1.45rem; height: 1.45rem; }
 .badge-certificate-gate strong { display: block; font-size: .75rem; font-weight: 950; }
 .badge-certificate-gate small { display: block; margin-top: .4rem; color: rgba(255,255,255,.68); font-size: .55rem; line-height: 1.5; }
-.badge-certificate-gate a { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 99px; background: var(--saffron); color: #14213d; }
+.badge-certificate-gate a { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 99px; background: var(--saffron); color: #2d2066; }
 .badge-certificate-gate a svg { width: .85rem; height: .85rem; }
-.profile-level-card { display: grid; align-items: center; gap: 1.25rem; border: 1px solid color-mix(in srgb,var(--lapis) 50%,var(--border)); border-radius: 1.5rem; background: linear-gradient(135deg,#14213d,#173f5f); padding: 1.3rem; color: white; box-shadow: var(--shadow-lg); grid-template-columns: auto minmax(8rem,1fr) auto; }
+.profile-level-card { display: grid; align-items: center; gap: 1.25rem; border: 1px solid color-mix(in srgb,var(--lapis) 50%,var(--border)); border-radius: 1.5rem; background: linear-gradient(135deg,#2d2066,#173f5f); padding: 1.3rem; color: white; box-shadow: var(--shadow-lg); grid-template-columns: auto minmax(8rem,1fr) auto; }
 .profile-level-card > div:first-child { display: grid; grid-template-columns: auto auto; align-items: end; gap: .2rem .65rem; }
 .profile-level-card p { grid-column: 1/-1; color: #9fe1d8; font-size: .6rem; font-weight: 950; letter-spacing: .1em; }
 .profile-level-card strong { font-size: 2.5rem; font-weight: 950; line-height: 1; }
@@ -773,7 +773,7 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
 .profile-level-progress i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--saffron),#9fe1d8); }
 .profile-level-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .profile-level-actions a { border: 1px solid rgba(255,255,255,.18); border-radius: .75rem; padding: .6rem .75rem; color: white; font-size: .65rem; font-weight: 900; }
-.profile-level-actions a:first-child { background: white; color: #14213d; }
+.profile-level-actions a:first-child { background: white; color: #2d2066; }
 .credential-journey { margin-top: 2rem; overflow: hidden; border: 1px solid var(--border); border-radius: 1.75rem; background: var(--panel); box-shadow: var(--shadow-sm); }
 .credential-journey > header { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; }
 .credential-journey h2 { margin-top: .45rem; max-width: 42rem; color: var(--text); font-size: clamp(1.25rem,2.5vw,1.85rem); font-weight: 950; text-wrap: balance; }
@@ -975,7 +975,7 @@ html[lang="ar"] .trust-hero-headline { max-width: 20ch; line-height: 1.45; lette
 @supports not (background: color-mix(in srgb, white, black)) { .premium-card { background: var(--panel); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
-/* Fahim Release 8 — calm evidence-first identity. */
+/* Rassikhli Release 8 — calm evidence-first identity. */
 html[lang="ar"] :is(h1, h2, h3, .atlas-display, .showcase-title, .showcase-section-head h2, .trust-policy-header h1) {
   font-family: var(--font-display-ar);
 }
@@ -1012,7 +1012,7 @@ html[lang="en"] .workspace-title { max-width: 14ch; font-family: "Segoe UI Varia
 .workspace-start { display: inline-flex; min-height: 3.35rem; align-items: center; justify-content: center; gap: .6rem; border: 1px solid var(--lapis); border-radius: .85rem; background: var(--lapis); color: white; font-weight: 900; box-shadow: 4px 4px 0 var(--saffron); transition: transform .18s var(--ease-premium), background-color .18s var(--ease-premium), box-shadow .18s var(--ease-premium); }
 .workspace-start:not(:disabled):hover { transform: translateY(-2px); background: var(--nile); box-shadow: 7px 7px 0 color-mix(in srgb,var(--saffron) 84%,transparent); }
 .workspace-start:disabled { cursor: not-allowed; background: color-mix(in srgb,var(--muted) 22%,var(--soft)); border-color: transparent; color: color-mix(in srgb,var(--muted) 66%,var(--panel)); box-shadow: none; }
-.workspace-progress-card { position: relative; isolation: isolate; overflow: hidden; min-height: 34rem; border: 1px solid rgba(255,255,255,.16); border-radius: 2rem 2rem .6rem 2rem; background: #14213d !important; padding: clamp(1.25rem,3vw,2rem); color: white; box-shadow: 10px 10px 0 color-mix(in srgb,var(--saffron) 88%,transparent), 0 30px 80px rgba(20,33,61,.22); }
+.workspace-progress-card { position: relative; isolation: isolate; overflow: hidden; min-height: 34rem; border: 1px solid rgba(255,255,255,.16); border-radius: 2rem 2rem .6rem 2rem; background: #2d2066 !important; padding: clamp(1.25rem,3vw,2rem); color: white; box-shadow: 10px 10px 0 color-mix(in srgb,var(--saffron) 88%,transparent), 0 30px 80px rgba(20,33,61,.22); }
 .workspace-progress-card::before { position: absolute; inset: 0; z-index: -1; content: ""; background: radial-gradient(circle at 85% 8%,rgba(15,118,110,.48),transparent 18rem), radial-gradient(circle at 10% 92%,rgba(217,93,57,.18),transparent 15rem); pointer-events: none; }
 .workspace-progress-card::after { position: absolute; inset-inline-end: 1.5rem; top: 0; width: 3.5rem; height: .42rem; border-radius: 0 0 99px 99px; background: var(--saffron); content: ""; }
 .workspace-progress-heading { display: flex; align-items: center; gap: .9rem; }
@@ -1046,14 +1046,14 @@ html[lang="en"] .workspace-title { max-width: 14ch; font-family: "Segoe UI Varia
 
 .fahim-certificate { border-radius: 1.75rem .5rem 1.75rem 1.75rem; background: #fffdf8; box-shadow: 0 34px 90px rgba(20,33,61,.16); }
 .fahim-certificate-content { padding: clamp(1.4rem,4vw,3.25rem); }
-.fahim-certificate-rail { height: .52rem; background: linear-gradient(90deg,#14213d 0 42%,#0f766e 42% 70%,#f2b84b 70% 90%,#d95d39 90%); }
+.fahim-certificate-rail { height: .52rem; background: linear-gradient(90deg,#2d2066 0 42%,#5236ab 42% 70%,#ffce57 70% 90%,#d95d39 90%); }
 .fahim-certificate-header { border-bottom: 1px solid rgba(20,33,61,.13); padding-bottom: 1.15rem; }
 .fahim-certificate-header p { font-size: 1.05rem; font-weight: 950; letter-spacing: .09em; }
 .fahim-certificate-header span { letter-spacing: .03em; }
 .fahim-certificate-award { padding-block: clamp(2rem,5vw,4.2rem); }
 .fahim-certificate-award h2, .fahim-certificate-award h3 { font-family: var(--font-display-ar); }
 
-/* Fahim Release 9 — unified signal-path identity across every route. */
+/* Rassikhli Release 9 — unified signal-path identity across every route. */
 .fahim-navigation nav { min-height: 4.75rem; }
 .fahim-brand-lockup { display: inline-flex; min-width: 0; align-items: center; gap: .7rem; border-radius: 1rem; }
 .fahim-brand-mark {
@@ -1090,7 +1090,7 @@ img[src*="/brand/fahim-icon"] {
 .fahim-certificate-proof { overflow: hidden; border: 1px solid rgba(20,33,61,.16); border-radius: 1.15rem; background: #f6f8f7; }
 .fahim-certificate-proof > div { min-height: 8.5rem; background: transparent; }
 .fahim-certificate-evidence { border-radius: .9rem; background: rgba(15,118,110,.075); }
-.fahim-founder-signature strong { color: #14213d; font-family: "Segoe Script","Brush Script MT",cursive; }
+.fahim-founder-signature strong { color: #2d2066; font-family: "Segoe Script","Brush Script MT",cursive; }
 .fahim-certificate-qr { border-radius: 1rem; background: #fff; padding: .65rem; }
 .fahim-certificate-url { min-height: 2.75rem; align-items: center; }
 
@@ -1115,7 +1115,7 @@ img[src*="/brand/fahim-icon"] {
   .workspace-step-card { min-height: 12rem; }
 }
 
-/* Fahim Release 10 — judge evidence room: product proof, measurement, and honest boundaries. */
+/* Rassikhli Release 10 — judge evidence room: product proof, measurement, and honest boundaries. */
 .evidence-room-page { min-height: 100dvh; overflow: clip; background: var(--surface); }
 .evidence-room-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--band); background: radial-gradient(circle at 84% 10%,color-mix(in srgb,var(--nile) 14%,transparent),transparent 26rem),var(--paper); }
 .evidence-room-hero h1 { max-width: 17ch; margin-top: 1.35rem; color: var(--text); font-size: clamp(2.7rem,6.2vw,6.7rem); font-weight: 950; line-height: 1.04; letter-spacing: -.06em; text-wrap: balance; }

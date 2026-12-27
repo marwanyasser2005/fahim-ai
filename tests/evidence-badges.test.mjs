@@ -39,7 +39,7 @@ describe('evidence-backed badge trail', () => {
     expect(trail).toContain('role="progressbar"');
     expect(trail).toContain('LockKeyhole');
     expect(trail).toContain('badgeDownloadPath');
-    expect(trail).toContain('download={`Fahim-${badge.key}.png`}');
+    expect(trail).toContain('download={`Rassikhli-${badge.key}.png`}');
     expect(emblem).toContain('role="img"');
     expect(emblem).toContain('badgeArtworkPath');
     expect(artwork).toContain('/brand/badges/completed-');

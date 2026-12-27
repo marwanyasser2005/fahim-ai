@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase/client';
 
 /**
- * Durable per-concept mastery the Fahim tutor agent writes to the server-owned
+ * Durable per-concept mastery the Rassikhli tutor agent writes to the server-owned
  * `concept_mastery` table. Read back via the owner-scoped RPC so the learner sees the
  * mastery the agent has built for them, persistently and across devices.
  */

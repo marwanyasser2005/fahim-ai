@@ -72,7 +72,7 @@ function normalizeTask(raw) {
 }
 
 /**
- * Fahim AI Gateway — one endpoint, provider-neutral.
+ * Rassikhli AI Gateway — one endpoint, provider-neutral.
  *
  * The client says "what do I need" (a task), never "which model". Task
  * selection lives in the gateway:

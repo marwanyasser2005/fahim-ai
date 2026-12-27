@@ -31,7 +31,7 @@ export default function ProductSidebar({
             to={entry.to}
             title={hint(entry, language)}
             className={({ isActive }) =>
-              `sidebar-link ${isActive ? "active" : ""} ${entry.to === "/ask-fahim" ? "sidebar-ai" : ""}`
+              `sidebar-link ${isActive ? "active" : ""} ${entry.to === "/tutor" ? "sidebar-ai" : ""}`
             }
           >
             <entry.icon size={19} />
@@ -77,7 +77,7 @@ export default function ProductSidebar({
           </span>
           <div>
             <strong>{user.user_metadata?.full_name || user.email}</strong>
-            <small>{ar ? "حساب فَهيم" : "Fahim account"}</small>
+            <small>{ar ? "حساب رسّخلي" : "Rassikhli account"}</small>
           </div>
           <button
             type="button"

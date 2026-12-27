@@ -6,18 +6,18 @@ import { courseCatalog, courseMinutes, type CourseLevel } from '@/data/courseCat
 
 const copy = {
   ar: {
-    eyebrow: 'مسارات فَهيم', title: 'تعلّم عبر مسار واضح، لا قائمة فيديوهات.',
-    body: 'تسعة مسارات مجانية بمخرجات قابلة للقياس، ودروس قصيرة، وممارسة، ومشروع نهائي يرتبط مباشرة بفَهيم ومختبر الإتقان.',
+    eyebrow: 'مسارات رسّخلي', title: 'تعلّم عبر مسار واضح، لا قائمة فيديوهات.',
+    body: 'تسعة مسارات مجانية بمخرجات قابلة للقياس، ودروس قصيرة، وممارسة، ومشروع نهائي يرتبط مباشرة برسّخلي ومختبر الإتقان.',
     search: 'ابحث في المسارات والمهارات', filters: 'تصفية', all: 'الكل', beginner: 'تأسيسي', intermediate: 'متوسط', advanced: 'متقدم',
     tracks: 'مسارات متاحة', free: 'مجاني بالكامل', learners: 'متعلم', lessons: 'درس', hours: 'ساعة', start: 'افتح المسار', outcomes: 'ستتقن',
-    empty: 'لا توجد مسارات مطابقة. جرّب كلمة أخرى أو أزل التصفية.', clear: 'إزالة التصفية', quality: 'مصادر أصلية • تقدم محفوظ • تعلم نشط', aiTitle: 'هدف مختلف؟ ابنِ مسارك الخاص.', aiBody: 'وكيل فَهيم يحوّل احتياجك إلى وحدات ودروس وتطبيقات وتقييم نهائي بشهادة قائمة على الإنجاز.', aiAction: 'اصنع مساري بالـAI',
+    empty: 'لا توجد مسارات مطابقة. جرّب كلمة أخرى أو أزل التصفية.', clear: 'إزالة التصفية', quality: 'مصادر أصلية • تقدم محفوظ • تعلم نشط', aiTitle: 'هدف مختلف؟ ابنِ مسارك الخاص.', aiBody: 'وكيل رسّخلي يحوّل احتياجك إلى وحدات ودروس وتطبيقات وتقييم نهائي بشهادة قائمة على الإنجاز.', aiAction: 'اصنع مساري بالـAI',
   },
   en: {
-    eyebrow: 'Fahim paths', title: 'Follow a learning path, not a video list.',
-    body: 'Nine free paths with measurable outcomes, focused lessons, practice, and a capstone connected directly to Fahim and the mastery lab.',
+    eyebrow: 'Rassikhli paths', title: 'Follow a learning path, not a video list.',
+    body: 'Nine free paths with measurable outcomes, focused lessons, practice, and a capstone connected directly to Rassikhli and the mastery lab.',
     search: 'Search paths and skills', filters: 'Filter', all: 'All', beginner: 'Foundation', intermediate: 'Intermediate', advanced: 'Advanced',
     tracks: 'Available paths', free: 'Completely free', learners: 'learners', lessons: 'lessons', hours: 'hours', start: 'Open path', outcomes: 'You will master',
-    empty: 'No matching paths. Try another term or clear the filter.', clear: 'Clear filters', quality: 'Primary resources • saved progress • active learning', aiTitle: 'Different goal? Build your own path.', aiBody: 'Fahim Agent turns your need into modules, lessons, practice, a final assessment, and an evidence-based credential.', aiAction: 'Build my AI path',
+    empty: 'No matching paths. Try another term or clear the filter.', clear: 'Clear filters', quality: 'Primary resources • saved progress • active learning', aiTitle: 'Different goal? Build your own path.', aiBody: 'Rassikhli Agent turns your need into modules, lessons, practice, a final assessment, and an evidence-based credential.', aiAction: 'Build my AI path',
   },
 } as const;
 
@@ -42,7 +42,7 @@ export default function Courses({ language }: { language: Language }) {
       <div className="max-w-4xl"><span className="atlas-kicker"><BrainCircuit className="h-4 w-4" />{t.eyebrow}</span><h1 className="atlas-display mt-5 text-4xl sm:text-6xl">{t.title}</h1><p className="mt-5 max-w-2xl text-sm leading-8 text-[var(--muted)] sm:text-base">{t.body}</p><p className="mt-5 inline-flex items-center gap-2 text-xs font-black text-[var(--nile)]"><Check className="h-4 w-4" />{t.quality}</p></div>
     </div></section><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-      <section className="mt-8 grid items-center gap-5 overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#14213D] p-5 text-white shadow-[var(--shadow-lg)] sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto]" aria-labelledby="ai-path-title"><div><span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[.16em] text-[#F2B84B]"><Sparkles className="h-4 w-4" />FAHIM PATH AGENT</span><h2 id="ai-path-title" className="mt-3 text-2xl font-black sm:text-3xl">{t.aiTitle}</h2><p className="mt-2 max-w-3xl text-xs font-bold leading-7 text-slate-300 sm:text-sm">{t.aiBody}</p></div><Link to="/personal-paths" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F2B84B] px-5 text-xs font-black text-[#14213D] transition hover:bg-amber-300"><Sparkles className="h-4 w-4" />{t.aiAction}</Link></section>
+      <section className="mt-8 grid items-center gap-5 overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[#2d2066] p-5 text-white shadow-[var(--shadow-lg)] sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto]" aria-labelledby="ai-path-title"><div><span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[.16em] text-[#ffce57]"><Sparkles className="h-4 w-4" />RASSIKHLI PATH AGENT</span><h2 id="ai-path-title" className="mt-3 text-2xl font-black sm:text-3xl">{t.aiTitle}</h2><p className="mt-2 max-w-3xl text-xs font-bold leading-7 text-slate-300 sm:text-sm">{t.aiBody}</p></div><Link to="/personal-paths" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#ffce57] px-5 text-xs font-black text-[#2d2066] transition hover:bg-amber-300"><Sparkles className="h-4 w-4" />{t.aiAction}</Link></section>
 
       <section className="catalog-filter-panel sticky top-[calc(var(--nav-height)+0.5rem)] z-40 mx-auto mt-8 min-w-0 max-w-6xl border border-[var(--band)] bg-[var(--panel)] p-3 shadow-[5px_5px_0_var(--saffron)]" aria-label={t.filters}>
         <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
@@ -62,7 +62,7 @@ export default function Courses({ language }: { language: Language }) {
           <div className="flex flex-1 flex-col p-5 sm:p-6"><div className="flex items-center gap-3 text-[10px] font-bold text-[var(--muted)]"><span className="flex items-center gap-1 text-amber-600"><Star className="h-3.5 w-3.5 fill-current" />{course.rating}</span><span className="flex items-center gap-1"><Users className="h-3.5 w-3.5" />{numberFormatter.format(course.learners)} {t.learners}</span></div><h3 className="mt-3 text-xl font-black leading-8 text-[var(--text)]"><Link to={`/course/${course.id}`}>{course.title[language]}</Link></h3><p className="mt-2 line-clamp-3 text-xs leading-6 text-[var(--muted)]">{course.description[language]}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-black text-[var(--muted)]"><span className="metadata-pill"><BookOpen className="h-3.5 w-3.5" />{lessonCount} {t.lessons}</span><span className="metadata-pill"><Clock3 className="h-3.5 w-3.5" />{hours} {t.hours}</span></div>
             <div className="mt-5 border-t border-[var(--border)] pt-4"><p className="text-[10px] font-black uppercase tracking-widest text-[var(--muted)]">{t.outcomes}</p><ul className="mt-3 space-y-2">{course.outcomes.slice(0, 2).map((outcome) => <li key={outcome.en} className="flex gap-2 text-xs font-bold leading-5 text-[var(--text)]"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />{outcome[language]}</li>)}</ul></div>
-            <Link to={`/course/${course.id}`} className="mt-6 flex h-12 items-center justify-between rounded-2xl bg-[var(--brand-solid)] px-4 text-xs font-black text-[var(--on-solid)] transition hover:bg-[var(--evidence-solid)] dark:bg-[var(--saffron)] dark:text-[#14213D] dark:hover:bg-amber-300"><span>{t.start}</span><Arrow className="h-4 w-4" /></Link>
+            <Link to={`/course/${course.id}`} className="mt-6 flex h-12 items-center justify-between rounded-2xl bg-[var(--brand-solid)] px-4 text-xs font-black text-[var(--on-solid)] transition hover:bg-[var(--evidence-solid)] dark:bg-[var(--saffron)] dark:text-[#2d2066] dark:hover:bg-amber-300"><span>{t.start}</span><Arrow className="h-4 w-4" /></Link>
           </div>
         </article>;
       })}</div> : <section className="mt-6 grid min-h-80 place-items-center rounded-[2rem] border border-dashed border-[var(--border)] bg-[var(--panel)] p-8 text-center"><div><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[var(--soft)] text-[var(--muted)]"><Search className="h-6 w-6" /></span><p className="mt-5 max-w-md text-sm font-bold text-[var(--muted)]">{t.empty}</p><button type="button" onClick={clear} className="premium-button-secondary mt-5">{t.clear}</button></div></section>}

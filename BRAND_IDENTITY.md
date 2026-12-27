@@ -1,53 +1,18 @@
-# Fahim AI Brand Identity
+# رسّخلي · Rassikhli
 
-## Core idea
+**افهمها النهارده. وافتكرها بكرة.**
+Learn it today. Recall it tomorrow.
 
-Fahim is the verified learning loop: a learner attempts, understands the mistake, follows the next learning path, and proves retention.
+![Rassikhli](public/brand/rassikhli-social.png)
 
-The mark combines three ideas in one compact Arabic symbol:
+An open book represents the source. The mint fold is the learner’s check mark. The gold star is the next review. Use the square icon as supplied and use its padded version for maskable launchers. Keep Cairo for reading and Noto Kufi Arabic for the Arabic wordmark. The palette uses ink #2D2066, violet #5535B8, mint #8BFFC4, gold #FFCE57 and cloud #F7F6FF. Reserve mint and gold for emphasis on dark surfaces.
 
-- The body of the Arabic letter **ف** identifies Fahim without relying on a generic AI symbol.
-- The teal rising path represents correction and learning progress.
-- The pure saffron dot identifies the Arabic letter and represents the moment of understanding. Verification is expressed through the learning journey, not a tiny check inside the dot.
+## Release checks
 
-## Production identity V3.2, 18 September 2026
-
-V3.2 uses the supplied, approved Arabic **ف** master: a deep-ink learning loop, a rising teal path and a saffron proof dot. Its optical proportions, gradient depth and clear space are fixed. The application uses the approved transparent master without stretching, recolouring or cropping. Live bilingual wordmarks remain text so they stay accessible and theme-aware.
-
-Approved transparent symbol: `/public/brand/fahim-symbol-v32.png`. Approved full lockup: `/public/brand/fahim-lockup-v32.png`. The previous V2 files remain only for migration history.
-
-## Primary lockup
-
-- Light surfaces: responsive `FahimBrand` lockup with `/public/brand/fahim-symbol-v32.png`
-- Dark surfaces: `/public/brand/fahim-logo-dark.svg`
-- One color: `/public/brand/fahim-logo-mono.svg`
-- Icon only: `/public/brand/fahim-symbol-v32.png`
-- Certificate seal: `/public/brand/fahim-certificate-mark.svg`
-- App maskable icon: `/public/brand/fahim-app-icon.svg`
-
-## Brand palette
-
-| Role | Color | Meaning |
-|---|---|---|
-| Fahim Ink | `#14213D` | rigor, trust, assessment |
-| Learning Path | `#0F8B83` | progress, evidence, correction |
-| Proof Dot | `#F2B84B` | achievement and verified completion |
-| Warm Canvas | `#F6F4EE` | calm reading and human learning |
-
-## Usage rules
-
-- Keep clear space around the mark equal to the diameter of its saffron dot.
-- Use the icon alone below 120px wide. Use the full lockup in navigation, decks, documents, and partner material.
-- Minimum digital icon size: 20px. Minimum full lockup width: 148px.
-- Use the dark lockup only on Fahim Ink or similarly dark solid backgrounds.
-- Use the mono lockup for legal, embossing, stamps, and one-color printing.
-- Never rotate, stretch, recolor individual pieces, add glow, add a container shape, or place the logo over a busy image without a solid quiet zone.
-- The saffron dot belongs to the letter. Do not detach it as a decorative badge or add a checkmark inside it.
-
-## Voice attached to the identity
-
-Primary Arabic line: **الفهم الذي يمكنك إثباته**
-
-English descriptor: **Verified learning**
-
-Use direct educational language. Avoid generic AI claims, model names, inflated superlatives, and unverified outcome claims.
+- Keep the existing domain for canonical URLs, OAuth returns and transactional mail until a new domain is provisioned and verified. Check trademark and domain availability before public launch.
+- Deploy the application before importing the updated Supabase email templates. Test registration, recovery and provider callbacks against staging.
+- Existing browser keys, historical credentials, SQL migrations, billing codes and environment names stay stable. The former tutor URL redirects with its query, fragment and navigation state.
+- Account entry is the default. Keep competition previews on a separate origin and Supabase project. Enable anonymous auth there and set `VITE_OPEN_JUDGE_MODE=true` at build time. Returning guest sessions on the old origin must be considered during migration. Do not clear their data silently.
+- Account entry and billing are independent. Verify the server launch entitlement flag and the database grant policy together before enabling paid plans. This release does not change billing.
+- Run `npm run check`, `npm run audit:production` and `npm run test:e2e`. Compare mobile and desktop in Arabic and English. Test roles with isolated staging accounts.
+- No real learner results are implied by the sample. Follow [the pilot protocol](docs/PILOT_PROTOCOL.md) for delayed recall measurements.

@@ -2,7 +2,7 @@ import { AIProviderExhaustedError, estimateAICostMicrousd, getAIStatus, getRouti
 import { bktObserve, bktExpectedCorrect, fsrsIsDue, fsrsSchedule, irtObserve, irtProbability, newBktState, newIrtState, selectNextItem } from './learning.mjs';
 
 /**
- * Fahim Hugging Face AI Gateway — task routing layer.
+ * Rassikhli Hugging Face AI Gateway — task routing layer.
  *
  * The frontend never sees model or provider names. It asks for a task and
  * this module picks the cheapest correct tool:
@@ -10,7 +10,7 @@ import { bktObserve, bktExpectedCorrect, fsrsIsDue, fsrsSchedule, irtObserve, ir
  *   - Deterministic local algorithms (BKT / IRT / FSRS): zero tokens, always.
  *   - Chat / vision / reasoning / safety: the shared provider cascade —
  *     Hugging Face router first when HF_TOKEN is set (FREE-first route,
- *     then cheap, then strong), then the legacy routes, so Fahim keeps
+ *     then cheap, then strong), then the legacy routes, so Rassikhli keeps
  *     working when any single provider depletes or fails.
  *   - Guard: model-first with local rules as the emergency floor, because
  *     safety must never take the door down when a provider is out.
@@ -232,7 +232,7 @@ async function runGuard(request, deadlineAt) {
 }
 
 async function runProviderTask(route, request, deadlineAt) {
-  const system = String(request.system || 'You are FAHIM, a verified learning tutor. Ground every claim in the supplied context and never invent sources.');
+  const system = String(request.system || 'You are RASSIKHLI, a verified learning tutor. Ground every claim in the supplied context and never invent sources.');
   const rawMessages = Array.isArray(request.messages) && request.messages.length
     ? request.messages
     : [{ role: 'user', content: String(request.message || '') }];

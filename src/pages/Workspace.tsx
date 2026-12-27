@@ -55,14 +55,14 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
     if (profile.topic.trim().length < 3) return;
     writeScopedJson("fahim-study-profile", profile);
     recordStudyAction("session", profile.topic);
-    navigate(`/ask-fahim?${params}`);
+    navigate(`/tutor?${params}`);
   };
   const map = [
     ["المفهوم", "Concept", "/workspace"],
     ["المصدر", "Source", `/library?${params}`],
     ["المحاولة", "Attempt", `/quiz-lab?${params}`],
     ["التشخيص", "Diagnosis", `/quiz-lab?${params}`],
-    ["التدخل", "Intervention", `/ask-fahim?${params}`],
+    ["التدخل", "Intervention", `/tutor?${params}`],
     ["إعادة المحاولة", "Retry", `/quiz-lab?${params}`],
     ["الدليل", "Evidence", "/passport"],
     ["الاسترجاع", "Recall", "/review"],
@@ -75,7 +75,7 @@ export default function Workspace({ language }: { language: "ar" | "en" }) {
       >
         {[
           ["content", "المحتوى", "Content"],
-          ["tutor", "فَهيم", "Fahim"],
+          ["tutor", "رسّخلي", "Rassikhli"],
           ["evidence", "الدليل", "Evidence"],
         ].map(([id, arabic, english]) => (
           <button

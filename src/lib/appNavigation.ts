@@ -50,9 +50,9 @@ export const productNav: NavEntry[] = [
     role: 'all',
   },
   {
-    to: '/ask-fahim',
-    ar: 'اسأل فَهيم',
-    en: 'Ask Fahim',
+    to: '/tutor',
+    ar: 'اسأل رسّخلي',
+    en: 'Ask Rassikhli',
     hintAr: 'اشرح درسًا أو حل سؤالًا معك خطوة بخطوة',
     hintEn: 'Explain a lesson or solve a question step by step',
     icon: Sparkles,

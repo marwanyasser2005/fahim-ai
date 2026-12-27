@@ -8,7 +8,7 @@ interface FeaturesProps {
 const Features: React.FC<FeaturesProps> = ({ language }) => {
   const content = {
     ar: {
-      title: 'لماذا تختار فهيم AI؟',
+      title: 'لماذا تختار رسّخلي AI؟',
       subtitle: 'منصة شاملة تجمع بين التقنيات الحديثة والتعليم المخصص',
       features: [
         {
@@ -44,7 +44,7 @@ const Features: React.FC<FeaturesProps> = ({ language }) => {
       ]
     },
     en: {
-      title: 'Why Choose Fahim AI?',
+      title: 'Why Choose Rassikhli AI?',
       subtitle: 'Comprehensive platform combining modern technology with personalized education',
       features: [
         {

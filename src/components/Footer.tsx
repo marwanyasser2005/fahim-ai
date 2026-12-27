@@ -17,7 +17,7 @@ export default function Footer({ language }: { language: "ar" | "en" }) {
     {
       title: rtl ? "الشركة" : "Company",
       links: [
-        [rtl ? "عن فَهيم والمؤسس" : "About Fahim and founder", "/about"],
+        [rtl ? "عن رسّخلي والمؤسس" : "About Rassikhli and founder", "/about"],
         [rtl ? "استكشف الوكيل المعلّم" : "Explore the tutor agent", "/agent"],
         [rtl ? "أنشئ مسارك بالذكاء الاصطناعي" : "Build an AI learning path", "/personal-paths"],
       ],
@@ -34,7 +34,7 @@ export default function Footer({ language }: { language: "ar" | "en" }) {
     },
   ];
   return (
-    <footer className="border-t border-white/10 bg-[#14213D] pb-20 text-blue-100 sm:pb-0">
+    <footer className="border-t border-white/10 bg-[#2d2066] pb-20 text-blue-100 sm:pb-0">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 xl:grid-cols-[1.25fr_.7fr_.7fr_.8fr] lg:px-8">
         <div>
           <Link to="/" className="fahim-footer-brand inline-flex items-center gap-3">
@@ -66,7 +66,7 @@ export default function Footer({ language }: { language: "ar" | "en" }) {
                 <li key={href}>
                   <Link
                     to={href}
-                    className="inline-flex min-h-11 items-center text-sm text-blue-200 transition-colors hover:text-[#F2B84B]"
+                    className="inline-flex min-h-11 items-center text-sm text-blue-200 transition-colors hover:text-[#ffce57]"
                   >
                     {label}
                   </Link>
@@ -79,21 +79,21 @@ export default function Footer({ language }: { language: "ar" | "en" }) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-5 text-[10px] leading-6 text-blue-300 sm:px-6 md:flex-row lg:px-8">
           <p>
-            © 2026 FAHIM.{" "}
+            © 2026 RASSIKHLI.{" "}
             {rtl
               ? "المحتوى الخارجي وحقوقه لأصحابه."
               : "External content remains the property of its owners."}
           </p>
           <p>
             {rtl
-              ? "فَهيم غير تابع لوزارة التعليم أو YouTube أو Wikimedia أو OpenAlex. الاشتراكات تُفعّل فقط بعد مراجعة إثبات الدفع."
-              : "Fahim is not affiliated with MOE, YouTube, Wikimedia, or OpenAlex. Subscriptions activate only after payment evidence review."}
+              ? "رسّخلي غير تابع لوزارة التعليم أو YouTube أو Wikimedia أو OpenAlex. الاشتراكات تُفعّل فقط بعد مراجعة إثبات الدفع."
+              : "Rassikhli is not affiliated with MOE, YouTube, Wikimedia, or OpenAlex. Subscriptions activate only after payment evidence review."}
           </p>
           <a
             href="https://www.marwan-abdelghaffar.us/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 font-black text-[#F2B84B]"
+            className="inline-flex min-h-11 items-center gap-1 font-black text-[#ffce57]"
           >
             {rtl ? "بُني في مصر" : "Built in Egypt"}
             <ExternalLink className="h-3 w-3" />
