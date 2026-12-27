@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import TrialBanner from '@/components/TrialBanner';
 import MobileDock from '@/components/MobileDock';
+import Practice from '@/pages/Practice';
 import Home from '@/pages/Home';
 import ProductSidebar from '@/components/ProductSidebar';
 import { useAuth } from '@/contexts/AuthContext';
@@ -104,6 +105,7 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
           <Suspense fallback={<PageSkeleton />}>
             <Routes location={location}>
               <Route path="/" element={<Home language={language} />} />
+              <Route path="/practice" element={<Practice language={language} />} />
               <Route path="/how-it-works" element={<HowItWorks language={language} />} />
               <Route path="/pricing" element={<Pricing language={language} />} />
               <Route path="/about" element={<About language={language} />} />
@@ -163,10 +165,11 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
 
 const routeTitles: Record<string, { ar: string; en: string }> = {
   '/': { ar: 'رسّخلي | نظام تشغيل للفهم الموثق', en: 'Rassikhli | Verified Learning OS' },
+  '/practice': { ar: 'تدريب وخطة امتحان | رسّخلي', en: 'Practice and exam planner | Rassikhli' },
   '/how-it-works': { ar: 'كيف يعمل رسّخلي | من المصدر إلى الدليل', en: 'How Rassikhli works | From source to evidence' },
   '/courses': { ar: 'مسارات رسّخلي التعليمية', en: 'Rassikhli learning paths' },
   '/personal-paths': { ar: 'أنشئ مسارك الشخصي بالذكاء الاصطناعي | رسّخلي', en: 'Build your AI learning path | Rassikhli' },
-  '/pricing': { ar: 'أسعار رسّخلي | 30 يومًا دون بطاقة', en: 'Rassikhli pricing | 30 days, no card' },
+  '/pricing': { ar: 'الخطط والأسعار | رسّخلي', en: 'Plans and pricing | Rassikhli' },
   '/about': { ar: 'عن رسّخلي والمؤسس مروان عبد الغفار', en: 'About Rassikhli and founder Marwan Abdelghaffar' },
   '/showcase': { ar: 'عرض رسّخلي | افهمها، اثبتها، افتكرها', en: 'Rassikhli Showcase | Learn it. Prove it. Remember it.' },
   '/evidence': { ar: 'غرفة أدلة رسّخلي | ما يعمل وما لم يُقَس بعد', en: 'Rassikhli Evidence Room | What works and what is not measured yet' },

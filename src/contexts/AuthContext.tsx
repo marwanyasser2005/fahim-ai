@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { authenticatedFetch, getFreshSession, isSupabaseConfigured, supabase } from '@/lib/supabase/client';
+import { AUTH_REFRESH_FAILED, authenticatedFetch, getFreshSession, isSupabaseConfigured, supabase } from '@/lib/supabase/client';
 import { setUserScope } from '@/lib/userScope';
 import { OPEN_JUDGE_MODE } from '@/config/productMode';
 
@@ -56,6 +56,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [bootstrapError, setBootstrapError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!loading) return;
+    const timeout = window.setTimeout(() => {
+      setBootstrapError('Session connection timed out');
+      setLoading(false);
+    }, 12000);
+    return () => window.clearTimeout(timeout);
+  }, [loading]);
+
+  useEffect(() => {
     setUserScope(session?.user?.id ?? null);
   }, [session?.user?.id]);
 
@@ -73,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       const listener = supabase.auth.onAuthStateChange((event, nextSession) => {
         if (!active) return;
+        if (!nextSession && event === 'INITIAL_SESSION') return;
         setSession(nextSession);
         if (nextSession) {
           setBootstrapError(null);
@@ -95,7 +105,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       unsubscribe = () => listener.data.subscription.unsubscribe();
       try {
-        const { session: freshSession } = await getFreshSession();
+        const { session: freshSession, error: sessionError } = await getFreshSession();
+        if (sessionError === AUTH_REFRESH_FAILED) throw new Error('Session refresh unavailable');
         const resolved = freshSession || (OPEN_JUDGE_MODE ? await createOpenSession() : null);
         if (!active) return;
         setSession(resolved);
@@ -119,7 +130,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setBootstrapError(null);
     try {
-      const nextSession = await createOpenSession();
+      const previous = await getFreshSession();
+      if (previous.error === AUTH_REFRESH_FAILED) throw new Error('Session refresh unavailable');
+      const nextSession = previous.session ?? await createOpenSession();
       setSession(nextSession);
     } catch (error) {
       setBootstrapError(error instanceof Error ? error.message : 'Open session could not be created.');

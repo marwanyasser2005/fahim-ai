@@ -179,3 +179,34 @@ for (const lang of ['ar', 'en']) {
     await expect(page).toHaveURL(/\/tutor\?source=bookmark/);
   });
 }
+
+test('study without cloud services and retry mistakes', async ({page})=>{
+  await page.route('https://fixture.supabase.co/**',r=>r.abort());
+  await page.goto('/practice');
+  for (const answer of ['3','250','8','1/2','99%','20']) {
+    await page.locator('.rs-answers').getByText(answer,{exact:true}).click();
+    await page.locator('.rs-note button').click();
+  }
+  await expect(page.locator('.rs-sheet h2')).toContainText('5 / 6');
+  await page.getByRole('button',{name:'راجع أخطائي'}).click();
+  await expect(page.locator('.rs-meter')).toContainText('1 / 1');
+  await page.locator('.rs-answers').getByText('4',{exact:true}).click();
+  await page.locator('.rs-note button').click();
+  await expect(page.locator('.rs-sheet h2')).toContainText('1 / 1');
+  await page.getByRole('button',{name:'خطة الامتحان'}).click();
+  await page.locator('.rs-sheet textarea').fill('A\nB');
+  const date = new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  await page.locator('.rs-sheet input[type=date]').fill(date);
+  await page.locator('.rs-sheet form button').click();
+  await expect(page.locator('.rs-schedule .rs-note')).toHaveCount(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('guest connection failure offers working practice without technical errors',async({page})=>{
+  await page.route('https://fixture.supabase.co/**',r=>r.abort());
+  await page.goto('/quiz-lab');
+  await expect(page.getByRole('heading',{name:'تعذر بدء جلسة الاستكشاف'})).toBeVisible({timeout:18000});
+  await expect(page.locator('main')).not.toContainText('Failed to fetch');
+  await page.getByRole('link',{name:'تدريب بدون حساب',exact:true}).click();
+  await expect(page.locator('.rs-answers button')).toHaveCount(3);
+});

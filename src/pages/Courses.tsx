@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Check, Clock3, Filter, Search, BrainCircuit, Sparkles, Star, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock3, Filter, Search, BrainCircuit, Sparkles, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Language } from '@/App';
 import { courseCatalog, courseMinutes, type CourseLevel } from '@/data/courseCatalog';
@@ -7,14 +7,14 @@ import { courseCatalog, courseMinutes, type CourseLevel } from '@/data/courseCat
 const copy = {
   ar: {
     eyebrow: 'مسارات رسّخلي', title: 'تعلّم عبر مسار واضح، لا قائمة فيديوهات.',
-    body: 'تسعة مسارات مجانية بمخرجات قابلة للقياس، ودروس قصيرة، وممارسة، ومشروع نهائي يرتبط مباشرة برسّخلي ومختبر الإتقان.',
+    body: 'مسارات مجانية بمخرجات قابلة للقياس، ودروس قصيرة، وممارسة، ومشروع نهائي يرتبط مباشرة برسّخلي ومختبر الإتقان.',
     search: 'ابحث في المسارات والمهارات', filters: 'تصفية', all: 'الكل', beginner: 'تأسيسي', intermediate: 'متوسط', advanced: 'متقدم',
     tracks: 'مسارات متاحة', free: 'مجاني بالكامل', learners: 'متعلم', lessons: 'درس', hours: 'ساعة', start: 'افتح المسار', outcomes: 'ستتقن',
     empty: 'لا توجد مسارات مطابقة. جرّب كلمة أخرى أو أزل التصفية.', clear: 'إزالة التصفية', quality: 'مصادر أصلية • تقدم محفوظ • تعلم نشط', aiTitle: 'هدف مختلف؟ ابنِ مسارك الخاص.', aiBody: 'وكيل رسّخلي يحوّل احتياجك إلى وحدات ودروس وتطبيقات وتقييم نهائي بشهادة قائمة على الإنجاز.', aiAction: 'اصنع مساري بالـAI',
   },
   en: {
     eyebrow: 'Rassikhli paths', title: 'Follow a learning path, not a video list.',
-    body: 'Nine free paths with measurable outcomes, focused lessons, practice, and a capstone connected directly to Rassikhli and the mastery lab.',
+    body: 'Free paths with measurable outcomes, focused lessons, practice, and a capstone connected directly to Rassikhli and the mastery lab.',
     search: 'Search paths and skills', filters: 'Filter', all: 'All', beginner: 'Foundation', intermediate: 'Intermediate', advanced: 'Advanced',
     tracks: 'Available paths', free: 'Completely free', learners: 'learners', lessons: 'lessons', hours: 'hours', start: 'Open path', outcomes: 'You will master',
     empty: 'No matching paths. Try another term or clear the filter.', clear: 'Clear filters', quality: 'Primary resources • saved progress • active learning', aiTitle: 'Different goal? Build your own path.', aiBody: 'Rassikhli Agent turns your need into modules, lessons, practice, a final assessment, and an evidence-based credential.', aiAction: 'Build my AI path',
@@ -27,7 +27,6 @@ export default function Courses({ language }: { language: Language }) {
   const [level, setLevel] = useState<CourseLevel | 'all'>('all');
   const [category, setCategory] = useState('all');
   const deferredQuery = useDeferredValue(query.trim().toLocaleLowerCase(language === 'ar' ? 'ar' : 'en'));
-  const numberFormatter = useMemo(() => new Intl.NumberFormat(language === 'ar' ? 'ar-EG' : 'en', { notation: 'compact' }), [language]);
   const Arrow = language === 'ar' ? ArrowLeft : ArrowRight;
   const categories = useMemo(() => [...new Map(courseCatalog.map((course) => [course.categoryKey, course.category[language]])).entries()], [language]);
   const courses = useMemo(() => courseCatalog.filter((course) => {
@@ -56,10 +55,10 @@ export default function Courses({ language }: { language: Language }) {
 
       {courses.length ? <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{courses.map((course) => {
         const lessonCount = course.modules.reduce((sum, item) => sum + item.lessons.length, 0);
-        const hours = Math.round(courseMinutes(course) / 60);
+        const hours = Math.ceil(courseMinutes(course) / 60);
         return <article key={course.id} className="content-auto group flex min-h-full flex-col overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--panel)] shadow-[var(--shadow-sm)] transition duration-300 hover:-translate-y-1 hover:border-teal-400 hover:shadow-[var(--shadow-lg)]">
-          <Link to={`/course/${course.id}`} className="relative block aspect-[16/9] overflow-hidden bg-[var(--soft)]"><img src={course.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /><span className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" /><span className="absolute bottom-4 start-4 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1.5 text-[10px] font-black text-white backdrop-blur-md">{course.category[language]}</span><span className="absolute bottom-4 end-4 rounded-full bg-white px-3 py-1.5 text-[10px] font-black text-slate-950">{t[course.level]}</span></Link>
-          <div className="flex flex-1 flex-col p-5 sm:p-6"><div className="flex items-center gap-3 text-[10px] font-bold text-[var(--muted)]"><span className="flex items-center gap-1 text-amber-600"><Star className="h-3.5 w-3.5 fill-current" />{course.rating}</span><span className="flex items-center gap-1"><Users className="h-3.5 w-3.5" />{numberFormatter.format(course.learners)} {t.learners}</span></div><h3 className="mt-3 text-xl font-black leading-8 text-[var(--text)]"><Link to={`/course/${course.id}`}>{course.title[language]}</Link></h3><p className="mt-2 line-clamp-3 text-xs leading-6 text-[var(--muted)]">{course.description[language]}</p>
+          <Link aria-label={course.title[language]} to={`/course/${course.id}`} className="relative block aspect-[16/9] overflow-hidden bg-[var(--soft)]"><img src={course.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /><span className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" /><span className="absolute bottom-4 start-4 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1.5 text-[10px] font-black text-white backdrop-blur-md">{course.category[language]}</span><span className="absolute bottom-4 end-4 rounded-full bg-white px-3 py-1.5 text-[10px] font-black text-slate-950">{t[course.level]}</span></Link>
+          <div className="flex flex-1 flex-col p-5 sm:p-6"><h3 className="mt-3 text-xl font-black leading-8 text-[var(--text)]"><Link to={`/course/${course.id}`}>{course.title[language]}</Link></h3><p className="mt-2 line-clamp-3 text-xs leading-6 text-[var(--muted)]">{course.description[language]}</p>
             <div className="mt-4 flex flex-wrap gap-2 text-[10px] font-black text-[var(--muted)]"><span className="metadata-pill"><BookOpen className="h-3.5 w-3.5" />{lessonCount} {t.lessons}</span><span className="metadata-pill"><Clock3 className="h-3.5 w-3.5" />{hours} {t.hours}</span></div>
             <div className="mt-5 border-t border-[var(--border)] pt-4"><p className="text-[10px] font-black uppercase tracking-widest text-[var(--muted)]">{t.outcomes}</p><ul className="mt-3 space-y-2">{course.outcomes.slice(0, 2).map((outcome) => <li key={outcome.en} className="flex gap-2 text-xs font-bold leading-5 text-[var(--text)]"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />{outcome[language]}</li>)}</ul></div>
             <Link to={`/course/${course.id}`} className="mt-6 flex h-12 items-center justify-between rounded-2xl bg-[var(--brand-solid)] px-4 text-xs font-black text-[var(--on-solid)] transition hover:bg-[var(--evidence-solid)] dark:bg-[var(--saffron)] dark:text-[#2d2066] dark:hover:bg-amber-300"><span>{t.start}</span><Arrow className="h-4 w-4" /></Link>

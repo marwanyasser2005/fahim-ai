@@ -152,7 +152,7 @@ export default function Auth({ language, mode }: Props) {
         : mode === 'forgot' ? await resetPassword(email)
           : await updatePassword(password);
     setLoading(false);
-    if (result.error) { setError(result.error); return; }
+    if (result.error) { setError(/network|failed to fetch|load failed|timeout/i.test(result.error) ? (language === "ar" ? "الاتصال بالخدمة متعذّر. جرّب التدريب المحلي أو أعد المحاولة." : "Connection unavailable. Try local practice or retry.") : result.error); return; }
     if (mode === 'register' && result.needsVerification) setNotice(t.verify);
     else if (mode === 'forgot') setNotice(t.resetSent);
     else if (mode === 'reset') { setNotice(t.updated); window.setTimeout(() => navigate('/dashboard'), 900); }
@@ -165,7 +165,7 @@ export default function Auth({ language, mode }: Props) {
     setLoading(true);
     const result = await sendMagicLink(email);
     setLoading(false);
-    if (result.error) setError(result.error); else setNotice(t.magicSent);
+    if (result.error) setError(/network|failed to fetch|load failed|timeout/i.test(result.error) ? (language === "ar" ? "الاتصال بالخدمة متعذّر. جرّب التدريب المحلي أو أعد المحاولة." : "Connection unavailable. Try local practice or retry.") : result.error); else setNotice(t.magicSent);
   };
 
   const resendEmailVerification = async () => {
@@ -174,7 +174,7 @@ export default function Auth({ language, mode }: Props) {
     setLoading(true);
     const result = await resendVerification(email);
     setLoading(false);
-    if (result.error) setError(result.error); else setNotice(t.verificationResent);
+    if (result.error) setError(/network|failed to fetch|load failed|timeout/i.test(result.error) ? (language === "ar" ? "الاتصال بالخدمة متعذّر. جرّب التدريب المحلي أو أعد المحاولة." : "Connection unavailable. Try local practice or retry.") : result.error); else setNotice(t.verificationResent);
   };
 
   const Arrow = rtl ? ArrowLeft : ArrowRight;
@@ -189,6 +189,7 @@ export default function Auth({ language, mode }: Props) {
         <span className="fahim-icon-tile"><LockKeyhole className="h-5 w-5" /></span>
         <h2 className="mt-7 text-3xl font-black leading-[1.3] text-[var(--text)] sm:text-4xl">{heading}</h2>
         <p className="mt-3 text-base leading-8 text-[var(--muted)]">{subtitle}</p>
+        <Link className="mt-4 inline-flex min-h-11 items-center font-bold underline" to="/practice">{language === 'ar' ? 'ابدأ تدريبًا من غير حساب' : 'Practice without an account'}</Link>
         {!configured && <div role="alert" className="fahim-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.notConfigured}</div>}
         {sessionExpired && <div role="status" className="fahim-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.sessionExpired}</div>}
         {mode === 'reset' && <RecoveryStatus state={recoveryState} remainingSeconds={remainingSeconds} language={language} />}

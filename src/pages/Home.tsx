@@ -4,23 +4,18 @@ import { useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   BookOpenCheck,
   Bot,
   BrainCircuit,
-  Check,
   ChevronDown,
   FileCheck2,
   FolderInput,
-  GraduationCap,
   PlaySquare,
   RefreshCcw,
   Search,
-  ShieldCheck,
   Target,
 } from "lucide-react";
 import { courseCatalog } from "@/data/courseCatalog";
-import { publicPlans } from "@/config/plans";
 
 type Language = "ar" | "en";
 
@@ -111,14 +106,14 @@ const faqs = [
   {
     arQ: "هل أستطيع استخدام الأدوات قبل التسجيل؟",
     enQ: "Can I use the tools before signing up?",
-    arA: "يمكنك مشاهدة الجولة والمسارات والعينة. الاستخدام الحقيقي يبدأ بحساب حتى تُربط الملفات والمحاولات والمراجعات بك بأمان.",
-    enA: "You can view the tour, paths, and sample. Real use starts with an account so files, attempts, and reviews stay securely linked to you.",
+    arA: "تقدر تحل أسئلة وتعمل خطة للامتحان من غير تسجيل. المساعد الذكي ومزامنة التقدّم محتاجين جلسة متصلة.",
+    enA: "Try questions and plan an exam without registering. The AI tutor and cloud progress need a connected session.",
   },
   {
     arQ: "هل التجربة تحتاج بطاقة؟",
     enQ: "Does the trial require a card?",
-    arA: "لا. التجربة الكاملة 30 يومًا دون بطاقة، ولا يحدث أي خصم تلقائي.",
-    enA: "No. The full trial is 30 days with no card and no automatic charge.",
+    arA: "لا، التدريب مجاني. راجع صفحة الأسعار لمعرفة الخطط المتاحة.",
+    enA: "No. Practice is free. Check Pricing for available plans.",
   },
   {
     arQ: "هل إجابات الذكاء الاصطناعي موثقة دائمًا؟",
@@ -158,16 +153,16 @@ export default function Home({ language }: { language: Language }) {
               ? "جرّب سؤال، واشرح سبب إجابتك. هنعرف مع بعض إيه اللي محتاج توضيح، ونرجع له في المراجعة."
               : "Try a question and explain your answer. Find the step that needs work, then revisit it in your next review."}</p>
             <div className="rs-actions">
-              <Link to="/quiz-lab" className="atlas-primary">
-                {rtl ? "ابدأ تقييمك" : "Start assessment"}<Arrow aria-hidden="true" size={18} />
+              <Link to="/practice" className="atlas-primary">
+                {rtl ? "جرّب سؤالًا الآن" : "Try a question"}<Arrow aria-hidden="true" size={18} />
               </Link>
-              <Link to="/showcase" className="atlas-secondary">
-                <PlaySquare aria-hidden="true" size={18} />{rtl ? "شاهد مثالًا" : "See an example"}
+              <Link to="/practice?plan=1" className="atlas-secondary">
+                <PlaySquare aria-hidden="true" size={18} />{rtl ? "خطّط للامتحان" : "Plan your exam"}
               </Link>
             </div>
             <small>{OPEN_JUDGE_MODE
               ? rtl ? "جلسة زائر على المتصفح ده. مسح بياناته ممكن يضيّع وصولك للتقدّم." : "Guest session on this browser. Clearing site data can lose access to progress."
-              : rtl ? "المثال متاح للجميع. سجّل دخولك لحفظ تقدّمك." : "Preview freely. Sign in to save your progress."}</small>
+              : rtl ? "التدريب فوري من غير حساب. سجّل دخولك لحفظ تقدّم المسارات." : "Practice without an account. Sign in for course progress."}</small>
           </div>
           <div className="rs-example"><ProductPreview language={language} /></div>
         </div>
@@ -197,8 +192,8 @@ export default function Home({ language }: { language: Language }) {
           number="01"
           title={
             rtl
-              ? "ليست مجموعة أدوات. إنها عملية تعلم كاملة."
-              : "Not a toolbox. A complete learning process."
+              ? "عايز تذاكر إزاي؟"
+              : "How would you like to study?"
           }
           body={
             rtl
@@ -231,78 +226,13 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="border-y border-[var(--band)] bg-[var(--paper)]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <SectionHeader
-            number="02"
-            title={
-              rtl
-                ? "الخطأ لا يختفي. يتحول إلى أصل تعليمي."
-                : "Mistakes do not disappear. They become learning assets."
-            }
-            body={
-              rtl
-                ? "Mistake Portfolio يحفظ المحاولة وسبب الالتباس والتدخل والنسخة المصححة حتى ترى كيف تغيّر فهمك."
-                : "The Mistake Portfolio keeps the attempt, misconception, intervention, and corrected version so growth is visible."
-            }
-          />
-          <div className="mt-10 grid gap-4 lg:grid-cols-[.8fr_1.2fr]">
-            <article className="border border-[color-mix(in_srgb,var(--vermilion)_35%,var(--border))] bg-[color-mix(in_srgb,var(--vermilion)_10%,var(--panel))] p-6 text-[var(--text)]">
-              <p className="text-[9px] font-black tracking-widest">
-                ATTEMPT 01
-              </p>
-              <h3 className="mt-4 text-xl font-black">
-                {rtl
-                  ? "طبقت القانون الصحيح على الحالة الخطأ."
-                  : "The correct formula was used for the wrong condition."}
-              </h3>
-              <p className="mt-3 text-sm leading-7">
-                {rtl
-                  ? "نمط الالتباس: الخلط بين السرعة المتوسطة واللحظية."
-                  : "Misconception: confusing average and instantaneous velocity."}
-              </p>
-            </article>
-            <article className="border border-[color-mix(in_srgb,var(--nile)_35%,var(--border))] bg-[color-mix(in_srgb,var(--nile)_10%,var(--panel))] p-6 text-[var(--text)]">
-              <p className="text-[9px] font-black tracking-widest">
-                INTERVENTION → EVIDENCE
-              </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                {[
-                  [
-                    rtl ? "تدخل" : "Intervention",
-                    rtl ? "مثال مضاد بخط زمني" : "Counterexample on a timeline",
-                  ],
-                  [
-                    rtl ? "إعادة المحاولة" : "Retry",
-                    rtl
-                      ? "حل دون تلميح في 3:40"
-                      : "Solved without hint in 3:40",
-                  ],
-                  [
-                    rtl ? "الدليل" : "Evidence",
-                    rtl
-                      ? "المفهوم متقن مبدئيًا؛ مراجعة بعد 3 أيام"
-                      : "Initial mastery; review in 3 days",
-                  ],
-                ].map(([title, body]) => (
-                  <div key={title} className="border-s-2 border-[#5236ab] ps-3">
-                    <strong className="text-xs">{title}</strong>
-                    <p className="mt-1 text-xs leading-6">{body}</p>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeader
-          number="03"
+          number="02"
           title={
             rtl
-              ? "مسارات موجودة، لكن المشاهدة ليست الإنجاز."
-              : "Courses exist, but watching is not the outcome."
+              ? "اختار مسار يناسب هدفك"
+              : "Find your next course"
           }
           body={
             rtl
@@ -359,101 +289,10 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section className="border-y border-[var(--band)] bg-[#2d2066] text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-20">
-          {[
-            [
-              GraduationCap,
-              rtl ? "المشروعات" : "Projects",
-              rtl
-                ? "سؤال واضح، روبرك، نسخ، مراجعة، ودليل على التحسن."
-                : "A clear brief, rubric, versions, review, and evidence of improvement.",
-            ],
-            [
-              BadgeCheck,
-              rtl ? "شهادة إتمام قابلة للتحقق" : "Verifiable completion",
-              rtl
-                ? "لا تُصدر إلا بعد تقييم الشروط؛ ليست اعتمادًا أكاديميًا."
-                : "Issued only after requirements are checked; not academic accreditation.",
-            ],
-            [
-              ShieldCheck,
-              rtl ? "حدود خصوصية حقيقية" : "Real privacy boundaries",
-              rtl
-                ? "المدرس وولي الأمر يحصلان على ما يلزم للدعم، لا نسخًا من المحادثات الخاصة."
-                : "Teachers and parents get what is needed for support—not copies of private conversations.",
-            ],
-          ].map(([Icon, title, body]) => {
-            const CardIcon = Icon as typeof GraduationCap;
-            return (
-              <article key={String(title)}>
-                <CardIcon className="h-7 w-7 text-[#ffce57]" />
-                <h2 className="mt-6 text-2xl font-black">{String(title)}</h2>
-                <p className="mt-3 text-sm leading-8 text-blue-100">
-                  {String(body)}
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <SectionHeader
-          number="04"
-          title={
-            rtl
-              ? "سعر مصري واضح، وتجربة تكفي لاتخاذ قرار."
-              : "Clear Egyptian pricing and enough time to decide."
-          }
-          body={
-            rtl
-              ? "Plus يبدأ بـ49 جنيهًا شهريًا كسعر إطلاق، مع خطة مجانية دائمة. لا تحتاج بطاقة لبدء الثلاثين يومًا."
-              : "Plus launches at EGP 49/month, with a permanent Free plan. No card is required for the 30 days."
-          }
-        />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {publicPlans.map((plan) => (
-            <article
-              key={plan.code}
-              className={`border p-6 ${plan.code === "plus_annual" ? "border-[#2d2066] bg-[#2d2066] text-white shadow-[6px_6px_0_#ffce57]" : "border-[var(--border)] bg-[var(--panel)] text-[var(--text)]"}`}
-            >
-              <p
-                className={`text-[9px] font-black tracking-widest ${plan.code === "plus_annual" ? "text-[#ffce57]" : "text-[#D95D39]"}`}
-              >
-                {plan.launchPrice ? "LAUNCH PRICE" : "FREE FOREVER"}
-              </p>
-              <h3 className="mt-4 text-xl font-black">{plan.name[language]}</h3>
-              <p className="mt-5 text-4xl font-black">
-                {plan.priceEgp}{" "}
-                <span className="text-sm">{rtl ? "جنيه" : "EGP"}</span>
-              </p>
-              <ul className="mt-5 space-y-2">
-                {plan.features.slice(0, 2).map((feature) => (
-                  <li
-                    key={feature.en}
-                    className={`flex items-start gap-2 text-xs leading-6 ${plan.code === "plus_annual" ? "text-blue-100" : "text-[var(--muted)]"}`}
-                  >
-                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--nile)]" />
-                    {feature[language]}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <div className="mt-8 text-center">
-          <Link to="/pricing" className="atlas-primary justify-center">
-            {rtl ? "قارن الخطط بشفافية" : "Compare plans clearly"}
-            <Arrow className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
       <section className="border-y border-[var(--border)] bg-[var(--paper)]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <SectionHeader
-            number="05"
+            number="03"
             title={
               rtl
                 ? "أسئلة مهمة قبل أن تبدأ."
@@ -478,38 +317,6 @@ export default function Home({ language }: { language: Language }) {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[.55fr_1fr] lg:items-center lg:px-8 lg:py-24">
-        <img
-          src="/images/founder/marwan-abdelghaffar.webp"
-          alt={
-            rtl
-              ? "مروان عبد الغفار، مؤسس رسّخلي"
-              : "Marwan Abdelghaffar, founder of Rassikhli"
-          }
-          width="800"
-          height="800"
-          loading="lazy"
-          className="aspect-square w-full border border-[var(--band)] object-cover shadow-[8px_8px_0_#ffce57]"
-        />
-        <div>
-          <p className="atlas-section-number">06 / FOUNDER</p>
-          <h2 className="atlas-display mt-5 text-4xl sm:text-6xl">
-            {rtl
-              ? "بناه مهندس تعلّم آلي بدأ من سؤال تعليمي حقيقي."
-              : "Built by an AI engineer starting from a real learning problem."}
-          </h2>
-          <p className="mt-5 text-sm leading-8 text-[var(--muted)]">
-            {rtl
-              ? "مروان عبد الغفار يجمع بين هندسة الذكاء الاصطناعي، التعلّم العميق، الحوسبة الكمية، بناء المنتجات، وقيادة مجتمعات المطورين. رسّخلي مبني على اعتقاد بسيط: التعلّم يجب أن ينتج دليلًا، لا نشاطًا فقط."
-              : "Marwan Abdelghaffar works across AI engineering, deep learning, quantum computing, product building, and developer communities. Rassikhli is built on one belief: learning should produce evidence, not just activity."}
-          </p>
-          <Link to="/about" className="atlas-secondary mt-7">
-            {rtl ? "قصة رسّخلي والمؤسس" : "The Rassikhli and founder story"}
-            <Arrow className="h-4 w-4" />
-          </Link>
         </div>
       </section>
 

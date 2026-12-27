@@ -73,3 +73,28 @@ html[lang="en"] .fahim-os .rs-message h1 { font-size: clamp(2rem, 4vw, 4rem); le
 @media (min-width: 375px) and (max-width: 640px) {
   .fahim-navigation .fahim-brand-lockup .fahim-v32-copy { display: grid; }
 }
+.rs-study { max-width: 50rem; margin: auto; padding: clamp(1.25rem, 4vw, 3.2rem) 1rem; overflow-wrap: anywhere; }
+.rs-study h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); margin: .75rem 0; }
+.rs-study h2 { font-size: clamp(1.15rem, 2vw, 1.5rem); margin-block: 1rem; line-height: 1.65; }
+.rs-study p, .rs-study li { line-height: 1.85; color: var(--muted); }
+.rs-study nav,.rs-answers { display: flex; gap: .5rem; margin: 1.25rem 0; }
+.rs-study nav button,.rs-answers button { flex: 1; display: flex; justify-content: center; align-items: center; gap: .45rem; min-height: 3.3rem; border-radius: 1rem; border: 1px solid var(--border); font-weight: 750; background: var(--panel); color: var(--text); }
+.rs-study nav svg { width: 1.1rem; }
+.rs-study button[aria-pressed=true] { background: #5535b8; color: #fff; }
+.rs-study button:focus-visible,.rs-answers button:enabled:hover { outline: 3px solid var(--brand-secondary); outline-offset: 2px; }
+.rs-sheet { padding: clamp(1rem, 4vw, 2.25rem); border: 1px solid var(--border); border-radius: 1.5rem; background: var(--panel); box-shadow: var(--shadow-md); }
+.rs-meter { display: flex; justify-content: space-between; color: var(--brand-secondary); }
+.rs-study progress { width:100%; height: .65rem; accent-color: #5535b8; }
+.rs-sheet pre { padding: 1rem; background:#21154c; color:#8bffc4; border-radius: .8rem; }
+.rs-note { padding: 1rem; border-inline-start: 4px solid var(--brand-secondary); border-radius: .6rem; background: var(--soft); margin-block: 1rem; break-inside: avoid; }
+.rs-sheet .atlas-primary { margin-block-start: .8rem; }
+.rs-sheet form, .rs-sheet label { display: grid; gap: .55rem; font-weight: 700; min-width:0; }
+.rs-sheet label { margin-bottom: .6rem; }
+.rs-sheet input, .rs-sheet textarea { min-width: 0; width: 100%; background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius: .8rem; padding: .8rem; }
+.rs-sheet ul { list-style: disc; padding-inline-start: 1.2rem; margin-block-start: 1rem; }
+@media (max-width: 480px) { .rs-study nav button { font-size:.86rem; } .rs-study .rs-actions > * { width:100%; } }
+@media print {
+  body:has(.rs-schedule) :is(.fahim-navigation,footer,.rs-study header,.rs-study nav,.rs-study form,.rs-actions,button,.skip-link) { display:none !important; }
+  body:has(.rs-schedule),.rs-study:has(.rs-schedule) * { background:white!important; color:black!important; box-shadow:none!important; }
+  .rs-study:has(.rs-schedule),.rs-study:has(.rs-schedule) .rs-sheet { padding:0; border:0; }
+}

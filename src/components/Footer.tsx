@@ -25,6 +25,7 @@ export default function Footer({ language }: { language: "ar" | "en" }) {
     {
       title: rtl ? "الثقة" : "Trust",
       links: [
+        [rtl ? "غرفة الأدلة" : "Evidence", "/evidence"],
         [rtl ? "مركز الثقة" : "Trust Center", "/trust"],
         [rtl ? "الخصوصية" : "Privacy", "/privacy"],
         [rtl ? "شروط الاستخدام" : "Terms", "/terms"],
@@ -53,7 +54,7 @@ export default function Footer({ language }: { language: "ar" | "en" }) {
           </p>
           <p className="mt-2 flex items-center gap-2 text-xs text-blue-300">
             <MapPin className="h-4 w-4" />
-            {rtl ? "دخول مفتوح · جلسة خاصة لكل جهاز · القاهرة، مصر" : "Open access · private session per device · Cairo, Egypt"}
+            {rtl ? "التدريب متاح من غير تسجيل · القاهرة، مصر" : "Practice without signing up · Cairo, Egypt"}
           </p>
         </div>
         {groups.map((group) => (

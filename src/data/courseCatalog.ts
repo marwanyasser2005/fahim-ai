@@ -25,11 +25,9 @@ export type Course = {
   title: LocalizedText;
   description: LocalizedText;
   category: LocalizedText;
-  categoryKey: 'programming' | 'ai' | 'data' | 'web' | 'robotics' | 'iot';
+  categoryKey: 'programming' | 'ai' | 'data' | 'web' | 'robotics' | 'iot' | 'science';
   level: CourseLevel;
   weeks: number;
-  rating: number;
-  learners: number;
   image: string;
   outcomes: LocalizedText[];
   alignment: LocalizedText[];
@@ -45,7 +43,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'python-foundations', title: text('أساسيات البرمجة مع Python', 'Programming foundations with Python'),
     description: text('مسار عملي يبدأ من التفكير الخوارزمي وينتهي ببناء برنامج يحل مشكلة حقيقية من مشكلات STEM.', 'A hands-on path from computational thinking to a Python program that solves a real STEM problem.'),
-    category: text('البرمجة', 'Programming'), categoryKey: 'programming', level: 'beginner', weeks: 8, rating: 4.9, learners: 3500,
+    category: text('البرمجة', 'Programming'), categoryKey: 'programming', level: 'beginner', weeks: 8,
     image: 'https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('تحويل المشكلة إلى خطوات قابلة للتنفيذ', 'Turn a problem into executable steps'), text('استخدام الأنواع والشروط والحلقات والدوال', 'Use types, conditions, loops, and functions'), text('اختبار وتصحيح برنامج Python', 'Test and debug a Python program')],
     alignment: [text('التفكير المنطقي وحل المشكلات', 'Logical reasoning and problem solving'), text('تطبيقات الرياضيات والفيزياء', 'Mathematics and physics applications')],
@@ -60,7 +58,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'machine-learning-science', title: text('تعلم الآلة للعلوم', 'Machine learning for science'),
     description: text('تعلّم دورة العمل الصحيحة للبيانات وابنِ نموذجًا يفسّر ويتنبأ بدل التعامل مع الذكاء الاصطناعي كصندوق أسود.', 'Learn a sound data workflow and build an interpretable predictive model instead of treating AI as a black box.'),
-    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'intermediate', weeks: 9, rating: 4.8, learners: 1600,
+    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'intermediate', weeks: 9,
     image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('إعداد البيانات وتجنب تسربها', 'Prepare data and prevent leakage'), text('اختيار مقياس تقييم مناسب', 'Choose an appropriate evaluation metric'), text('تفسير أخطاء النموذج وحدوده', 'Explain model errors and limitations')],
     alignment: [text('الإحصاء والاحتمالات', 'Statistics and probability'), text('المنهج العلمي وتصميم التجربة', 'Scientific method and experimental design')],
@@ -75,7 +73,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'arabic-nlp', title: text('معالجة اللغة الطبيعية العربية', 'Arabic natural language processing'),
     description: text('من تمثيل النص إلى Transformers مع اهتمام خاص بخصائص العربية وتقييم النماذج بإنصاف.', 'From text representation to Transformers, with special attention to Arabic and fair model evaluation.'),
-    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'advanced', weeks: 10, rating: 4.8, learners: 1300,
+    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'advanced', weeks: 10,
     image: 'https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('تهيئة النص العربي وتمثيله', 'Normalize and represent Arabic text'), text('استخدام Transformers لمهمة لغوية', 'Use Transformers for an NLP task'), text('تقييم الجودة والانحياز', 'Evaluate quality and bias')],
     alignment: [text('اللغة العربية وتحليل النص', 'Arabic language and text analysis'), text('الإحصاء التطبيقي', 'Applied statistics')],
@@ -90,7 +88,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'computer-vision', title: text('الرؤية الحاسوبية', 'Computer vision'),
     description: text('افهم الصورة كبيانات، طبّق المعالجة الكلاسيكية، ثم درّب نظام كشف مع تحليل دقيق للأخطاء.', 'Understand images as data, apply classical processing, then build an object detector with rigorous error analysis.'),
-    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'advanced', weeks: 11, rating: 4.9, learners: 1100,
+    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'advanced', weeks: 11,
     image: 'https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('معالجة الصور باستخدام OpenCV', 'Process images with OpenCV'), text('تفسير الالتفاف والشبكات البصرية', 'Explain convolution and vision networks'), text('قياس أخطاء الكشف عمليًا', 'Measure detection errors in practice')],
     alignment: [text('البصريات والتمثيل الهندسي', 'Optics and geometric representation'), text('الاحتمالات وتحليل القياس', 'Probability and measurement analysis')],
@@ -105,7 +103,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'iot-systems', title: text('إنترنت الأشياء والأنظمة الذكية', 'IoT and intelligent systems'),
     description: text('ابنِ منظومة حساس آمنة من القياس حتى لوحة المتابعة مع التفكير في الطاقة والخصوصية والاعتمادية.', 'Build a secure sensor system from measurement to dashboard, considering power, privacy, and reliability.'),
-    category: text('إنترنت الأشياء', 'Internet of Things'), categoryKey: 'iot', level: 'intermediate', weeks: 7, rating: 4.7, learners: 1500,
+    category: text('إنترنت الأشياء', 'Internet of Things'), categoryKey: 'iot', level: 'intermediate', weeks: 7,
     image: 'https://images.pexels.com/photos/163100/circuit-circuit-board-resistor-computer-163100.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('قراءة الحساسات ومعايرة القياس', 'Read sensors and calibrate measurements'), text('تصميم اتصال آمن للأجهزة', 'Design secure device communication'), text('بناء لوحة متابعة للبيانات', 'Build a telemetry dashboard')],
     alignment: [text('الكهرباء والإلكترونيات', 'Electricity and electronics'), text('القياس والطاقة', 'Measurement and energy')],
@@ -120,7 +118,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'data-science-python', title: text('علوم البيانات مع Python', 'Data science with Python'),
     description: text('حوّل البيانات الخام إلى قصة قابلة للتحقق باستخدام Pandas وNumPy والتصور وتحليل عدم اليقين.', 'Turn raw data into a verifiable story using Pandas, NumPy, visualization, and uncertainty analysis.'),
-    category: text('علوم البيانات', 'Data science'), categoryKey: 'data', level: 'intermediate', weeks: 9, rating: 4.8, learners: 2300,
+    category: text('علوم البيانات', 'Data science'), categoryKey: 'data', level: 'intermediate', weeks: 9,
     image: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('تنظيف وجدولة البيانات', 'Clean and reshape data'), text('اختيار تصور لا يضلل', 'Choose honest visualizations'), text('عرض استنتاج مدعوم بالأدلة', 'Present an evidence-backed conclusion')],
     alignment: [text('الإحصاء الوصفي والاستدلالي', 'Descriptive and inferential statistics'), text('البحث وتحليل المصادر', 'Research and source analysis')],
@@ -135,7 +133,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'robotics-arduino', title: text('مقدمة في الروبوتات', 'Introduction to robotics'),
     description: text('ادمج الميكانيكا والإلكترونيات والبرمجة لبناء روبوت يتفاعل مع البيئة بأمان.', 'Combine mechanics, electronics, and programming to build a robot that safely interacts with its environment.'),
-    category: text('الروبوتات', 'Robotics'), categoryKey: 'robotics', level: 'beginner', weeks: 6, rating: 4.8, learners: 1900,
+    category: text('الروبوتات', 'Robotics'), categoryKey: 'robotics', level: 'beginner', weeks: 6,
     image: 'https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('توصيل وقراءة مكونات Arduino', 'Wire and read Arduino components'), text('برمجة قرار حركي بسيط', 'Program a simple motion decision'), text('اختبار نموذج روبوتي وتوثيقه', 'Test and document a robot prototype')],
     alignment: [text('الميكانيكا والحركة', 'Mechanics and motion'), text('الدوائر والتحكم', 'Circuits and control')],
@@ -150,7 +148,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'full-stack-web', title: text('تطوير الويب الاحترافي', 'Professional web development'),
     description: text('ابنِ تطبيق ويب سريعًا ومتاحًا وآمنًا باستخدام React وواجهات API وقاعدة بيانات مع نشر إنتاجي.', 'Build a fast, accessible, secure web app with React, APIs, a database, and a production deployment.'),
-    category: text('تطوير الويب', 'Web development'), categoryKey: 'web', level: 'intermediate', weeks: 10, rating: 4.9, learners: 3100,
+    category: text('تطوير الويب', 'Web development'), categoryKey: 'web', level: 'intermediate', weeks: 10,
     image: 'https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('بناء واجهة React متاحة', 'Build an accessible React interface'), text('تصميم API وقاعدة بيانات', 'Design an API and database'), text('اختبار ونشر تطبيق إنتاجي', 'Test and ship a production app')],
     alignment: [text('تصميم النظم وحل المشكلات', 'Systems design and problem solving'), text('الهوية الرقمية وأمن المعلومات', 'Digital identity and security')],
@@ -165,7 +163,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'applied-ai', title: text('الذكاء الاصطناعي التطبيقي', 'Applied artificial intelligence'),
     description: text('صمّم منتجًا مدعومًا بالذكاء الاصطناعي من تعريف المشكلة حتى التقييم والمراقبة والمسؤولية.', 'Design an AI-powered product from problem framing through evaluation, monitoring, and responsible use.'),
-    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'advanced', weeks: 12, rating: 4.9, learners: 2100,
+    category: text('الذكاء الاصطناعي', 'Artificial intelligence'), categoryKey: 'ai', level: 'advanced', weeks: 12,
     image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('اختيار حل AI مناسب للمشكلة', 'Select an appropriate AI approach'), text('بناء مجموعة تقييم واقعية', 'Build a realistic evaluation set'), text('تحديد المخاطر وخطة المراقبة', 'Define risks and a monitoring plan')],
     alignment: [text('التفكير النقدي والمنهج العلمي', 'Critical thinking and scientific method'), text('الأخلاقيات والمواطنة الرقمية', 'Ethics and digital citizenship')],
@@ -183,7 +181,7 @@ export const courseCatalog: Course[] = [
     // supabase/migrations/20260915010000_course_completion_v1.sql exactly.
     id: 'physics-force-motion', title: text('أساسيات الفيزياء: القوة والحركة', 'Physics foundations: force and motion'),
     description: text('مسار قصير يعالج أشهر خطأ مفاهيمي في الميكانيكا — الخلط بين السرعة والتسارع — وينتهي بتقييم يُصحَّح على الخادم وشهادة إتمام موثّقة.', 'A short path that targets the most common mechanics misconception — confusing velocity with acceleration — ending in a server-graded assessment and a verifiable completion credential.'),
-    category: text('العلوم', 'Science'), categoryKey: 'data', level: 'beginner', weeks: 1, rating: 4.9, learners: 480,
+    category: text('العلوم', 'Science'), categoryKey: 'science', level: 'beginner', weeks: 1,
     image: 'https://images.pexels.com/photos/60582/newton-s-cradle-balls-sphere-action-60582.jpeg?auto=compress&cs=tinysrgb&w=1200',
     outcomes: [text('التمييز بين السرعة والتسارع والقوة', 'Tell velocity, acceleration, and force apart'), text('تفسير أثر الكتلة في العلاقة F = ma', 'Explain how mass changes F = ma'), text('تطبيق المفهوم على موقف جديد غير مألوف', 'Apply the concept to an unfamiliar situation')],
     alignment: [text('ميكانيكا المرحلة الثانوية', 'Secondary-school mechanics'), text('المنهج العلمي: فرضية ثم دليل', 'Scientific method: hypothesis then evidence')],
