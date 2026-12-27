@@ -1,8 +1,8 @@
-# Fahim Architecture and Trust Boundaries
+# Takhta Architecture and Trust Boundaries
 
 ## System shape
 
-Fahim is a React/TypeScript progressive web application deployed on Vercel. Server APIs own secret integrations and integrity-sensitive operations. Supabase owns authentication, PostgreSQL data, storage, realtime behavior and Row Level Security.
+Takhta is a React/TypeScript progressive web application deployed on Vercel. Server APIs own secret integrations and integrity-sensitive operations. Supabase owns authentication, PostgreSQL data, storage, realtime behavior and Row Level Security.
 
 ```mermaid
 flowchart TB
@@ -37,6 +37,27 @@ flowchart TB
   PWA --> STORAGE
 ```
 
+## Exam engine
+
+`src/exam/` is plain TypeScript with no network, AI, or React dependency, so the core product works offline and costs nothing per question.
+
+| File | Owns |
+|---|---|
+| `concepts.ts` | Topics and their prerequisite graph |
+| `bank/*.ts` | Question templates. A seed rebuilds the exact question, so only the id is stored |
+| `slips.ts` | Named thinking errors. Every wrong option points at one |
+| `engine.ts` | 3PL ability estimate, knowledge tracing, item selection, root cause, mock papers |
+| `essay.ts` | Line-by-line marking with error carried forward |
+| `plan.ts` | Daily plan and FSRS review dates |
+| `mistakes.ts`, `paper.ts` | Open mistakes, and printable papers with versions and keys |
+| `bankReview.ts` | Teacher verdicts on the bank, kept on the device and exported |
+| `classShare.ts` | Opt-in class summary: a band per topic, never answers or marks |
+| `store.ts`, `sync.ts` | Device storage, and merge with `exam_progress` by attempt id |
+
+Class sharing goes through four RPCs (`20261227000000`). A teacher cannot read a student’s row, and `class_exam_signal_v1` stays silent about any group smaller than three.
+
+Attempts are append-only: two devices merge without conflict. Guest progress moves to the first account that signs in on the device.
+
 ## Domain ownership
 
 - `learning_sessions` is the aggregate root for a concept attempt.
@@ -60,7 +81,7 @@ flowchart TB
 ## Reliability model
 
 - AI requests use provider-neutral routing and failover, bounded by a per-request deadline budget that stays inside the platform function limit. Token usage and estimated cost are recorded on every chat and quiz generation.
-- Public judging does not depend on authentication or an AI provider.
+- Exam practice does not depend on authentication, a server, or an AI provider.
 - Health, security, load and production smoke scripts are part of the repository. `/api/health?mode=live` is a no-I/O liveness probe; `/api/health?mode=ready` probes PostgREST and reports `503` with `status: not_ready` when a dependency is down.
 - Every API response emits one structured JSON log line carrying the request id, route, method, status and duration, so a reported failure can be correlated to an invocation. Degradation to per-instance rate-limit buckets, and AI provider exhaustion with its attempts, are logged as alertable events.
 - Local-first interaction prevents avoidable UI blocking. Records that sync through Supabase: learning sessions, learning events, review items, conversations, and lesson progress for server-backed courses. Records that stay on the device: catalog course progress for the nine local-only paths, the Knowledge Vault (IndexedDB), and study-progress counters.
@@ -73,7 +94,8 @@ flowchart TB
 - Full scanned-document OCR evaluation.
 - Independent security assessment and documented incident exercises.
 - Institution-backed credential issuer operations.
-- No component or end-to-end test layer: nothing in the suite renders a React component or drives a browser journey.
+- Exam item difficulty is judged by the authors, not calibrated on learners. Content has not been reviewed by specialist teachers.
+- The exam bank covers the core of five subjects, not the full syllabus.
 - Exactly one catalog course is server-backed and therefore credential-eligible; the other nine paths record progress only on the device.
 - The manual transfer flow stays closed until an administrator publishes a verified payment destination, because the product refuses to display a placeholder account number.
 - Misconception diagnosis accuracy is unmeasured; the category is an unvalidated model label and no confidence value is reported for it.

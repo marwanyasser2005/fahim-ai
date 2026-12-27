@@ -2,7 +2,7 @@
  * Bayesian Knowledge Tracing — the P0 mastery model.
  *
  * Deterministic, zero-token algorithm: mastery is never computed by an LLM.
- * Parameters follow the Fahim vNext specification §34–37; the defaults are
+ * Parameters follow the Takhta vNext specification §34–37; the defaults are
  * starting points to be re-estimated per concept once real data exists.
  */
 

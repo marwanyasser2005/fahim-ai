@@ -27,7 +27,7 @@ export type Conversation = {
 
 import { readScopedJson, writeScopedJson } from '@/lib/userScope';
 
-const KEY = 'fahim-conversations-v2';
+const KEY = 'takhta-conversations-v2';
 
 const makeId = () => crypto.randomUUID();
 
@@ -62,7 +62,7 @@ export function conversationTitle(question: string) {
 }
 
 export function exportConversationMarkdown(conversation: Conversation) {
-  const body = conversation.messages.map((message) => `## ${message.role === 'user' ? 'Learner' : 'Fahim AI'}\n\n${message.text}`).join('\n\n---\n\n');
+  const body = conversation.messages.map((message) => `## ${message.role === 'user' ? 'Learner' : 'Takhta'}\n\n${message.text}`).join('\n\n---\n\n');
   return `# ${conversation.title}\n\n${body}\n`;
 }
 

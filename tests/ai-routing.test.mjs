@@ -32,7 +32,7 @@ afterEach(() => {
   });
 });
 
-describe('provider-neutral FAHIM routing', () => {
+describe('provider-neutral TAKHTA routing', () => {
   it('reports redundancy without returning provider or model names', () => {
     process.env.AGENT_ROUTER_API_KEY = 'test-router-secret';
     process.env.GEMINI_API_KEY = 'test-gemini-secret';

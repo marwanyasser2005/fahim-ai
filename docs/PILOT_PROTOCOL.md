@@ -1,8 +1,8 @@
-# Fahim Pilot and Measurement Protocol
+# Takhta Pilot and Measurement Protocol
 
 ## Objective
 
-Test whether Fahim improves verified understanding and delayed recall for one defined concept—not whether learners like a chatbot.
+Test whether Takhta improves verified understanding and delayed recall for one defined concept—not whether learners like a chatbot.
 
 ## Proposed cohort
 

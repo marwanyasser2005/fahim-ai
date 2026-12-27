@@ -1,4 +1,4 @@
-.fahim-chat {
+.tk-chat {
   height: calc(100dvh - var(--nav-height));
   min-height: 40rem;
   overflow: hidden;
@@ -158,12 +158,12 @@
 .chat-mobile-panel { width: min(88vw, 21rem); height: 100%; box-shadow: var(--shadow-xl); }
 .chat-mobile-close { position: absolute; inset-inline-end: .75rem; top: .75rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: .75rem; background: var(--panel); color: var(--text); }
 
-.prose-fahim { max-width: 46rem; font-size: .94rem; line-height: 1.95; }
-.prose-fahim h1, .prose-fahim h2, .prose-fahim h3 { font-family: var(--font-display-ar); font-weight: 760; }
-.prose-fahim a { display: inline-flex; align-items: baseline; gap: .25rem; }
-.prose-fahim a svg { width: .72rem; height: .72rem; flex: none; }
-.prose-fahim blockquote { display: grid; grid-template-columns: auto 1fr; gap: .65rem; border-inline-start: 0; border: 1px solid color-mix(in srgb, var(--nile) 25%, var(--border)); border-radius: var(--radius-card); background: color-mix(in srgb, var(--nile) 6%, var(--panel)); padding: .85rem 1rem; }
-.prose-fahim blockquote > svg { width: 1rem; margin-top: .25rem; color: var(--nile); }
+.prose-tk { max-width: 46rem; font-size: .94rem; line-height: 1.95; }
+.prose-tk h1, .prose-tk h2, .prose-tk h3 { font-family: var(--font-display-ar); font-weight: 760; }
+.prose-tk a { display: inline-flex; align-items: baseline; gap: .25rem; }
+.prose-tk a svg { width: .72rem; height: .72rem; flex: none; }
+.prose-tk blockquote { display: grid; grid-template-columns: auto 1fr; gap: .65rem; border-inline-start: 0; border: 1px solid color-mix(in srgb, var(--nile) 25%, var(--border)); border-radius: var(--radius-card); background: color-mix(in srgb, var(--nile) 6%, var(--panel)); padding: .85rem 1rem; }
+.prose-tk blockquote > svg { width: 1rem; margin-top: .25rem; color: var(--nile); }
 
 @media (min-width: 640px) {
   .chat-connection-badge { display: inline-flex; }
@@ -177,7 +177,7 @@
 }
 
 @media (max-width: 767px) {
-  .fahim-chat { height: calc(100dvh - var(--nav-height) - 5.25rem - env(safe-area-inset-bottom)); min-height: 34rem; }
+  .tk-chat { height: calc(100dvh - var(--nav-height) - 5.25rem - env(safe-area-inset-bottom)); min-height: 34rem; }
   .chat-topbar { min-height: 3.85rem; }
   .chat-icon-button { width: 2.6rem; height: 2.6rem; }
   .chat-topbar .chat-connection-badge { display: none; }

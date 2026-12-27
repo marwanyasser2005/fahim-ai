@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Activity, BookOpenCheck, BrainCircuit, ClipboardCheck, ShieldCheck, UsersRound } from 'lucide-react';
+import ClassExamSignal from '@/components/teacher/ClassExamSignal';
 import type { CockpitClass } from '@/lib/teacherCockpit';
 
 const misconceptionLabels: Record<string, { ar: string; en: string }> = {
@@ -23,7 +24,7 @@ export default function ClassSignalCard({ item, language, children }: { item: Co
   return <article className="teacher-class-card">
     <header>
       <div>
-        <p className="atlas-section-number">CLASS SIGNAL / {item.status.toUpperCase()}</p>
+        <p className="atlas-section-number">{rtl ? 'فصل' : 'Class'}</p>
         <h2>{item.title}</h2>
         <p>{[item.subject, item.academicYear].filter(Boolean).join(' · ') || (rtl ? 'فصل تعلّم موثّق' : 'Verified learning class')}</p>
       </div>
@@ -36,8 +37,8 @@ export default function ClassSignalCard({ item, language, children }: { item: Co
     </div>
     <section className="teacher-signal-section">
       <div className="flex items-center justify-between gap-4">
-        <div><p className="atlas-section-number">MISCONCEPTION ATLAS</p><h3>{rtl ? 'الأنماط التي تستحق تدخلًا صفّيًا' : 'Patterns that deserve a class intervention'}</h3></div>
-        <BrainCircuit className="h-6 w-6 text-[#D95D39]" />
+        <div><p className="atlas-section-number">{rtl ? 'أنماط الأخطاء' : 'Error patterns'}</p><h3>{rtl ? 'الأنماط التي تستحق تدخلًا صفّيًا' : 'Patterns that deserve a class intervention'}</h3></div>
+        <BrainCircuit className="h-6 w-6 text-[#cf2a27]" />
       </div>
       {item.misconceptions.length ? <div className="mt-5 space-y-3">
         {item.misconceptions.slice(0, 5).map((signal) => {
@@ -54,6 +55,7 @@ export default function ClassSignalCard({ item, language, children }: { item: Co
         <p>{rtl ? 'لن يظهر أي نمط قبل تكراره لدى 3 طلاب على الأقل. هذه ليست بيانات ناقصة؛ إنها حماية مقصودة للخصوصية.' : 'No pattern appears until it is shared by at least three learners. This is an intentional privacy boundary, not missing data.'}</p>
       </div>}
     </section>
+    <ClassExamSignal classId={item.id} language={language} />
     {children ? <footer className="teacher-class-actions">{children}</footer> : null}
   </article>;
 }

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useAuth } from '@/contexts/AuthContext';
 import { AUTH_SESSION_EXPIRED, getFreshSession, isExpiredJwtError, supabase } from '@/lib/supabase/client';
 import type { PlanCode } from '@/config/plans';
-import { OPEN_JUDGE_MODE } from '@/config/productMode';
+import { LAUNCH_FREE } from '@/config/productMode';
 
 export type AccessStatus = 'guest' | 'loading' | 'trialing' | 'active' | 'free' | 'setup_required';
 
@@ -58,7 +58,7 @@ const guestAccess: ProductAccess = {
   error: null,
 };
 
-const openJudgeAccess: ProductAccess = {
+const guestLearnerAccess: ProductAccess = {
   onboardingComplete: true,
   status: 'active',
   planCode: 'plus_annual',
@@ -118,11 +118,11 @@ export function ProductAccessProvider({ children }: { children: ReactNode }) {
     }
     const { data, error } = await supabase.rpc('current_access_v1');
     if (error) {
-      setAccess(OPEN_JUDGE_MODE
-        ? { ...openJudgeAccess, error: isExpiredJwtError(error) ? AUTH_SESSION_EXPIRED : 'Access verification is temporarily unavailable; open learner mode remains active.' }
+      setAccess(LAUNCH_FREE
+        ? { ...guestLearnerAccess, error: isExpiredJwtError(error) ? AUTH_SESSION_EXPIRED : 'Access verification is temporarily unavailable; open learner mode remains active.' }
         : { ...guestAccess, status: 'setup_required', error: isExpiredJwtError(error) ? AUTH_SESSION_EXPIRED : 'Product access is temporarily unavailable.' });
     } else {
-      setAccess(OPEN_JUDGE_MODE ? { ...normalizeAccess(data), onboardingComplete: true, canUseCore: true } : normalizeAccess(data));
+      setAccess(LAUNCH_FREE ? { ...normalizeAccess(data), onboardingComplete: true, canUseCore: true } : normalizeAccess(data));
     }
     loadedUserId.current = userId;
     setLoading(false);

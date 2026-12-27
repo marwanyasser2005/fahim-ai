@@ -20,7 +20,7 @@ export default function RichMessage({ text, language }: { text: string; language
       };
   const basic = <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{polished}</ReactMarkdown>;
   const hasMath = /\$[^$\n]+\$|\$\$[\s\S]+?\$\$/.test(polished);
-  return <div className="prose-fahim" lang={resolvedLanguage} dir={resolvedLanguage === 'ar' ? 'rtl' : 'ltr'}>
+  return <div className="prose-tk" lang={resolvedLanguage} dir={resolvedLanguage === 'ar' ? 'rtl' : 'ltr'}>
     {hasMath ? <Suspense fallback={basic}><MathMarkdown text={polished} components={components} /></Suspense> : basic}
   </div>;
 }

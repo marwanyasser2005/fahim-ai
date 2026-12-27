@@ -63,7 +63,7 @@ export default function Learning({ language }: LearningProps) {
   const Arrow = language === "ar" ? ArrowLeft : ArrowRight;
   return (
     <main className="min-h-[72vh] bg-[var(--surface)] pb-20">
-      <section className="atlas-grid border-b border-[var(--border)] bg-[var(--paper)] py-14 dark:bg-[#0b1116] sm:py-20">
+      <section className="atlas-grid border-b border-[var(--border)] bg-[var(--paper)] py-14 dark:bg-[#0a0f26] sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="atlas-kicker">
@@ -77,7 +77,7 @@ export default function Learning({ language }: LearningProps) {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              to="/ask-fahim"
+              to="/tutor"
               className="atlas-primary"
             >
               <BrainCircuit className="h-4 w-4" />

@@ -10,7 +10,7 @@ export interface StudyEvent {
   demo?: boolean;
 }
 
-const KEY = 'fahim-study-events-v1';
+const KEY = 'takhta-study-events-v1';
 
 export function getStudyEvents(): StudyEvent[] {
   const events = readScopedJson<StudyEvent[]>(KEY, []);
@@ -23,14 +23,14 @@ export function recordStudyAction(action: StudyAction, topic: string, opts?: { d
   const events = getStudyEvents();
   events.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, action, topic: cleanTopic, createdAt: new Date().toISOString(), ...(opts?.demo ? { demo: true } : {}) });
   writeScopedJson(KEY, events.slice(0, 100));
-  window.dispatchEvent?.(new Event('fahim-progress'));
+  window.dispatchEvent?.(new Event('takhta-progress'));
 }
 
 /** Remove labelled demo activity while keeping the learner's real history. */
 export function clearDemoStudyEvents() {
   const events = getStudyEvents().filter((event) => !event.demo);
   writeScopedJson(KEY, events);
-  window.dispatchEvent?.(new Event('fahim-progress'));
+  window.dispatchEvent?.(new Event('takhta-progress'));
 }
 
 export function getStudyStats() {

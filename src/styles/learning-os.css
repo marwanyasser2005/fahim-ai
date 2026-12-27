@@ -66,89 +66,89 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
-.fahim-os .fahim-auth-shell {
+.tk-os .tk-auth-shell {
   border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: var(--shadow-panel);
 }
-.fahim-os .fahim-auth-aside {
+.tk-os .tk-auth-aside {
   background: var(--brand-secondary);
   background-image: none;
 }
-.fahim-os .auth-input {
+.tk-os .auth-input {
   border-radius: 10px;
   background: var(--panel);
   border-color: var(--border-strong);
   font-size: 1rem;
 }
-.fahim-os .fahim-icon-tile {
+.tk-os .tk-icon-tile {
   border-radius: 10px;
   background: var(--soft);
   color: var(--brand-primary);
   box-shadow: none;
 }
-.fahim-os .fahim-navigation a[href="/register"] {
+.tk-os .tk-navigation a[href="/register"] {
   background: var(--brand-primary);
   background-image: none;
   box-shadow: none;
   border: 0;
   border-radius: 8px;
 }
-.dark .fahim-os .fahim-auth-aside {
+.dark .tk-os .tk-auth-aside {
   background: #242151;
 }
-.fahim-os .teacher-tabs button {
+.tk-os .teacher-tabs button {
   border-radius: 8px;
 }
-.fahim-os :is(.teacher-panel, .trust-promise-grid > section, .trust-effective) {
+.tk-os :is(.teacher-panel, .trust-promise-grid > section, .trust-effective) {
   border-radius: 14px;
   box-shadow: none;
   border-color: var(--border);
 }
-.fahim-os .mobile-dock {
+.tk-os .mobile-dock {
   background: var(--panel);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-panel);
 }
-.fahim-os .mobile-dock-primary {
+.tk-os .mobile-dock-primary {
   background: var(--brand-primary);
   color: white;
 }
-.fahim-os .next-action {
+.tk-os .next-action {
   border-inline-start: 3px solid var(--brand-primary);
 }
 html {
   background: var(--background-app);
 }
-.fahim-os {
+.tk-os {
   font-weight: 400;
 }
-.fahim-os :is(h1, h2, h3, h4) {
+.tk-os :is(h1, h2, h3, h4) {
   text-wrap: balance;
   letter-spacing: -0.025em;
 }
-html[lang="ar"] .fahim-os :is(h1, h2, h3, h4) {
+html[lang="ar"] .tk-os :is(h1, h2, h3, h4) {
   font-family: var(--font-display-ar);
   letter-spacing: 0;
   line-height: 1.5;
 }
-.fahim-os h1:is(.atlas-display, .workspace-title, .showcase-title),
-.fahim-os :is(.evidence-room-hero, .dashboard-hero) h1 {
+.tk-os h1:is(.atlas-display, .workspace-title, .showcase-title),
+.tk-os :is(.evidence-room-hero, .dashboard-hero) h1 {
   font-size: clamp(2.25rem, 4.2vw, 4.25rem);
   max-width: 22ch;
   font-weight: 700;
   line-height: 1.22;
 }
-html[lang="ar"] .fahim-os h1 {
+html[lang="ar"] .tk-os h1 {
   line-height: 1.5;
 }
-.fahim-os
+.tk-os
   :is(.atlas-kicker, .atlas-section-number, .section-kicker, .atlas-label) {
   font-size: 0.75rem;
   letter-spacing: 0.025em;
   font-weight: 600;
 }
-.fahim-os :is(.atlas-primary, .premium-button, .workspace-start) {
+.tk-os :is(.atlas-primary, .premium-button, .workspace-start) {
   min-height: 44px;
   border: 1px solid transparent;
   border-radius: var(--radius-control);
@@ -159,11 +159,11 @@ html[lang="ar"] .fahim-os h1 {
   font-weight: 600;
   transform: none;
 }
-.dark .fahim-os :is(.atlas-primary, .premium-button, .workspace-start) {
+.dark .tk-os :is(.atlas-primary, .premium-button, .workspace-start) {
   background: var(--brand-solid);
   color: var(--on-solid);
 }
-.fahim-os :is(.atlas-secondary, .premium-button-secondary) {
+.tk-os :is(.atlas-secondary, .premium-button-secondary) {
   min-height: 44px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
@@ -173,7 +173,7 @@ html[lang="ar"] .fahim-os h1 {
   font-size: 0.875rem;
   font-weight: 600;
 }
-.fahim-os
+.tk-os
   :is(
     .atlas-primary,
     .atlas-secondary,
@@ -183,7 +183,7 @@ html[lang="ar"] .fahim-os h1 {
   transform: none;
   filter: brightness(0.95);
 }
-.fahim-os :is(.atlas-field, .workspace-field) {
+.tk-os :is(.atlas-field, .workspace-field) {
   background: var(--panel);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-input);
@@ -191,29 +191,29 @@ html[lang="ar"] .fahim-os h1 {
   color: var(--text);
   box-shadow: none;
 }
-.fahim-os :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+.tk-os :is(input:not([type="checkbox"]):not([type="radio"]), select) {
   min-height: 44px;
 }
-.fahim-os :is(a, button, input, textarea, select, summary):focus-visible {
+.tk-os :is(a, button, input, textarea, select, summary):focus-visible {
   outline: 3px solid var(--brand-primary);
   outline-offset: 3px;
 }
-.fahim-os svg {
+.tk-os svg {
   flex-shrink: 0;
 }
-.fahim-os :is(.sidebar-link, .mobile-dock a, .source-drawer summary, .learning-state-badge) > svg {
+.tk-os :is(.sidebar-link, .mobile-dock a, .source-drawer summary, .learning-state-badge) > svg {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.fahim-os :is(.sidebar-link, .mobile-dock a) > svg {
+.tk-os :is(.sidebar-link, .mobile-dock a) > svg {
   width: 20px;
   height: 20px;
 }
-.fahim-os :is(.sidebar-link, .mobile-dock a) {
+.tk-os :is(.sidebar-link, .mobile-dock a) {
   min-height: 44px;
 }
-.fahim-os .sidebar-account > button {
+.tk-os .sidebar-account > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -221,19 +221,19 @@ html[lang="ar"] .fahim-os h1 {
   min-height: 44px;
   border-radius: var(--radius-control);
 }
-.fahim-os .sidebar-account > button:hover {
+.tk-os .sidebar-account > button:hover {
   color: var(--brand-primary);
   background: var(--soft);
 }
-.fahim-os .fahim-icon-tile > svg {
+.tk-os .tk-icon-tile > svg {
   width: 22px;
   height: 22px;
   stroke-width: 1.8;
 }
-.fahim-os :is(.atlas-grid, .workspace-hero::before, .workspace-hero::after) {
+.tk-os :is(.atlas-grid, .workspace-hero::before, .workspace-hero::after) {
   background-image: none;
 }
-.fahim-os
+.tk-os
   :is(
     .showcase-hero-card,
     .learning-panel,
@@ -251,33 +251,33 @@ html[lang="ar"] .fahim-os h1 {
   color: var(--text);
   box-shadow: var(--shadow-subtle);
 }
-.fahim-os :is(.showcase-hero, .workspace-hero, .evidence-room-hero) {
+.tk-os :is(.showcase-hero, .workspace-hero, .evidence-room-hero) {
   background: var(--surface);
   border-color: var(--border);
 }
-.fahim-os .workspace-hero::after {
+.tk-os .workspace-hero::after {
   display: none;
 }
-.fahim-os .workspace-progress-card :is(h2, p, strong, small),
-.fahim-os .workspace-recent-item p {
+.tk-os .workspace-progress-card :is(h2, p, strong, small),
+.tk-os .workspace-recent-item p {
   color: var(--text);
 }
-.fahim-os :is(.workspace-recent-item, .workspace-progress-stat) {
+.tk-os :is(.workspace-recent-item, .workspace-progress-stat) {
   background: var(--soft);
   border-color: var(--border);
 }
-.fahim-os .fahim-navigation {
+.tk-os .tk-navigation {
   background: var(--panel);
   backdrop-filter: none;
   border-bottom: 1px solid var(--border);
   box-shadow: none;
 }
-.fahim-brand-mark {
+.tk-brand-mark {
   box-shadow: none;
   background: transparent;
   border: 0;
 }
-.fahim-os .page-enter {
+.tk-os .page-enter {
   opacity: 1;
   filter: none;
   animation: os-enter 180ms ease-out;
@@ -314,7 +314,7 @@ html[lang="ar"] .fahim-os h1 {
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 13px 18px 13px 13px;
-  background: #fffdf8;
+  background: #ffffff;
   box-shadow: 3px 3px 0 color-mix(in srgb, var(--saffron) 88%, transparent);
 }
 .sidebar-brand-mark img { width: 34px; height: 34px; object-fit: contain; }
@@ -724,11 +724,11 @@ html[lang="ar"] .fahim-os h1 {
   font-size: 0.75rem;
   color: var(--evidence);
 }
-.fahim-os :is(.evidence-guard-section, .evidence-measurement-section) {
+.tk-os :is(.evidence-guard-section, .evidence-measurement-section) {
   background: var(--panel);
   color: var(--text);
 }
-.fahim-os
+.tk-os
   :is(
     .evidence-guard-head,
     .evidence-measurement-section,
@@ -737,7 +737,7 @@ html[lang="ar"] .fahim-os h1 {
   :is(h2, h3, strong) {
   color: var(--text);
 }
-.fahim-os
+.tk-os
   :is(
     .evidence-guard-head,
     .evidence-measurement-section,
@@ -804,26 +804,26 @@ html[lang="ar"] .fahim-os h1 {
   line-height: 1.85;
   color: var(--muted);
 }
-.fahim-os .evidence-node {
+.tk-os .evidence-node {
   min-width: 0;
 }
-.fahim-os .evidence-node-label {
+.tk-os .evidence-node-label {
   font-size: 0.75rem;
 }
-.fahim-os .evidence-graph {
+.tk-os .evidence-graph {
   flex-wrap: wrap;
   gap: 12px;
 }
-.fahim-os .evidence-node-marker {
+.tk-os .evidence-node-marker {
   box-shadow: none;
 }
-.fahim-os .showcase-title {
+.tk-os .showcase-title {
   max-width: 20ch;
 }
-.fahim-os .showcase-hero-card {
+.tk-os .showcase-hero-card {
   padding: 24px;
 }
-.fahim-os .guard-exclusions {
+.tk-os .guard-exclusions {
   background: var(--soft);
   border-color: var(--border);
   color: var(--text);
@@ -845,13 +845,13 @@ html[lang="ar"] .fahim-os h1 {
     background: var(--panel);
     overflow-y: auto;
   }
-  .has-product-sidebar .fahim-navigation nav > a:first-child {
+  .has-product-sidebar .tk-navigation nav > a:first-child {
     display: none;
   }
-  .has-product-sidebar .fahim-navigation nav > div:has(> a[href="/dashboard"]) {
+  .has-product-sidebar .tk-navigation nav > div:has(> a[href="/dashboard"]) {
     display: none;
   }
-  .has-product-sidebar .fahim-navigation nav {
+  .has-product-sidebar .tk-navigation nav {
     justify-content: flex-end;
   }
   .has-product-sidebar .dashboard-hero h1 {
@@ -961,13 +961,13 @@ html[lang="ar"] .fahim-os h1 {
   .learning-change-grid {
     grid-template-columns: 1fr;
   }
-  .fahim-os .workspace-title {
+  .tk-os .workspace-title {
     font-size: 2rem;
   }
-  .fahim-os :is(.workspace-progress-card, .workspace-form) {
+  .tk-os :is(.workspace-progress-card, .workspace-form) {
     padding: 20px;
   }
-  .fahim-os :is(.atlas-display, .showcase-title) {
+  .tk-os :is(.atlas-display, .showcase-title) {
     max-width: 100%;
   }
   .proof-control {
@@ -976,14 +976,14 @@ html[lang="ar"] .fahim-os h1 {
   .proof-group > summary {
     padding: 16px;
   }
-  .fahim-os .learning-intelligence-grid {
+  .tk-os .learning-intelligence-grid {
     grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fahim-os *,
-  .fahim-os *::before,
-  .fahim-os *::after {
+  .tk-os *,
+  .tk-os *::before,
+  .tk-os *::after {
     animation: none !important;
     scroll-behavior: auto !important;
     transition: none !important;
@@ -1103,168 +1103,168 @@ html[lang="ar"] .fahim-os h1 {
 }
 
 /* ── Theme integrity: no light-only surfaces survive dark mode ─────────── */
-.fahim-os input:-webkit-autofill,
-.fahim-os input:-webkit-autofill:hover,
-.fahim-os input:-webkit-autofill:focus {
+.tk-os input:-webkit-autofill,
+.tk-os input:-webkit-autofill:hover,
+.tk-os input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text);
   -webkit-box-shadow: 0 0 0 1000px var(--panel) inset;
   caret-color: var(--text);
   transition: background-color 9999s ease-out 0s;
 }
-.dark .fahim-os input:-webkit-autofill,
-.dark .fahim-os input:-webkit-autofill:hover,
-.dark .fahim-os input:-webkit-autofill:focus {
+.dark .tk-os input:-webkit-autofill,
+.dark .tk-os input:-webkit-autofill:hover,
+.dark .tk-os input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text-primary);
   -webkit-box-shadow: 0 0 0 1000px var(--background-surface) inset;
 }
-.fahim-os input[type="date"]::-webkit-calendar-picker-indicator {
+.tk-os input[type="date"]::-webkit-calendar-picker-indicator {
   filter: none;
   opacity: .65;
 }
-.dark .fahim-os input[type="date"]::-webkit-calendar-picker-indicator {
+.dark .tk-os input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(.85);
 }
-.fahim-os select option {
+.tk-os select option {
   background: var(--panel);
   color: var(--text);
 }
-.dark .fahim-os ::placeholder,
-.fahim-os ::placeholder {
+.dark .tk-os ::placeholder,
+.tk-os ::placeholder {
   color: var(--text-muted);
   opacity: 1;
 }
-.fahim-os ::selection {
+.tk-os ::selection {
   background: var(--brand-primary);
   color: #fff;
 }
 
 /* ── Today card: the review-first decision surface ─────────────────────── */
-.fahim-os .next-action.is-review {
+.tk-os .next-action.is-review {
   border-color: color-mix(in srgb, var(--nile) 45%, var(--border));
   box-shadow: 5px 5px 0 color-mix(in srgb, var(--nile) 24%, transparent);
 }
-.fahim-os .next-action.is-review .next-action-icon {
+.tk-os .next-action.is-review .next-action-icon {
   background: var(--evidence-solid);
 }
-.fahim-os .next-action.is-review > a {
+.tk-os .next-action.is-review > a {
   background: var(--evidence-solid);
 }
-.fahim-os .next-action.is-review > a:hover {
+.tk-os .next-action.is-review > a:hover {
   background: color-mix(in srgb, var(--nile) 85%, var(--ink));
 }
 
 /* ── Senior design pass: glass system, type rhythm, icon dynamics ───────── */
 
 /* Glass surfaces — frosted navigation, dock, and palette in both themes. */
-.fahim-os .fahim-navigation {
+.tk-os .tk-navigation {
   background: var(--glass);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid var(--glass-border);
   box-shadow: 0 10px 30px rgb(16 24 40 / 5%);
 }
-.dark .fahim-os .fahim-navigation {
+.dark .tk-os .tk-navigation {
   box-shadow: 0 12px 32px rgb(0 0 0 / 32%);
 }
-.fahim-os .mobile-dock {
+.tk-os .mobile-dock {
   background: var(--glass);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--glass-border);
   box-shadow: 0 18px 44px rgb(16 24 40 / 16%), inset 0 1px 0 var(--glass-highlight);
 }
-.fahim-os .palette-panel {
+.tk-os .palette-panel {
   background: var(--glass-strong);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   backdrop-filter: blur(24px) saturate(150%);
 }
-.fahim-os .product-sidebar {
+.tk-os .product-sidebar {
   border-inline-end: 1px solid var(--border);
   background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 60%, var(--surface)), var(--surface));
 }
 @supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
-  .fahim-os .fahim-navigation,
-  .fahim-os .mobile-dock,
-  .fahim-os .palette-panel {
+  .tk-os .tk-navigation,
+  .tk-os .mobile-dock,
+  .tk-os .palette-panel {
     background: var(--panel);
   }
 }
 
 /* Cards keep solid surfaces for readability, with a glass top highlight. */
-.fahim-os :is(.learning-panel, .atlas-panel, .premium-card, .next-action, .workspace-form) {
+.tk-os :is(.learning-panel, .atlas-panel, .premium-card, .next-action, .workspace-form) {
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
   transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
 }
-.fahim-os .next-action {
+.tk-os .next-action {
   margin-block: 2.25rem;
   padding: clamp(1.15rem, 3vw, 1.65rem);
 }
-.fahim-os .dashboard-hero {
+.tk-os .dashboard-hero {
   padding-block-end: clamp(2rem, 4vw, 3.25rem);
 }
-.fahim-os .learning-intelligence-grid {
+.tk-os .learning-intelligence-grid {
   gap: 1.25rem;
   margin-top: 2.25rem;
 }
 
 /* Type rhythm: keep display weight for headlines, soften the shouty labels. */
-.fahim-os :is(h2, h3) {
+.tk-os :is(h2, h3) {
   font-weight: 800;
 }
-.fahim-os :is(p, span, small, b, li, div).font-black {
+.tk-os :is(p, span, small, b, li, div).font-black {
   font-weight: 700;
 }
-.fahim-os :is(a, button, label).font-black {
+.tk-os :is(a, button, label).font-black {
   font-weight: 800;
 }
-.fahim-os .atlas-kicker,
-.fahim-os .section-kicker {
+.tk-os .atlas-kicker,
+.tk-os .section-kicker {
   letter-spacing: .04em;
 }
 
 /* Icon dynamics — small, reversible, restrained. */
-.fahim-os .sidebar-link svg,
-.fahim-os .mobile-dock a svg,
-.fahim-os .icon-button svg {
+.tk-os .sidebar-link svg,
+.tk-os .mobile-dock a svg,
+.tk-os .icon-button svg {
   transition: transform var(--motion-fast) ease;
 }
-.fahim-os .sidebar-link:hover svg {
+.tk-os .sidebar-link:hover svg {
   transform: scale(1.08);
 }
-.fahim-os .mobile-dock a:hover svg,
-.fahim-os .icon-button:hover svg {
+.tk-os .mobile-dock a:hover svg,
+.tk-os .icon-button:hover svg {
   transform: translateY(-2px);
 }
-.fahim-os .mobile-dock a.mobile-dock-active svg {
+.tk-os .mobile-dock a.mobile-dock-active svg {
   transform: translateY(-1px);
 }
-html[dir="rtl"] .fahim-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg {
+html[dir="rtl"] .tk-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg {
   transform: translateX(-3px);
 }
-html[dir="ltr"] .fahim-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg {
+html[dir="ltr"] .tk-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg {
   transform: translateX(3px);
 }
-.fahim-os :is(.premium-button, .atlas-primary):active {
+.tk-os :is(.premium-button, .atlas-primary):active {
   transform: translateY(0) scale(.99);
 }
 @media (prefers-reduced-motion: reduce) {
-  .fahim-os :is(.sidebar-link, .mobile-dock a, .icon-button) svg,
-  html[dir="rtl"] .fahim-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg,
-  html[dir="ltr"] .fahim-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg {
+  .tk-os :is(.sidebar-link, .mobile-dock a, .icon-button) svg,
+  html[dir="rtl"] .tk-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg,
+  html[dir="ltr"] .tk-os :is(.premium-button, .atlas-primary, .next-action > a, .text-link):hover svg {
     transform: none;
   }
 }
 
 /* ── Senior design pass: glass surfaces, typographic calm, icon dynamics ── */
-.fahim-os .fahim-navigation {
+.tk-os .tk-navigation {
   background: var(--glass);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom: 1px solid var(--glass-border);
   box-shadow: 0 10px 30px rgb(16 24 40 / 5%);
 }
-.dark .fahim-os .fahim-navigation { box-shadow: 0 10px 30px rgb(0 0 0 / 35%); }
-.fahim-os .mobile-dock {
+.dark .tk-os .tk-navigation { box-shadow: 0 10px 30px rgb(0 0 0 / 35%); }
+.tk-os .mobile-dock {
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -1280,41 +1280,41 @@ html[dir="ltr"] .fahim-os :is(.premium-button, .atlas-primary, .next-action > a,
   background: linear-gradient(to bottom, var(--glass-strong), transparent 240px), var(--surface);
   border-inline-end: 1px solid var(--border);
 }
-.fahim-os :is(.premium-card, .atlas-panel, .learning-panel) {
+.tk-os :is(.premium-card, .atlas-panel, .learning-panel) {
   box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
   transition: border-color .2s var(--ease-premium), box-shadow .2s var(--ease-premium), transform .2s var(--ease-premium);
 }
-.fahim-os .premium-card:hover { transform: translateY(-2px); }
-.fahim-os .next-action {
+.tk-os .premium-card:hover { transform: translateY(-2px); }
+.tk-os .next-action {
   background: linear-gradient(165deg, var(--glass-strong), var(--panel) 55%);
   margin-block: 2.25rem;
 }
-.fahim-os :is(p, span, small, div, li).font-black { font-weight: 700; }
-.fahim-os :is(a, button, label).font-black { font-weight: 800; }
-.fahim-os :is(h2, h3) { font-weight: 800; letter-spacing: -.015em; }
-html[lang="ar"] .fahim-os :is(h2, h3) { letter-spacing: 0; }
-.fahim-os :is(.atlas-kicker, .section-kicker) { font-weight: 750; }
+.tk-os :is(p, span, small, div, li).font-black { font-weight: 700; }
+.tk-os :is(a, button, label).font-black { font-weight: 800; }
+.tk-os :is(h2, h3) { font-weight: 800; letter-spacing: -.015em; }
+html[lang="ar"] .tk-os :is(h2, h3) { letter-spacing: 0; }
+.tk-os :is(.atlas-kicker, .section-kicker) { font-weight: 750; }
 .dashboard-hero { padding-block-end: clamp(2rem, 4vw, 3.25rem); }
 .learning-metrics { gap: .9rem; }
 .learning-intelligence-grid { gap: 1.25rem; margin-top: 2.25rem; }
-.fahim-os :is(.sidebar-link, .icon-button, .mobile-dock a) svg { transition: transform var(--motion-fast) ease; }
-.fahim-os .sidebar-link:hover svg { transform: scale(1.07); }
-.fahim-os .mobile-dock a:hover svg { transform: translateY(-2px); }
-.fahim-os .icon-button:hover svg { transform: translateY(-1px); }
-.fahim-os :is(.next-action > a, .premium-button, .atlas-primary) svg:last-child { transition: transform var(--motion-fast) ease; }
-html[dir="rtl"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child { transform: translateX(-3px); }
-html[dir="ltr"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child { transform: translateX(3px); }
+.tk-os :is(.sidebar-link, .icon-button, .mobile-dock a) svg { transition: transform var(--motion-fast) ease; }
+.tk-os .sidebar-link:hover svg { transform: scale(1.07); }
+.tk-os .mobile-dock a:hover svg { transform: translateY(-2px); }
+.tk-os .icon-button:hover svg { transform: translateY(-1px); }
+.tk-os :is(.next-action > a, .premium-button, .atlas-primary) svg:last-child { transition: transform var(--motion-fast) ease; }
+html[dir="rtl"] .tk-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child { transform: translateX(-3px); }
+html[dir="ltr"] .tk-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child { transform: translateX(3px); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .fahim-os .fahim-navigation, .fahim-os .mobile-dock, .palette-panel { background: var(--panel); }
+  .tk-os .tk-navigation, .tk-os .mobile-dock, .palette-panel { background: var(--panel); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fahim-os :is(.sidebar-link, .icon-button, .mobile-dock a) svg,
-  html[dir="rtl"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child,
-  html[dir="ltr"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child { transform: none; }
+  .tk-os :is(.sidebar-link, .icon-button, .mobile-dock a) svg,
+  html[dir="rtl"] .tk-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child,
+  html[dir="ltr"] .tk-os :is(.next-action > a, .premium-button, .atlas-primary):hover svg:last-child { transform: none; }
 }
 
 /* ── Demo journey invite + showcase metric caption ─────────────────────── */
-.fahim-os .demo-invite {
+.tk-os .demo-invite {
   display: grid;
   align-items: center;
   gap: 1rem;
@@ -1324,9 +1324,9 @@ html[dir="ltr"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary)
   background: color-mix(in srgb, var(--brand-primary) 5%, var(--panel));
   padding: clamp(1rem, 3vw, 1.4rem);
 }
-.fahim-os .demo-invite-body { margin-top: .4rem; max-width: 46rem; color: var(--muted); font-size: .85rem; line-height: 1.75; }
-@media (min-width: 900px) { .fahim-os .demo-invite { grid-template-columns: minmax(0,1fr) auto; } }
-.fahim-os .demo-chip-row {
+.tk-os .demo-invite-body { margin-top: .4rem; max-width: 46rem; color: var(--muted); font-size: .85rem; line-height: 1.75; }
+@media (min-width: 900px) { .tk-os .demo-invite { grid-template-columns: minmax(0,1fr) auto; } }
+.tk-os .demo-chip-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1341,8 +1341,8 @@ html[dir="ltr"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary)
   font-weight: 700;
   color: var(--muted);
 }
-.fahim-os .demo-chip-row > span { display: inline-flex; align-items: center; gap: .45rem; }
-.fahim-os .demo-chip-row button {
+.tk-os .demo-chip-row > span { display: inline-flex; align-items: center; gap: .45rem; }
+.tk-os .demo-chip-row button {
   min-height: 2.25rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1352,7 +1352,7 @@ html[dir="ltr"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary)
   font-size: .72rem;
   font-weight: 800;
 }
-.fahim-os .demo-chip-row button:hover { border-color: var(--danger-border); background: var(--danger-surface); }
+.tk-os .demo-chip-row button:hover { border-color: var(--danger-border); background: var(--danger-surface); }
 .showcase-score-caption { margin-top: .55rem; color: var(--muted); font-size: .72rem; line-height: 1.6; }
 .showcase-try-link { align-self: center; color: var(--nile); font-size: .8rem; font-weight: 800; text-decoration: underline; text-decoration-color: var(--saffron); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (max-width: 639px) {
@@ -1362,62 +1362,62 @@ html[dir="ltr"] .fahim-os :is(.next-action > a, .premium-button, .atlas-primary)
 
 /* 2026 identity consolidation: editorial, tactile, and legible. The product
    uses opacity only where it communicates layering; core surfaces stay solid. */
-.fahim-os {
+.tk-os {
   color: var(--text);
   font-family: var(--font-body-en);
   font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
-html[lang="ar"] .fahim-os {
+html[lang="ar"] .tk-os {
   font-family: var(--font-body-ar);
   line-height: 1.75;
 }
-html[lang="ar"] .fahim-os :is(h1, h2, h3, h4) {
+html[lang="ar"] .tk-os :is(h1, h2, h3, h4) {
   font-family: var(--font-display-ar);
   font-weight: 760;
   line-height: 1.38;
 }
-.fahim-os :is(p, li) { text-wrap: pretty; }
-.fahim-os .fahim-navigation {
+.tk-os :is(p, li) { text-wrap: pretty; }
+.tk-os .tk-navigation {
   background: color-mix(in srgb, var(--panel) 96%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom-color: var(--border);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--border) 75%, transparent), 0 10px 30px rgb(20 33 61 / 4%);
 }
-.dark .fahim-os .fahim-navigation { box-shadow: 0 1px 0 var(--border), 0 12px 30px rgb(0 0 0 / 18%); }
-.fahim-os .product-sidebar { background: var(--surface); }
-.fahim-os :is(.premium-card, .atlas-panel, .learning-panel, .workspace-form) {
+.dark .tk-os .tk-navigation { box-shadow: 0 1px 0 var(--border), 0 12px 30px rgb(0 0 0 / 18%); }
+.tk-os .product-sidebar { background: var(--surface); }
+.tk-os :is(.premium-card, .atlas-panel, .learning-panel, .workspace-form) {
   background: var(--panel);
   border-color: var(--border);
   box-shadow: var(--shadow-sm);
 }
-.fahim-os :is(.premium-card, .atlas-panel, .learning-panel):hover {
+.tk-os :is(.premium-card, .atlas-panel, .learning-panel):hover {
   border-color: color-mix(in srgb, var(--nile) 32%, var(--border));
   box-shadow: var(--shadow-md);
 }
-.fahim-os svg:not(.recharts-surface) {
+.tk-os svg:not(.recharts-surface) {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.fahim-os :is(button, a, input, textarea, select) { touch-action: manipulation; }
-.fahim-os :is(button, a):active { transition-duration: 80ms; }
-.fahim-os :is(.atlas-kicker, .atlas-section-number, .section-kicker) {
+.tk-os :is(button, a, input, textarea, select) { touch-action: manipulation; }
+.tk-os :is(button, a):active { transition-duration: 80ms; }
+.tk-os :is(.atlas-kicker, .atlas-section-number, .section-kicker) {
   color: var(--nile);
   font-weight: 750;
   letter-spacing: .025em;
 }
-html[lang="ar"] .fahim-os :is(.atlas-kicker, .atlas-section-number, .section-kicker) { letter-spacing: 0; }
-.fahim-os .atlas-display { color: var(--text); font-weight: 780; }
-.fahim-os :is(.atlas-primary, .premium-button, .workspace-start) {
+html[lang="ar"] .tk-os :is(.atlas-kicker, .atlas-section-number, .section-kicker) { letter-spacing: 0; }
+.tk-os .atlas-display { color: var(--text); font-weight: 780; }
+.tk-os :is(.atlas-primary, .premium-button, .workspace-start) {
   background: var(--brand-solid);
   color: var(--on-solid);
 }
-.fahim-os :is(.atlas-primary, .premium-button, .workspace-start):hover { background: var(--evidence-solid); }
-.fahim-os :is(.atlas-secondary, .premium-button-secondary) { border-color: var(--border-strong); }
+.tk-os :is(.atlas-primary, .premium-button, .workspace-start):hover { background: var(--evidence-solid); }
+.tk-os :is(.atlas-secondary, .premium-button-secondary) { border-color: var(--border-strong); }
 
 @media (prefers-contrast: more) {
-  .fahim-os :is(.premium-card, .atlas-panel, .learning-panel, .workspace-form, .atlas-field) { border-color: var(--text); }
-  .fahim-os :is(.text-link, a):focus-visible { outline-width: 4px; }
+  .tk-os :is(.premium-card, .atlas-panel, .learning-panel, .workspace-form, .atlas-field) { border-color: var(--text); }
+  .tk-os :is(.text-link, a):focus-visible { outline-width: 4px; }
 }

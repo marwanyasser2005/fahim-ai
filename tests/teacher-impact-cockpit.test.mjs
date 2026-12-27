@@ -21,7 +21,7 @@ describe('teacher cockpit and defensible impact contract', () => {
     expect(migration).toContain('having count(distinct event.user_id) >= 3');
     expect(migration).toContain("'suppressed', participant_count < selected_pilot.minimum_sample_size");
     expect(migration).toContain("'isReportable', (select count(*) from paired) >= selected_pilot.minimum_sample_size");
-    expect(cockpit).toContain('يحجب المتوسطات الصغيرة');
+    expect(cockpit).toContain('تحجب المتوسطات الصغيرة');
   });
 
   it('uses secure one-time join codes and server-side membership boundaries', () => {
@@ -38,7 +38,7 @@ describe('teacher cockpit and defensible impact contract', () => {
 
   it('keeps the teacher cockpit behind authentication', () => {
     expect(app).toMatch(/path="\/teacher".+ProtectedRoute/);
-    expect(classSignal).toContain('MISCONCEPTION ATLAS');
+    expect(classSignal).toContain('أنماط الأخطاء');
     expect(pilotEvidence).toContain('REPORTING GATE');
   });
 });

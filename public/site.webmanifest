@@ -1,22 +1,27 @@
 {
-  "name": "فَهيم — نظام تشغيل للفهم الموثق",
-  "short_name": "فَهيم",
-  "description": "من المصدر والمحاولة إلى المراجعة والدليل في رحلة تعلم عربية واحدة.",
+  "name": "تختة: استعد للثانوية العامة والبكالوريا",
+  "short_name": "تختة",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/",
+  "start_url": "/exam?source=pwa",
   "display": "standalone",
-  "background_color": "#F4F1E9",
-  "theme_color": "#14213D",
+  "background_color": "#ffffff",
+  "theme_color": "#2340c7",
   "icons": [
     {
-      "src": "/brand/fahim-icon-transparent.png",
+      "src": "/brand/takhta-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/takhta-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand/fahim-app-icon-512.png",
+      "src": "/brand/takhta-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -2,12 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { Session, User } from '@supabase/supabase-js';
 import { authenticatedFetch, getFreshSession, isSupabaseConfigured, supabase } from '@/lib/supabase/client';
 import { setUserScope } from '@/lib/userScope';
-import { OPEN_JUDGE_MODE } from '@/config/productMode';
+import { GUEST_ACCESS } from '@/config/productMode';
 
 type AuthResult = { error?: string; needsVerification?: boolean };
 
 type AuthContextValue = {
   user: User | null;
+  /** True without a session, or with an anonymous one. */
+  isGuest: boolean;
   session: Session | null;
   loading: boolean;
   configured: boolean;
@@ -37,9 +39,9 @@ async function createOpenSession(): Promise<Session> {
     anonymousBootstrap = client.auth.signInAnonymously({
       options: {
         data: {
-          full_name: 'Fahim Explorer',
+          full_name: 'ضيف تختة',
           role: 'student',
-          open_judge_mode: true,
+          open_judge_mode: true, // read by migration 20261004000000
         },
       },
     }).then(({ data, error }) => {
@@ -76,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(nextSession);
         if (nextSession) {
           setBootstrapError(null);
-        } else if (OPEN_JUDGE_MODE && event === 'SIGNED_OUT') {
+        } else if (GUEST_ACCESS && event === 'SIGNED_OUT') {
           setLoading(true);
           void createOpenSession()
             .then((replacement) => {
@@ -96,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       unsubscribe = () => listener.data.subscription.unsubscribe();
       try {
         const { session: freshSession } = await getFreshSession();
-        const resolved = freshSession || (OPEN_JUDGE_MODE ? await createOpenSession() : null);
+        const resolved = freshSession || (GUEST_ACCESS ? await createOpenSession() : null);
         if (!active) return;
         setSession(resolved);
         setBootstrapError(null);
@@ -115,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const retryOpenSession = useCallback(async () => {
-    if (!OPEN_JUDGE_MODE) return;
+    if (!GUEST_ACCESS) return;
     setLoading(true);
     setBootstrapError(null);
     try {
@@ -212,7 +214,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     const supabase = await getSupabase();
     await supabase?.auth.signOut();
-    if (OPEN_JUDGE_MODE) {
+    if (GUEST_ACCESS) {
       try {
         setSession(await createOpenSession());
       } catch (error) {
@@ -223,6 +225,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AuthContextValue>(() => ({
     user: session?.user ?? null,
+    isGuest: !session?.user || Boolean(session.user.is_anonymous),
     session,
     loading,
     configured: isSupabaseConfigured,

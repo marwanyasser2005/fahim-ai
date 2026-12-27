@@ -20,6 +20,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import LearningContinuity from '@/components/learning/LearningContinuity';
 import LearningEvidencePanel from '@/components/learning/LearningEvidencePanel';
 import MisconceptionMap from '@/components/learning/MisconceptionMap';
+import TodayExam from '@/components/exam/TodayExam';
 import BadgeTrail from '@/components/badges/BadgeTrail';
 import LearningChanges from '@/components/learning/LearningChanges';
 import { useBadgeProgress } from '@/hooks/useBadgeProgress';
@@ -36,7 +37,7 @@ const copy = {
   ar: {
     kicker: 'مساحة التعلّم الشخصية', welcome: 'أهلًا', title: 'إيه الخطوة اللي تفرق معاك النهارده؟',
     subtitle: 'كمّل من آخر خطوة، راجع اللي محتاج مراجعة، أو جرّب فهمك في فكرة جديدة.',
-    startAssessment: 'ابدأ تقييمًا تشخيصيًا', continueAssessment: 'أكمل حلقة الفهم', askFahim: 'اسأل فَهيم عن مفهوم', agentCta: 'ابدأ مع الوكيل المعلّم',
+    startAssessment: 'ابدأ تقييمًا تشخيصيًا', continueAssessment: 'أكمل حلقة الفهم', askTutor: 'اسأل المعلّم عن مفهوم', agentCta: 'ابدأ مع الوكيل المعلّم',
     reviewToday: 'مراجعتك اليوم', reviewCount: 'بطاقة مستحقة الآن', reviewBody: 'حان موعد استرجاع هذه المفاهيم من الذاكرة قبل موعد النسيان.', startReview: 'ابدأ المراجعة',
     nextTitle: 'الخطوة التالية المقترحة', nextNewTitle: 'ابدأ بخط أساس قصير',
     nextNewBody: 'خمسة أسئلة تطبيقية تكشف أين يبدأ التدخل المناسب، من دون كشف الإجابة قبل التفكير.',
@@ -56,7 +57,7 @@ const copy = {
   en: {
     kicker: 'Personal learning space', welcome: 'Welcome', title: 'What does your understanding need now?',
     subtitle: 'One decision up top: review what is due, complete the understanding loop, or start a fresh baseline.',
-    startAssessment: 'Start diagnostic assessment', continueAssessment: 'Complete the loop', askFahim: 'Ask Fahim about a concept', agentCta: 'Start with the Tutor Agent',
+    startAssessment: 'Start diagnostic assessment', continueAssessment: 'Complete the loop', askTutor: 'Ask the tutor about a concept', agentCta: 'Start with the Tutor Agent',
     reviewToday: 'Your review today', reviewCount: 'cards due now', reviewBody: 'These concepts are ready to be retrieved from memory before the forgetting deadline.', startReview: 'Start review',
     nextTitle: 'Recommended next step', nextNewTitle: 'Start with a short baseline',
     nextNewBody: 'Five application questions reveal where intervention should start without exposing the answer before reflection.',
@@ -104,9 +105,9 @@ export default function Dashboard({ language }: Props) {
           if (cloudSessions.length) refresh();
         });
     }
-    window.addEventListener('fahim-evidence', refresh);
-    window.addEventListener('fahim-progress', refresh);
-    return () => { window.removeEventListener('fahim-evidence', refresh); window.removeEventListener('fahim-progress', refresh); };
+    window.addEventListener('takhta-evidence', refresh);
+    window.addEventListener('takhta-progress', refresh);
+    return () => { window.removeEventListener('takhta-evidence', refresh); window.removeEventListener('takhta-progress', refresh); };
   }, [user]);
 
   const stats = useMemo(() => learningEvidenceStats(sessions), [sessions]);
@@ -173,11 +174,13 @@ export default function Dashboard({ language }: Props) {
           </div>
           <div className="dashboard-actions">
             <Link to="/agent" className="premium-button-secondary"><Bot aria-hidden="true" />{t.agentCta}</Link>
-            <Link to="/ask-fahim" className="premium-button-secondary"><FileQuestion aria-hidden="true" />{t.askFahim}</Link>
+            <Link to="/tutor" className="premium-button-secondary"><FileQuestion aria-hidden="true" />{t.askTutor}</Link>
           </div>
         </header>
 
-        <section className={`next-action ${dueCards.length ? 'is-review' : ''}`} aria-labelledby="next-action-title">
+        <TodayExam language={language} />
+
+        {(dueCards.length > 0 || active) && <section className={`next-action ${dueCards.length ? 'is-review' : ''}`} aria-labelledby="next-action-title">
           <span className="next-action-icon"><NextIcon aria-hidden="true" /></span>
           <div>
             <p>{next.kicker}</p>
@@ -186,12 +189,9 @@ export default function Dashboard({ language }: Props) {
             <span>{next.body}</span>
           </div>
           <Link to={next.href}>{next.cta}<Arrow aria-hidden="true" /></Link>
-        </section>
+        </section>}
 
-        {sessions.length === 0 && !demoLoaded ? <section className="demo-invite" aria-label={t.demoTitle}>
-          <div><p className="section-kicker"><BrainCircuit aria-hidden="true" />{t.demoTitle}</p><p className="demo-invite-body">{t.demoBody}</p></div>
-          <button type="button" className="atlas-primary" onClick={loadDemo}><Layers3 aria-hidden="true" />{t.demoCta}</button>
-        </section> : demoLoaded ? <div className="demo-chip-row">
+        {demoLoaded ? <div className="demo-chip-row">
           <span><Layers3 aria-hidden="true" />{t.demoLoaded}</span>
           <button type="button" onClick={wipeDemo}>{t.demoClear}</button>
         </div> : null}

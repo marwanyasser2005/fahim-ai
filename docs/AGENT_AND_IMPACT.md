@@ -1,10 +1,10 @@
-# Fahim Tutor Agent & SME Business Impact
+# Takhta Tutor Agent & SME Business Impact
 
-This document is the reviewer's guide to the agentic layer added for **Agents at Work**, built on top of Fahim's existing verified-learning engine (**GenAI for Education**). One product, two hackathons. The October 2026 implementation audit is in `docs/FAHIM_AGENT_AUDIT_2026.md`.
+How the tutor agent works, and how the teacher room turns its activity into an impact estimate. For product scope and limits see the [README](../README.md).
 
 ## 1. Why this is an agent, not a chatbot
 
-A chatbot maps one prompt to one completion. The Fahim Tutor Agent runs a bounded **plan → act → observe** loop in which the **model chooses the next tool** each step, the orchestrator executes it, and the observation is fed back into the next decision. It has tools, durable memory, and autonomy — the three properties the hackathon webinars call out.
+A chatbot maps one prompt to one completion. The Takhta Tutor Agent runs a bounded **plan → act → observe** loop in which the **model chooses the next tool** each step, the orchestrator executes it, and the observation is fed back into the next decision. It has tools, durable memory, and autonomy — which is what separates an agent from a prompt.
 
 ```
 loadLearnerState(concept)            # durable memory in

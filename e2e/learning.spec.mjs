@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // Browser contract suite with mocked transport. Does not certify live AI or database RLS.
 async function fixtures(page, language = 'ar') {
-  await page.addInitScript((lang) => localStorage.setItem('fahim-language', lang), language);
+  await page.addInitScript((lang) => localStorage.setItem('takhta-language', lang), language);
   const id = '00000000-0000-4000-8000-000000000001';
   const user = { id, aud: 'authenticated', role: 'authenticated', is_anonymous: true, app_metadata: {}, user_metadata: { full_name: 'Fixture Learner' }, created_at: new Date().toISOString() };
   const jwt = `${Buffer.from('{}').toString('base64url')}.${Buffer.from(JSON.stringify({ sub: id, exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url')}.fixture`;
@@ -47,7 +47,7 @@ test('open exploration, diagnostic resume, explanation and completion', async ({
   await page.getByPlaceholder('اشرح بطريقتك: ليه ده بيحصل؟ وادّينا مثال صغير…').fill('لأن القوة المحصلة تساوي الكتلة في التسارع، فعند ثبات الكتلة لو القوة زادت للضعف التسارع يزيد للضعف.');
   await page.getByRole('button', { name: 'إرسال التفسير' }).click();
   await expect(page.getByText('اكتملت الجولة', { exact: true })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('fahim-agent-session-v2'))).toBeNull();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('takhta-agent-session-v2'))).toBeNull();
 });
 
 test('Egyptian Arabic and English quality reports render without horizontal overflow', async ({ page }) => {
@@ -70,7 +70,7 @@ test('new browser context does not inherit an unfinished session', async ({ page
 test('learner caption excerpts reach the agent only after explicit handoff', async ({ page }) => {
   await fixtures(page); await agentFixture(page);
   const excerpt = { id: 'caption-file', title: 'Physics captions · 00:01', text: 'Net force equals mass multiplied by acceleration. At constant mass, doubling net force doubles acceleration.' };
-  await page.addInitScript(data => sessionStorage.setItem('fahim-vault-handoff', JSON.stringify([data])), excerpt);
+  await page.addInitScript(data => sessionStorage.setItem('takhta-vault-handoff', JSON.stringify([data])), excerpt);
   await page.goto('/agent?vault=1&goal=ليه%20القوة%20بتغيّر%20التسارع');
   await expect(page.getByText('المقاطع بس بتتبعت للـAI', { exact: false })).toBeVisible();
   const request = page.waitForRequest(req => req.url().endsWith('/api/agent'));
@@ -155,6 +155,6 @@ test('public credential verification never labels an invalid signature as authen
   await page.route('**/rpc/verify_certificate_v3', route => route.fulfill({ json: { id: sessionId, certificate_number: 'FAH-2026-000000000001', status: 'issued', signature_valid: false, issued_at: '2026-10-07T00:00:00Z', learner_name: 'Synthetic learner', course_title: 'Synthetic path', evidence: { completedLessons: 1, totalLessons: 1, finalAssessmentScore: 80 } } }));
   await page.goto(`/verify/${sessionId}`);
   await expect(page.getByText('السجل موجود، لكن صحة الشهادة غير مؤكدة', { exact: false })).toBeVisible();
-  await expect(page.getByText('الشهادة صادرة وتوقيعها مطابق لسجل فَهيم.', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('دي شهادة إتمام من فَهيم، مش اعتماد حكومي', { exact: false })).toBeVisible();
+  await expect(page.getByText('الشهادة صادرة وتوقيعها مطابق لسجل تختة.', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('دي شهادة إتمام من تختة، مش اعتماد حكومي', { exact: false })).toBeVisible();
 });

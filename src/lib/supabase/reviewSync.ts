@@ -14,7 +14,7 @@ function conceptKeyFor(card: ReviewCard) {
   const session = card.sessionId ? loadLearningSessions().find((item) => item.id === card.sessionId) : undefined;
   if (session?.conceptKey) return session.conceptKey.slice(0, 160);
   const slug = card.front.toLowerCase().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}-]+/gu, '').slice(0, 120);
-  return (slug.length >= 2 ? slug : 'fahim-review').slice(0, 160);
+  return (slug.length >= 2 ? slug : 'takhta-review').slice(0, 160);
 }
 
 function rowFor(card: ReviewCard, userId: string) {

@@ -72,7 +72,7 @@ function normalizeTask(raw) {
 }
 
 /**
- * Fahim AI Gateway — one endpoint, provider-neutral.
+ * Takhta Gateway — one endpoint, provider-neutral.
  *
  * The client says "what do I need" (a task), never "which model". Task
  * selection lives in the gateway:
@@ -147,8 +147,8 @@ export default async function handler(request, response) {
     }, { deadlineAt });
 
     const zeroTokens = isLocal;
-    response.setHeader('X-Fahim-Gateway', task);
-    if (zeroTokens) response.setHeader('X-Fahim-Zero-Tokens', 'true');
+    response.setHeader('X-Takhta-Gateway', task);
+    if (zeroTokens) response.setHeader('X-Takhta-Zero-Tokens', 'true');
 
     logEvent('ai_gateway_task', {
       requestId,

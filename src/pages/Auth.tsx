@@ -21,7 +21,7 @@ const text = {
     resetSent: 'تم إرسال رابط الاستعادة. صلاحيته عشر دقائق؛ بعد ذلك اطلب رابطًا جديدًا.', updated: 'تم تحديث كلمة المرور بنجاح.', mismatch: 'كلمتا المرور غير متطابقتين.',
     minPassword: 'استخدم 10 أحرف على الأقل، وتأكد من وجود حروف وأرقام.', required: 'أكمل الحقول المطلوبة.', notConfigured: 'المصادقة غير مهيأة على هذا النطاق.',
     recoveryChecking: 'نتحقق من صلاحية رابط الاسترداد…', recoveryExpired: 'انتهت مهلة الاسترداد. اطلب رابطًا جديدًا لحماية حسابك.', recoveryInvalid: 'رابط الاسترداد غير صالح أو تم استخدامه من قبل.', recoveryRemaining: 'الوقت المتبقي', requestAgain: 'اطلب رابطًا جديدًا',
-    expiredEmailLink: 'انتهت صلاحية رابط البريد. اكتب بريدك ثم أرسل رابط تحقق جديدًا.', resendVerification: 'إرسال رابط تحقق جديد', verificationResent: 'أرسلنا رابط تحقق جديدًا بتصميم فَهيم إلى بريدك.',
+    expiredEmailLink: 'انتهت صلاحية رابط البريد. اكتب بريدك ثم أرسل رابط تحقق جديدًا.', resendVerification: 'إرسال رابط تحقق جديد', verificationResent: 'أرسلنا رابط تحقق جديدًا بتصميم تختة إلى بريدك.',
     privacy: 'تتم المصادقة عبر Supabase باستخدام جلسات PKCE مشفّرة. لا نخزن كلمة المرور داخل التطبيق.',
     sessionExpired: 'انتهت جلستك بأمان. سجّل الدخول مرة أخرى وسنعيدك إلى نفس الخطوة دون فقد بيانات الحساب.',
     valueA: 'محادثات محفوظة', valueB: 'تقدّم متزامن', valueC: 'خصوصية وتحكم',
@@ -32,12 +32,12 @@ const text = {
     forgotSub: 'We will send a secure link that remains valid for ten minutes.', resetSub: 'Choose a strong password before the recovery window closes.',
     name: 'Full name', email: 'Email address', password: 'Password', confirm: 'Confirm password',
     submitLogin: 'Secure sign in', submitRegister: 'Start learning', submitForgot: 'Send recovery link', submitReset: 'Save password',
-    magic: 'Email me a magic link', or: 'or continue with', noAccount: 'New to Fahim?', hasAccount: 'Already have an account?',
+    magic: 'Email me a magic link', or: 'or continue with', noAccount: 'New to Takhta?', hasAccount: 'Already have an account?',
     forgotLink: 'Forgot password?', verify: 'Account created. Check your email to verify it.', magicSent: 'A sign-in link was sent to your email.',
     resetSent: 'A recovery link was sent. It is valid for ten minutes; request a new one after that.', updated: 'Your password was updated.', mismatch: 'Passwords do not match.',
     minPassword: 'Use at least 10 characters with both letters and numbers.', required: 'Complete the required fields.', notConfigured: 'Authentication is not configured on this domain.',
     recoveryChecking: 'Checking the recovery link…', recoveryExpired: 'The recovery window has expired. Request a new link to protect your account.', recoveryInvalid: 'This recovery link is invalid or has already been used.', recoveryRemaining: 'Time remaining', requestAgain: 'Request a new link',
-    expiredEmailLink: 'This email link expired. Enter your email and send a fresh verification link.', resendVerification: 'Send a new verification link', verificationResent: 'A new Fahim-branded verification link was sent to your email.',
+    expiredEmailLink: 'This email link expired. Enter your email and send a fresh verification link.', resendVerification: 'Send a new verification link', verificationResent: 'A new Takhta-branded verification link was sent to your email.',
     privacy: 'Authentication is handled by Supabase with encrypted PKCE sessions. The app never stores your password.',
     sessionExpired: 'Your session ended safely. Sign in again and we will return you to the same step without losing account data.',
     valueA: 'Saved conversations', valueB: 'Synced progress', valueC: 'Privacy and control',
@@ -180,20 +180,20 @@ export default function Auth({ language, mode }: Props) {
   const Arrow = rtl ? ArrowLeft : ArrowRight;
   return <main className="relative min-h-[calc(100vh-4.75rem)] overflow-hidden bg-[var(--paper)] px-4 py-10 sm:px-6 lg:py-16">
     <div className="atlas-grid absolute inset-0 opacity-45" />
-    <div className="fahim-auth-shell relative mx-auto grid max-w-6xl overflow-hidden bg-[var(--panel)] lg:grid-cols-[.88fr_1.12fr]">
-      <section className="fahim-auth-aside hidden p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
-        <div><div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-black text-[var(--saffron)]"><BrainCircuit className="h-4 w-4" />{language === 'ar' ? 'فَهيم · نظام الفهم الموثّق' : 'Fahim · Verified learning system'}</div><h1 className="mt-9 text-4xl font-black leading-[1.3]">{language === 'ar' ? 'مساحة واحدة لكل رحلة التعلّم.' : 'One workspace for your entire learning journey.'}</h1><p className="mt-5 max-w-md text-base leading-8 text-slate-300">{language === 'ar' ? 'شرح بالذكاء الاصطناعي، فيديوهات، ملاحظات، اختبارات وتقدّم محفوظ في تجربة هادئة ومترابطة.' : 'AI explanations, videos, notes, quizzes, and saved progress in one calm, connected experience.'}</p></div>
+    <div className="tk-auth-shell relative mx-auto grid max-w-6xl overflow-hidden bg-[var(--panel)] lg:grid-cols-[.88fr_1.12fr]">
+      <section className="tk-auth-aside hidden p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-12">
+        <div><div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-black text-[var(--saffron)]"><BrainCircuit className="h-4 w-4" />{language === 'ar' ? 'تختة' : 'Takhta'}</div><h1 className="mt-9 text-4xl font-black leading-[1.3]">{language === 'ar' ? 'تقدمك يفضل معاك.' : 'One workspace for your entire learning journey.'}</h1><p className="mt-5 max-w-md text-base leading-8 text-slate-300">{language === 'ar' ? 'الأسئلة اللي حلّيتها كضيف على الجهاز ده هتنتقل لحسابك لما تدخل.' : 'AI explanations, videos, notes, quizzes, and saved progress in one calm, connected experience.'}</p></div>
         <div className="grid gap-3">{[t.valueA, t.valueB, t.valueC].map((item) => <div key={item} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.055] p-4 text-sm font-bold"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--saffron)]/10"><CheckCircle2 className="h-5 w-5 text-[var(--saffron)]" /></span>{item}</div>)}</div>
       </section>
-      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28, ease: [0.22, 1, 0.36, 1] }} className="fahim-auth-form p-6 sm:p-10 lg:p-14">
-        <span className="fahim-icon-tile"><LockKeyhole className="h-5 w-5" /></span>
+      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28, ease: [0.22, 1, 0.36, 1] }} className="tk-auth-form p-6 sm:p-10 lg:p-14">
+        <span className="tk-icon-tile"><LockKeyhole className="h-5 w-5" /></span>
         <h2 className="mt-7 text-3xl font-black leading-[1.3] text-[var(--text)] sm:text-4xl">{heading}</h2>
         <p className="mt-3 text-base leading-8 text-[var(--muted)]">{subtitle}</p>
-        {!configured && <div role="alert" className="fahim-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.notConfigured}</div>}
-        {sessionExpired && <div role="status" className="fahim-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.sessionExpired}</div>}
+        {!configured && <div role="alert" className="tk-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.notConfigured}</div>}
+        {sessionExpired && <div role="status" className="tk-status mt-6 border-amber-500/50 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">{t.sessionExpired}</div>}
         {mode === 'reset' && <RecoveryStatus state={recoveryState} remainingSeconds={remainingSeconds} language={language} />}
-        {notice && <div role="status" className="fahim-status mt-6 border-teal-500/50 bg-teal-50 text-teal-950 dark:bg-teal-500/10 dark:text-teal-100">{notice}</div>}
-        {error && <div role="alert" className="fahim-status mt-6 border-rose-500/50 bg-rose-50 text-rose-950 dark:bg-rose-500/10 dark:text-rose-100">{error}</div>}
+        {notice && <div role="status" className="tk-status mt-6 border-teal-500/50 bg-teal-50 text-teal-950 dark:bg-teal-500/10 dark:text-teal-100">{notice}</div>}
+        {error && <div role="alert" className="tk-status mt-6 border-rose-500/50 bg-rose-50 text-rose-950 dark:bg-rose-500/10 dark:text-rose-100">{error}</div>}
         <form onSubmit={submit} className="mt-7 space-y-4">
           {mode === 'register' && <Field icon={<UserRound />} label={t.name}><input autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className="auth-input" /></Field>}
           {mode !== 'reset' && <Field icon={<Mail />} label={t.email}><input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="auth-input" /></Field>}
@@ -224,7 +224,7 @@ function RecoveryStatus({ state, remainingSeconds, language }: { state: 'idle' |
         ? (rtl ? 'انتهت مهلة العشر دقائق. اطلب رابطًا جديدًا.' : 'The ten-minute window expired. Request a new link.')
         : (rtl ? 'الرابط غير صالح أو تم استخدامه.' : 'The link is invalid or has already been used.');
   const tone = state === 'ready' ? 'border-teal-500/40 bg-teal-50 text-teal-950 dark:bg-teal-500/10 dark:text-teal-100' : state === 'checking' ? 'border-[var(--border)] bg-[var(--soft)] text-[var(--muted)]' : 'border-amber-500/40 bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100';
-  return <div role="status" className={`fahim-status mt-6 flex items-center gap-3 ${tone}`}>{state === 'checking' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clock3 className="h-4 w-4" />}<bdi className="font-black tabular-nums">{copy}</bdi></div>;
+  return <div role="status" className={`tk-status mt-6 flex items-center gap-3 ${tone}`}>{state === 'checking' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clock3 className="h-4 w-4" />}<bdi className="font-black tabular-nums">{copy}</bdi></div>;
 }
 
 function Field({ icon, label, children }: { icon: React.ReactElement; label: string; children: React.ReactNode }) {

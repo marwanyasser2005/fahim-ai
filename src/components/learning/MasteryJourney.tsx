@@ -27,7 +27,7 @@ export default function MasteryJourney({ language, session }: { language: 'ar' |
   const reached = stages.reduce((highest, stage, index) => completed.has(stage.event) ? Math.max(highest, index) : highest, -1);
   return <section className="mastery-journey" aria-labelledby="mastery-journey-title">
     <div className="mastery-journey-heading">
-      <div><p className="atlas-section-number">{language === 'ar' ? 'مسار فَهيم للإتقان' : 'Fahim mastery journey'}</p><h2 id="mastery-journey-title">{language === 'ar' ? 'من محاولة أولى إلى فهم يمكن إثباته' : 'From first attempt to provable understanding'}</h2></div>
+      <div><p className="atlas-section-number">{language === 'ar' ? 'مسار تختة للإتقان' : 'Takhta mastery journey'}</p><h2 id="mastery-journey-title">{language === 'ar' ? 'من محاولة أولى إلى فهم يمكن إثباته' : 'From first attempt to provable understanding'}</h2></div>
       <p>{language === 'ar' ? 'كل مرحلة تُفتح بفعل تعلّم مسجّل، لا بمجرد قضاء وقت داخل المنصة.' : 'Each stage is unlocked by a recorded learning action—not time spent in the app.'}</p>
     </div>
     <ol className="mastery-journey-grid">

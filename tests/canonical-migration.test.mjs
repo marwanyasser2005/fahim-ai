@@ -11,7 +11,7 @@ const stripeMigration = readFileSync(resolve(migrationsDirectory, '2026081002000
 const onboardingRepairMigration = readFileSync(resolve(migrationsDirectory, '20260814010000_onboarding_rpc_repair.sql'), 'utf8');
 const conversationSync = readFileSync(resolve('src/lib/supabase/conversationSync.ts'), 'utf8');
 
-describe('canonical FAHIM product migration', () => {
+describe('canonical TAKHTA product migration', () => {
   it('quarantines the overlapping owner_id learning model', () => {
     const active = readdirSync(migrationsDirectory);
     expect(active).not.toContain('20260807000100_fahim_learning_os.sql');

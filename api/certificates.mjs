@@ -74,7 +74,7 @@ async function issueCertificate(admin, body, actorId) {
     credential_type: 'completion',
     issuer_name: 'Marwan Abdelghaffar',
     evidence_snapshot: evidence,
-    metadata: { publicLabel: 'Certificate of Completion', issuerTitle: 'Founder of Fahim AI', nonAccredited: true, issuancePolicy: 'admin_reviewed_completion_v1' },
+    metadata: { publicLabel: 'Certificate of Completion', issuerTitle: 'Founder of Takhta', nonAccredited: true, issuancePolicy: 'admin_reviewed_completion_v1' },
   }).select('id,certificate_number,status,issued_at').single();
   if (error) throw error;
 
@@ -104,7 +104,7 @@ async function createCredentialCourse(admin, body, actorId) {
     is_published: true,
   }).select('id,title,is_published').single();
   if (error) {
-    // Older Fahim schemas store a plain title instead of localized JSON.
+    // Older Takhta schemas store a plain title instead of localized JSON.
     const fallback = await admin.from('courses').insert({
       title: `${titleAr} / ${titleEn}`,
       description,

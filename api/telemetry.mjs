@@ -29,7 +29,7 @@ export default async function handler(request, response) {
   const metrics = Array.isArray(body.metrics) ? body.metrics.slice(0, 8).filter((metric) => allowedMetrics.has(metric?.name) && Number.isFinite(metric?.value)).map((metric) => ({ name: metric.name, value: Math.max(0, Math.min(120000, Number(metric.value))), rating: ['good', 'needs-improvement', 'poor'].includes(metric.rating) ? metric.rating : 'unknown' })) : [];
   const path = String(body.path || '/').replace(/[^\w\-/?=&.]/g, '').slice(0, 200);
   if (!metrics.length) return response.status(400).json({ error: 'No valid metrics' });
-  console.log(JSON.stringify({ event: 'web-vitals', release: 'fahim-atlas-5', path, metrics, receivedAt: new Date().toISOString(), requestId }));
+  console.log(JSON.stringify({ event: 'web-vitals', release: 'takhta-atlas-5', path, metrics, receivedAt: new Date().toISOString(), requestId }));
   response.setHeader('Cache-Control', 'no-store');
   return response.status(202).json({ accepted: true });
 }

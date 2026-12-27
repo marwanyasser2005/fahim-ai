@@ -13,7 +13,7 @@ const pages = [
   '/how-it-works',
   '/pricing',
   '/courses',
-  '/ask-fahim',
+  '/tutor',
   '/quiz-lab',
   '/videos',
   '/library',
@@ -139,7 +139,7 @@ const checkoutResponse = await fetch(`${base}/api/billing-checkout`, {
   },
   body: JSON.stringify({
     planCode: 'plus_monthly',
-    fullName: 'Fahim Release Check',
+    fullName: 'Takhta Release Check',
     phone: '01000000000',
   }),
 });

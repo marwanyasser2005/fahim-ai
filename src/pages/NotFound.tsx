@@ -4,7 +4,7 @@ import type { Language } from '@/App';
 
 export default function NotFound({ language }: { language: Language }) {
   const Arrow = language === 'ar' ? ArrowLeft : ArrowRight;
-  return <main className="atlas-grid grid min-h-[72vh] place-items-center border-b border-[var(--border)] bg-[var(--paper)] px-4 py-16 dark:bg-[#0b1116]">
+  return <main className="atlas-grid grid min-h-[72vh] place-items-center border-b border-[var(--border)] bg-[var(--paper)] px-4 py-16 dark:bg-[#0a0f26]">
     <div className="max-w-2xl border border-[var(--band)] bg-[var(--panel)] p-8 text-center shadow-[9px_9px_0_var(--saffron)] sm:p-12">
       <span className="mx-auto grid h-16 w-16 place-items-center border border-[var(--band)] bg-[var(--paper)] text-[var(--nile)]"><Compass className="h-8 w-8" /></span>
       <p className="atlas-section-number mt-7">ERROR / 404</p>

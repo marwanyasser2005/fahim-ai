@@ -21,7 +21,7 @@ export type ReviewCard = {
   lastGrade?: ReviewGrade;
 };
 
-const KEY = 'fahim-review-cards-v1';
+const KEY = 'takhta-review-cards-v1';
 const MAX_CARDS = 2000;
 
 export function loadReviewCards(): ReviewCard[] {
@@ -31,7 +31,7 @@ export function loadReviewCards(): ReviewCard[] {
 
 export function persistReviewCards(cards: ReviewCard[]) {
   writeScopedJson(KEY, cards.slice(0, MAX_CARDS));
-  window.dispatchEvent?.(new Event('fahim-progress'));
+  window.dispatchEvent?.(new Event('takhta-progress'));
 }
 
 export function createReviewCard(front: string, back: string, subject = '') {

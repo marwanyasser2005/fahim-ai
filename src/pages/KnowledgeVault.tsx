@@ -30,14 +30,14 @@ import {
 const copy = {
   ar: {
     eyebrow: "خزانة المعرفة",
-    title: "ملفاتك عندك، وفَهيم يلاقي الجزء اللي محتاجه.",
-    body: "ضيف كتاب PDF، ملف نصّي، أو ترجمة فيديو SRT وVTT. فَهيم بيقرأ النص على جهازك ويلاقي المقاطع الأقرب لسؤالك بالعربي والإنجليزي. الملف نفسه مش بيترفع للخادم.",
+    title: "ملفاتك عندك، وتختة تلاقي الجزء اللي محتاجه.",
+    body: "ضيف كتاب PDF، ملف نصّي، أو ترجمة فيديو SRT وVTT. تختة بتقرأ النص على جهازك وتلاقي المقاطع الأقرب لسؤالك بالعربي والإنجليزي. الملف نفسه مش بيترفع للخادم.",
     upload: "أضف مصادر",
     supported: "PDF · TXT · MD · CSV · JSON · HTML · SRT · VTT، حتى 15MB",
-    privacy: "معالجة محلية وIndexedDB. لا ترفع الملفات إلى فَهيم في هذا الإصدار.",
+    privacy: "معالجة محلية وIndexedDB. لا ترفع الملفات إلى تختة في هذا الإصدار.",
     search: "ابحث داخل مصادرك",
     placeholder: "ما الفرق بين الانقسام المتساوي والمنصف؟",
-    ask: "اسأل فَهيم بهذه الأدلة",
+    ask: "اسأل المعلّم بهذه الأدلة",
     sources: "مصادرك",
     chunks: "مقطع مفهرس",
     empty: "لم تضف مصدرًا بعد.",
@@ -52,18 +52,18 @@ const copy = {
     localRag: "استرجاع محلي قابل للتفسير",
     result: "أدلة مسترجعة",
     characters: "حرف",
-    askHint: "المطابقة مش ضمان لصحة المحتوى. لما تختار اسأل فَهيم أو جلسة فهم، المقاطع المختارة بس بتتبعت للـAI؛ الوكيل بيحفظها في سجل الجلسة، مش الملف كله.",
+    askHint: "المطابقة مش ضمان لصحة المحتوى. لما تختار اسأل المعلّم أو جلسة فهم، المقاطع المختارة بس بتتبعت للـAI؛ الوكيل بيحفظها في سجل الجلسة، مش الملف كله.",
   },
   en: {
     eyebrow: "Knowledge vault",
     title: "Your study material stays with you, and retrieval explains why it matched.",
-    body: "Add a PDF, text document, or SRT/VTT video captions. Fahim reads it on your device and finds passages relevant to your question in Arabic or English. The file itself is not uploaded.",
+    body: "Add a PDF, text document, or SRT/VTT video captions. Takhta reads it on your device and finds passages relevant to your question in Arabic or English. The file itself is not uploaded.",
     upload: "Add sources",
     supported: "PDF · TXT · MD · CSV · JSON · HTML · SRT · VTT, up to 15MB",
-    privacy: "Local processing and IndexedDB. Files are not uploaded to Fahim in this release.",
+    privacy: "Local processing and IndexedDB. Files are not uploaded to Takhta in this release.",
     search: "Search your sources",
     placeholder: "What is the difference between mitosis and meiosis?",
-    ask: "Ask Fahim with this evidence",
+    ask: "Ask the tutor with this evidence",
     sources: "Your sources",
     chunks: "indexed chunks",
     empty: "You have not added a source yet.",
@@ -74,11 +74,11 @@ const copy = {
     unsupported: "This file type is not supported.",
     failed: "The file could not be read. It may be protected or damaged.",
     ocrRequired:
-      "This is an image-only PDF with no text layer. To protect privacy, Fahim did not silently send it to an external OCR service; use a searchable text copy.",
+      "This is an image-only PDF with no text layer. To protect privacy, Takhta did not silently send it to an external OCR service; use a searchable text copy.",
     localRag: "Explainable local retrieval",
     result: "Retrieved evidence",
     characters: "characters",
-    askHint: "Match strength does not certify the content. Choosing Ask Fahim or a learning session sends only selected excerpts to the AI. The agent saves those excerpts in the session, not the whole file.",
+    askHint: "Match strength does not certify the content. Choosing Ask the tutor or a learning session sends only selected excerpts to the AI. The agent saves those excerpts in the session, not the whole file.",
   },
 } as const;
 
@@ -157,8 +157,8 @@ export default function KnowledgeVault({ language }: { language: "ar" | "en" }) 
       title: `${hit.chunk.sourceName} · ${hit.location}`,
       text: hit.chunk.text.slice(0, 900),
     }));
-    sessionStorage.setItem("fahim-vault-handoff", JSON.stringify(context));
-    navigate(agent ? `/agent?vault=1&goal=${encodeURIComponent(query)}` : `/ask-fahim?vault=1&q=${encodeURIComponent(query)}`);
+    sessionStorage.setItem("takhta-vault-handoff", JSON.stringify(context));
+    navigate(agent ? `/agent?vault=1&goal=${encodeURIComponent(query)}` : `/tutor?vault=1&q=${encodeURIComponent(query)}`);
   };
 
   const remove = async (id: string) => {
@@ -170,7 +170,7 @@ export default function KnowledgeVault({ language }: { language: "ar" | "en" }) 
   return (
     <main className="min-h-[80vh] bg-[var(--surface)] pb-20">
       {/* ——— Hero ——— */}
-      <section className="fahim-band-hero relative overflow-hidden border-b border-[var(--band)] bg-[var(--band)] px-4 py-10 text-white sm:px-6 lg:py-14">
+      <section className="tk-band-hero relative overflow-hidden border-b border-[var(--band)] bg-[var(--band)] px-4 py-10 text-white sm:px-6 lg:py-14">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -214,7 +214,7 @@ export default function KnowledgeVault({ language }: { language: "ar" | "en" }) 
                 className="sr-only"
               />
               <span className="flex items-center justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--saffron)] text-[#14213D] shadow-lg">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--saffron)] text-[#141c44] shadow-lg">
                   <UploadCloud className="h-6 w-6" strokeWidth={1.75} />
                 </span>
                 {importing ? (
@@ -342,7 +342,7 @@ export default function KnowledgeVault({ language }: { language: "ar" | "en" }) 
                 <button
                   type="button"
                   onClick={() => ask()}
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-[#173F5F] px-5 py-3.5 text-sm font-black text-white transition hover:bg-[#0F766E] sm:shadow-[3px_3px_0_#F2B84B]"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-[#2340c7] px-5 py-3.5 text-sm font-black text-white transition hover:bg-[#0e6b52] sm:shadow-[3px_3px_0_#ffd84d]"
                 >
                   <BrainCircuit className="h-[1.125rem] w-[1.125rem]" />
                   {t.ask}

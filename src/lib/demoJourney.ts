@@ -11,7 +11,7 @@ import { syncEvidenceToReviewCards } from '@/lib/reviewBridge';
  * with one action; nothing is uploaded to the cloud on the reviewer's behalf.
  */
 
-const FLAG_KEY = 'fahim-demo-journey-v1';
+const FLAG_KEY = 'takhta-demo-journey-v1';
 const ID_PREFIX = 'demo-mariam-';
 const CARD_PREFIX = 'ev-demo-mariam-';
 
@@ -140,16 +140,16 @@ export function seedDemoJourney(): number {
   recordStudyAction('session', 'مشتقات الدوال', { demo: true });
   writeScopedJson(FLAG_KEY, true);
   syncEvidenceToReviewCards();
-  window.dispatchEvent(new Event('fahim-progress'));
+  window.dispatchEvent(new Event('takhta-progress'));
   return added;
 }
 
 export function clearDemoJourney() {
   const sessions = loadLearningSessions().filter((session) => !session.id.startsWith(ID_PREFIX));
-  writeScopedJson('fahim-learning-sessions-v1', sessions);
+  writeScopedJson('takhta-learning-sessions-v1', sessions);
   persistReviewCards(loadReviewCards().filter((card) => !card.id.startsWith(CARD_PREFIX)));
   clearDemoStudyEvents();
   writeScopedJson(FLAG_KEY, false);
-  window.dispatchEvent(new Event('fahim-evidence'));
-  window.dispatchEvent(new Event('fahim-progress'));
+  window.dispatchEvent(new Event('takhta-evidence'));
+  window.dispatchEvent(new Event('takhta-progress'));
 }

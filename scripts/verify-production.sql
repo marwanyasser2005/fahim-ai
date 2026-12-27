@@ -23,6 +23,12 @@ select jsonb_build_object(
   'policy_count', (
     select count(*) from pg_policies where schemaname = 'public'
   ),
+  -- These three were blocked by migration errors fixed on 2026-12-26. Each must be true.
+  'badge_triggers_split', to_regprocedure('public.award_badges_after_learning_events_v2()') is not null,
+  'xp_is_protected', not has_column_privilege('authenticated', 'public.profiles', 'xp', 'update'),
+  'credentials_are_signed', to_regprocedure('public.credential_signature_v1(text)') is not null,
+  'exam_progress_ready', to_regclass('public.exam_progress') is not null,
+  'class_sharing_ready', to_regprocedure('public.class_exam_signal_v1(uuid)') is not null,
   'latest_migration', (
     select max(version) from supabase_migrations.schema_migrations
   )

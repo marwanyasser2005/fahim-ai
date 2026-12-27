@@ -12,6 +12,7 @@ export type VaultHit = {
   location: string;
 };
 
+// Kept from the former product name: renaming it would orphan learners' stored files.
 const DB_NAME = 'fahim-knowledge-v1';
 const STORE = 'sources';
 const MAX_FILE_SIZE = 15 * 1024 * 1024;

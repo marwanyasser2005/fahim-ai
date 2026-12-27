@@ -58,7 +58,7 @@ export interface AgentHandlers {
 
 /**
  * Stream one agent turn as newline-delimited JSON, surfacing the live plan→act→observe trace.
- * Mirrors streamFahim so it shares the app's session-recovery fetch and Bearer injection.
+ * Mirrors streamTutor so it shares the app's session-recovery fetch and Bearer injection.
  */
 export async function streamAgent(request: AgentRequest, handlers: AgentHandlers, signal?: AbortSignal): Promise<void> {
   const response = await authenticatedFetch('/api/agent', {

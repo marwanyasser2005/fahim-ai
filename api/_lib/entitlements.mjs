@@ -2,13 +2,13 @@
  * AI session entitlement gate — centralized so chat, quiz, and the agent share one policy.
  *
  * While payment/billing is being finalized, every learner gets unlimited top-tier ("Pro")
- * access: FAHIM_UNLIMITED_ACCESS defaults to on, so consumption is never blocked and nothing
- * is metered. Set FAHIM_UNLIMITED_ACCESS=false (in Vercel env) to re-enable per-plan metering
+ * access: TAKHTA_UNLIMITED_ACCESS defaults to on, so consumption is never blocked and nothing
+ * is metered. Set TAKHTA_UNLIMITED_ACCESS=false (in Vercel env) to re-enable per-plan metering
  * through consume_entitlement_v1 — no code change needed to flip it back.
  */
 
 export function unlimitedAccessEnabled() {
-  return String(process.env.FAHIM_UNLIMITED_ACCESS ?? 'true').trim().toLowerCase() !== 'false';
+  return String(process.env.TAKHTA_UNLIMITED_ACCESS ?? process.env.FAHIM_UNLIMITED_ACCESS ?? 'true').trim().toLowerCase() !== 'false';
 }
 
 /**

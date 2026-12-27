@@ -13,7 +13,7 @@ import { readScopedJson, writeScopedJson } from '@/lib/userScope';
  * that the memory badges depend on were never emitted.
  */
 
-const LINK_KEY = 'fahim-evidence-review-links-v1';
+const LINK_KEY = 'takhta-evidence-review-links-v1';
 
 type LinkIndex = Record<string, string>; // sessionId -> cardId
 

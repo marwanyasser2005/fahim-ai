@@ -12,7 +12,7 @@ export interface QuizAttempt {
   createdAt: string;
 }
 
-const KEY = 'fahim-quiz-attempts-v1';
+const KEY = 'takhta-quiz-attempts-v1';
 
 export function calculateMastery(score: number, total: number) {
   if (!Number.isFinite(score) || !Number.isFinite(total) || total <= 0) return 0;
@@ -37,7 +37,7 @@ export function saveQuizAttempt(input: Omit<QuizAttempt, 'id' | 'mastery' | 'cre
   };
   const attempts = [attempt, ...loadQuizAttempts()].slice(0, 100);
   localStorage.setItem(KEY, JSON.stringify(attempts));
-  window.dispatchEvent(new Event('fahim-progress'));
+  window.dispatchEvent(new Event('takhta-progress'));
   return attempt;
 }
 

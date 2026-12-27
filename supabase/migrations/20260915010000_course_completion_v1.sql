@@ -46,6 +46,19 @@ create table if not exists public.lessons (
   updated_at timestamptz not null default now()
 );
 
+-- The 2025 schema named this column `order_index`, and the statement above
+-- leaves an existing table as it is.
+do $$
+begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'lessons' and column_name = 'position') then
+    alter table public.lessons add column position integer not null default 1;
+    if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'lessons' and column_name = 'order_index') then
+      update public.lessons set position = coalesce(order_index, 0) + 1;
+    end if;
+  end if;
+end;
+$$;
+
 create index if not exists lessons_course_position_idx on public.lessons(course_id, position);
 
 alter table public.courses enable row level security;

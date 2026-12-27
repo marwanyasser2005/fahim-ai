@@ -7,7 +7,7 @@ export type CourseProgress = {
 
 import { readScopedJson, writeScopedJson } from '@/lib/userScope';
 
-const KEY = 'fahim-course-progress-v1';
+const KEY = 'takhta-course-progress-v1';
 
 export function loadCourseProgress(): CourseProgress[] {
   const parsed = readScopedJson<CourseProgress[]>(KEY, []);
@@ -27,5 +27,5 @@ export function saveCourseProgress(progress: CourseProgress) {
   const items = loadCourseProgress().filter((item) => item.courseId !== progress.courseId);
   items.unshift({ ...progress, completedLessonIds: [...new Set(progress.completedLessonIds)], updatedAt: new Date().toISOString() });
   writeScopedJson(KEY, items.slice(0, 50));
-  window.dispatchEvent(new Event('fahim-progress'));
+  window.dispatchEvent(new Event('takhta-progress'));
 }

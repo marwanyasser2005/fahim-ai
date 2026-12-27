@@ -3,15 +3,13 @@ import { describe, expect, it } from 'vitest';
 
 const dashboard = readFileSync(new URL('../src/pages/Dashboard.tsx', import.meta.url), 'utf8');
 const quiz = readFileSync(new URL('../src/pages/QuizLab.tsx', import.meta.url), 'utf8');
-const navbar = readFileSync(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8');
+const navigation = readFileSync(new URL('../src/lib/appNavigation.ts', import.meta.url), 'utf8');
 const dock = readFileSync(new URL('../src/components/MobileDock.tsx', import.meta.url), 'utf8');
 
-describe('competition learning experience', () => {
-  it('makes assessment—not chat or gamification—the primary signed-in action', () => {
-    expect(navbar).toContain('"/quiz-lab"');
-    expect(dock).toContain("to: '/quiz-lab'");
-    expect(dock).toContain('primary: true');
-    expect(dock).not.toContain("to: '/ask-fahim', ar: 'اسأل'");
+describe('learning experience', () => {
+  it('makes exam practice, not chat or gamification, the primary action', () => {
+    expect(navigation).toContain("to: '/exam'");
+    expect(dock).toMatch(/to: '\/exam',[^}]+primary: true/);
   });
 
   it('centres the dashboard on evidence, misconceptions, and retention', () => {

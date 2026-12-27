@@ -30,7 +30,7 @@ const unavailableReply = ({ language }: TutorRequest, errorCode = 'not-configure
   };
 };
 
-export async function askFahim(request: TutorRequest): Promise<TutorReply> {
+export async function askTutor(request: TutorRequest): Promise<TutorReply> {
   try {
     const response = await authenticatedFetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
     const data = await response.json().catch(() => ({})) as { answer?: string; sources?: TutorSource[]; error?: string; generationId?: string };
@@ -39,7 +39,7 @@ export async function askFahim(request: TutorRequest): Promise<TutorReply> {
   } catch { return unavailableReply(request, 'network-error'); }
 }
 
-export async function streamFahim(
+export async function streamTutor(
   request: TutorRequest,
   handlers: { onMeta?: (sources: TutorSource[], generationId: string) => void; onDelta: (text: string) => void },
   signal?: AbortSignal,

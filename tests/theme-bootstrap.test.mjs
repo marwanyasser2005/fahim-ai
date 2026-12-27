@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 
 const csp = vercel.headers
@@ -37,8 +38,10 @@ describe('pre-paint theme and language bootstrap', () => {
   });
 
   it('reads the same storage keys the application uses', () => {
-    for (const key of ['fahim-theme', 'fahim-language', 'fahim-low-bandwidth']) {
-      expect(html).toContain(key);
+    for (const key of ['theme', 'language', 'low-bandwidth']) {
+      expect(html).toContain(`read('${key}')`);
+      expect(app).toContain(`'takhta-${key}'`);
     }
+    expect(html).toContain("localStorage.getItem('takhta-' + key) || localStorage.getItem('fahim-' + key)");
   });
 });

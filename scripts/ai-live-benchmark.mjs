@@ -8,7 +8,7 @@ const limitArg = process.argv.find((value) => value.startsWith('--limit='));
 const limit = Math.min(120, Math.max(1, Number(limitArg?.split('=')[1]) || 12));
 
 const target = process.argv.find((value) => value.startsWith('--target='))?.slice(9);
-if (target && target !== 'https://fahim-ai-egypt.vercel.app') throw new Error('Evaluation target must be the scoped Fahim production URL.');
+if (target && target !== 'https://fahim-ai-egypt.vercel.app') throw new Error('Evaluation target must be the scoped Takhta production URL.');
 let bearer;
 if (target) {
   const client = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY, { auth: { persistSession: false } });

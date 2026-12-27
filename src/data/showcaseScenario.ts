@@ -35,5 +35,5 @@ export const showcaseTeacherInsight = {
   titleAr: 'الخلط بين السرعة والتسارع',
   titleEn: 'Confusing velocity with acceleration',
   noteAr: 'بيانات توضيحية معدّة لعرض الهاكاثون، وليست بيانات طلاب حقيقيين.',
-  noteEn: 'Illustrative hackathon demo data, not real student data.',
+  noteEn: 'Illustrative demo data, not real student data.',
 };

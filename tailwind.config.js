@@ -4,7 +4,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      // Fahim's palette is owned by src/styles/tokens.css. Exposing it here means
+      // Takhta's palette is owned by src/styles/tokens.css. Exposing it here means
       // components can write `bg-panel` / `text-muted` instead of `bg-[var(--panel)]`,
       // and every token stays theme-aware because it resolves at runtime.
       colors: {

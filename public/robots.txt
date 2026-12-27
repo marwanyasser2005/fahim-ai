@@ -6,7 +6,7 @@ Disallow: /onboarding
 Disallow: /profile
 Disallow: /admin
 Disallow: /workspace
-Disallow: /ask-fahim
+Disallow: /tutor
 Disallow: /knowledge-vault
 Disallow: /review
 Disallow: /studio

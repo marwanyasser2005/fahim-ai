@@ -1,8 +1,8 @@
-# Fahim AI Evaluation Protocol
+# Takhta Evaluation Protocol
 
 ## Purpose
 
-Fahim evaluates two different things and never combines them into one misleading number:
+Takhta evaluates two different things and never combines them into one misleading number:
 
 1. **Deterministic product-contract coverage** — whether required access, privacy, evidence, grading, and reporting controls exist in the shipped implementation.
 2. **Model and educational performance** — whether AI responses are accurate and pedagogically useful, and whether learners improve and retain knowledge.
@@ -52,7 +52,7 @@ Two reviewers score each response independently on a 0–2 rubric. Disagreement 
 Use the Teacher Cockpit pilot workflow with explicit consent:
 
 1. pre-test and open explanation;
-2. traceable Fahim learning cycle;
+2. traceable Takhta learning cycle;
 3. immediate post-test;
 4. delayed recall;
 5. transfer question in a different context.

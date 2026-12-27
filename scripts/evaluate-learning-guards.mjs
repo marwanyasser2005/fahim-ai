@@ -185,7 +185,7 @@ const controls = [
 const passed = controls.filter((control) => control.status === 'passed').length;
 const report = {
   schemaVersion: 2,
-  suiteId: 'fahim-learning-guard-suite',
+  suiteId: 'takhta-learning-guard-suite',
   evaluationKind: 'deterministic-contract-coverage',
   passed,
   total: controls.length,

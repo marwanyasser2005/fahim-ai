@@ -7,7 +7,7 @@ const scenario = readFileSync(new URL('../src/data/showcaseScenario.ts', import.
 const migration = readFileSync(new URL('../supabase/migrations/20260825000000_learning_event_spine.sql', import.meta.url), 'utf8');
 const ai = readFileSync(new URL('../api/chat.mjs', import.meta.url), 'utf8');
 
-describe('hackathon competition contract', () => {
+describe('learning loop contract', () => {
   it('keeps a public deterministic showcase and a protected passport', () => {
     expect(app).toContain('path="/showcase"');
     expect(app).toContain('path="/demo"');
