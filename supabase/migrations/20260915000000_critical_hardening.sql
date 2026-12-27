@@ -44,8 +44,16 @@ revoke all on function public.award_badges_after_learning_events_v2() from publi
 drop trigger if exists award_badges_after_learning_event_v1 on public.learning_events;
 drop function if exists public.award_badges_after_learning_event_v1();
 
+-- Postgres rejects a transition table on a trigger with more than one event, so insert
+-- and update each get their own trigger. (The combined form could never be applied.)
 create trigger award_badges_after_learning_event_v1
-after insert or update on public.learning_events
+after insert on public.learning_events
+referencing new table as inserted_events
+for each statement execute function public.award_badges_after_learning_events_v2();
+
+drop trigger if exists award_badges_after_learning_event_update_v1 on public.learning_events;
+create trigger award_badges_after_learning_event_update_v1
+after update on public.learning_events
 referencing new table as inserted_events
 for each statement execute function public.award_badges_after_learning_events_v2();
 
@@ -71,7 +79,13 @@ drop trigger if exists award_badges_after_progress_v1 on public.progress;
 drop function if exists public.award_badges_after_progress_v1();
 
 create trigger award_badges_after_progress_v1
-after insert or update on public.progress
+after insert on public.progress
+referencing new table as changed_progress
+for each statement execute function public.award_badges_after_progress_v2();
+
+drop trigger if exists award_badges_after_progress_update_v1 on public.progress;
+create trigger award_badges_after_progress_update_v1
+after update on public.progress
 referencing new table as changed_progress
 for each statement execute function public.award_badges_after_progress_v2();
 

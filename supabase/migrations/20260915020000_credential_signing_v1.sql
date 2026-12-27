@@ -34,7 +34,7 @@ revoke all on public.credential_signing_keys from public, anon, authenticated;
 do $$
 begin
   if not exists (select 1 from public.credential_signing_keys where retired_at is null) then
-    insert into public.credential_signing_keys (secret) values (encode(gen_random_bytes(48), 'hex'));
+    insert into public.credential_signing_keys (secret) values (encode(extensions.gen_random_bytes(48), 'hex'));
   end if;
 end;
 $$;
@@ -85,7 +85,8 @@ returns text
 language sql
 stable
 security definer
-set search_path = public
+-- Supabase installs pgcrypto in `extensions`, and SQL functions are checked on creation.
+set search_path = public, extensions
 as $$
   select encode(hmac(payload, public.credential_signing_secret_v1(), 'sha256'), 'hex');
 $$;

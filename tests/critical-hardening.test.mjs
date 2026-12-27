@@ -67,7 +67,7 @@ describe('course completion migration', () => {
 describe('credential signing migration', () => {
   it('keeps the signing key inside the database, unreachable by clients', () => {
     expect(signing).toContain('create table if not exists public.credential_signing_keys');
-    expect(signing).toContain('encode(gen_random_bytes(48)');
+    expect(signing).toContain('encode(extensions.gen_random_bytes(48)');
     expect(signing).toContain('revoke all on public.credential_signing_keys from public, anon, authenticated');
   });
 

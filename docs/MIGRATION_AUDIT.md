@@ -65,3 +65,14 @@ New migrations applied in order after `20260830010000`:
 
 All three are additive: no table, column or row is dropped, and the course seed refuses to run
 against a project that already has course content.
+
+## 2026-12-25 — assessment integrity
+
+`20261225000000_assessment_integrity.sql` makes scores, courses, lessons, quizzes and questions
+writable by the server only, and hides `answer_key` and `explanation` from browser roles. It is
+self-contained and safe to repeat, so it can be applied before the pending migrations.
+
+Four earlier migrations were corrected in place because they could not be applied to a clean
+Supabase database: `20250918005222`, `20260915000000`, `20260915010000` and `20260915020000`. An
+environment that already records them as applied is unaffected. `tests/assessment-integrity.test.mjs`
+now applies the whole chain to a real Postgres. Run `scripts/verify-production.sql` afterwards.

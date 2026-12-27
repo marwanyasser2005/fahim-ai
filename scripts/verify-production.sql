@@ -23,6 +23,29 @@ select jsonb_build_object(
   'policy_count', (
     select count(*) from pg_policies where schemaname = 'public'
   ),
+  -- The next four must be true.
+  'scores_are_server_written', not has_table_privilege('authenticated', 'public.quiz_results', 'insert, update, delete'),
+  'course_content_is_server_written', not (
+    has_table_privilege('authenticated', 'public.courses', 'insert, update, delete')
+    or has_table_privilege('authenticated', 'public.lessons', 'insert, update, delete')
+    or has_table_privilege('authenticated', 'public.quizzes', 'insert, update, delete')
+    or has_table_privilege('authenticated', 'public.quiz_questions', 'insert, update, delete')
+  ),
+  'answer_keys_are_hidden', not (
+    has_column_privilege('anon', 'public.quiz_questions', 'answer_key', 'select')
+    or has_column_privilege('authenticated', 'public.quiz_questions', 'answer_key', 'select')
+  ),
+  'xp_is_protected', not has_column_privilege('authenticated', 'public.profiles', 'xp', 'update'),
+  -- Review these by hand if they are not zero. They count rows that did not come from the
+  -- grading function or the course owner. Zero does not prove that no row was altered.
+  'scores_to_review', (
+    select count(*) from public.quiz_results
+    where grading_feedback ->> 'policy' is distinct from 'server_graded_course_assessment_v1'
+  ),
+  'quizzes_to_review', (
+    select count(*) from public.quizzes q join public.courses c on c.id = q.course_id
+    where q.created_by is not null and q.created_by is distinct from c.teacher_id
+  ),
   'latest_migration', (
     select max(version) from supabase_migrations.schema_migrations
   )
