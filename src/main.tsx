@@ -20,7 +20,9 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>
 );
 
-if (import.meta.env.PROD) void import('@/lib/telemetry').then(({ startWebVitalsTelemetry }) => startWebVitalsTelemetry());
+if (import.meta.env.PROD && navigator.onLine) {
+  void import('@/lib/telemetry').then(({ startWebVitalsTelemetry }) => startWebVitalsTelemetry()).catch(() => undefined);
+}
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js', { scope: '/' }));

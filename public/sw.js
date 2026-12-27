@@ -1,5 +1,5 @@
 const CACHE = 'rassikhli-shell-v2';
-const SHELL = ['/', '/mobile-app', '/manifest.webmanifest', '/brand/rassikhli.png', '/brand/rassikhli-mask.png', '/fonts/cairo-arabic.woff2', '/fonts/cairo-latin.woff2', '/fonts/noto-kufi-arabic-variable.ttf'];
+const SHELL = ['/', '/mobile-app', '/manifest.webmanifest', '/brand/rassikhli.png', '/brand/rassikhli-mask.png', '/fonts/cairo-arabic.woff2', '/fonts/cairo-latin.woff2', '/fonts/noto-kufi-arabic.woff2'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL).then(async () => {
@@ -23,5 +23,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(request).then((response) => { if (response.ok && !url.search && ['/','/practice','/mobile-app','/how-it-works','/pricing','/about'].includes(url.pathname)) caches.open(CACHE).then((cache) => cache.put(request, response.clone())); return response; }).catch(() => caches.match(request).then((cached) => cached || caches.match('/'))));
     return;
   }
-  if (['style', 'script', 'font', 'image'].includes(request.destination)) event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => { if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, response.clone())); return response; })));
+  // Same-origin versioned assets are public and may vary by the preload Origin.
+  if (['style', 'script', 'font', 'image'].includes(request.destination)
+    && /^\/(assets|fonts|brand|images)\//.test(url.pathname)) {
+    event.respondWith(caches.open(CACHE).then(async (cache) => {
+      const cached = await cache.match(request, { ignoreVary: true });
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok && !response.headers.get('content-type')?.includes('text/html')) {
+        await cache.put(request, response.clone()).catch(() => undefined);
+      }
+      return response;
+    }));
+  }
 });
