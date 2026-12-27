@@ -20,6 +20,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import LearningContinuity from '@/components/learning/LearningContinuity';
 import LearningEvidencePanel from '@/components/learning/LearningEvidencePanel';
 import MisconceptionMap from '@/components/learning/MisconceptionMap';
+import TodayExam from '@/components/exam/TodayExam';
 import BadgeTrail from '@/components/badges/BadgeTrail';
 import LearningChanges from '@/components/learning/LearningChanges';
 import { useBadgeProgress } from '@/hooks/useBadgeProgress';
@@ -177,7 +178,9 @@ export default function Dashboard({ language }: Props) {
           </div>
         </header>
 
-        <section className={`next-action ${dueCards.length ? 'is-review' : ''}`} aria-labelledby="next-action-title">
+        <TodayExam language={language} />
+
+        {(dueCards.length > 0 || active) && <section className={`next-action ${dueCards.length ? 'is-review' : ''}`} aria-labelledby="next-action-title">
           <span className="next-action-icon"><NextIcon aria-hidden="true" /></span>
           <div>
             <p>{next.kicker}</p>
@@ -186,12 +189,9 @@ export default function Dashboard({ language }: Props) {
             <span>{next.body}</span>
           </div>
           <Link to={next.href}>{next.cta}<Arrow aria-hidden="true" /></Link>
-        </section>
+        </section>}
 
-        {sessions.length === 0 && !demoLoaded ? <section className="demo-invite" aria-label={t.demoTitle}>
-          <div><p className="section-kicker"><BrainCircuit aria-hidden="true" />{t.demoTitle}</p><p className="demo-invite-body">{t.demoBody}</p></div>
-          <button type="button" className="atlas-primary" onClick={loadDemo}><Layers3 aria-hidden="true" />{t.demoCta}</button>
-        </section> : demoLoaded ? <div className="demo-chip-row">
+        {demoLoaded ? <div className="demo-chip-row">
           <span><Layers3 aria-hidden="true" />{t.demoLoaded}</span>
           <button type="button" onClick={wipeDemo}>{t.demoClear}</button>
         </div> : null}

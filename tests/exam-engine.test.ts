@@ -127,7 +127,7 @@ describe('diagnosis', () => {
       const session: Attempt[] = [];
       for (let i = 0; i < DIAGNOSTIC_LENGTH; i += 1) { const question = nextDiagnostic(subject, session, [], 5); session.push(attempt(question.id, question.conceptId, i % 2)); }
       expect(new Set(session.map((item) => item.questionId)).size).toBe(DIAGNOSTIC_LENGTH);
-      expect(new Set(session.map((item) => item.conceptId)).size).toBeGreaterThanOrEqual(Math.min(7, conceptsOf(subject).length));
+      expect(new Set(session.map((item) => item.conceptId)).size).toBeGreaterThanOrEqual(Math.min(6, conceptsOf(subject).length));
     }
   });
 

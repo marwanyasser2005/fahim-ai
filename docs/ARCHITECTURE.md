@@ -49,7 +49,12 @@ flowchart TB
 | `engine.ts` | 3PL ability estimate, knowledge tracing, item selection, root cause, mock papers |
 | `essay.ts` | Line-by-line marking with error carried forward |
 | `plan.ts` | Daily plan and FSRS review dates |
+| `mistakes.ts`, `paper.ts` | Open mistakes, and printable papers with versions and keys |
+| `bankReview.ts` | Teacher verdicts on the bank, kept on the device and exported |
+| `classShare.ts` | Opt-in class summary: a band per topic, never answers or marks |
 | `store.ts`, `sync.ts` | Device storage, and merge with `exam_progress` by attempt id |
+
+Class sharing goes through four RPCs (`20261227000000`). A teacher cannot read a student’s row, and `class_exam_signal_v1` stays silent about any group smaller than three.
 
 Attempts are append-only: two devices merge without conflict. Guest progress moves to the first account that signs in on the device.
 
@@ -90,7 +95,7 @@ Attempts are append-only: two devices merge without conflict. Guest progress mov
 - Independent security assessment and documented incident exercises.
 - Institution-backed credential issuer operations.
 - Exam item difficulty is judged by the authors, not calibrated on learners. Content has not been reviewed by specialist teachers.
-- The exam bank covers the core of three subjects, not the full syllabus.
+- The exam bank covers the core of five subjects, not the full syllabus.
 - Exactly one catalog course is server-backed and therefore credential-eligible; the other nine paths record progress only on the device.
 - The manual transfer flow stays closed until an administrator publishes a verified payment destination, because the product refuses to display a placeholder account number.
 - Misconception diagnosis accuracy is unmeasured; the category is an unvalidated model label and no confidence value is reported for it.

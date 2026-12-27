@@ -38,7 +38,7 @@ describe('teacher cockpit and defensible impact contract', () => {
 
   it('keeps the teacher cockpit behind authentication', () => {
     expect(app).toMatch(/path="\/teacher".+ProtectedRoute/);
-    expect(classSignal).toContain('MISCONCEPTION ATLAS');
+    expect(classSignal).toContain('أنماط الأخطاء');
     expect(pilotEvidence).toContain('REPORTING GATE');
   });
 });

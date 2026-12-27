@@ -52,6 +52,9 @@ const ExamRun = lazy(() => import('@/pages/exam/ExamRun'));
 const ExamMock = lazy(() => import('@/pages/exam/ExamMock'));
 const ExamPlan = lazy(() => import('@/pages/exam/ExamPlan'));
 const ExamReport = lazy(() => import('@/pages/exam/ExamReport'));
+const ExamMistakes = lazy(() => import('@/pages/exam/ExamMistakes'));
+const PaperMaker = lazy(() => import('@/pages/exam/PaperMaker'));
+const BankReviewPage = lazy(() => import('@/pages/exam/BankReviewPage'));
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => localStorage.getItem('takhta-language') === 'en' ? 'en' : 'ar');
@@ -113,6 +116,9 @@ function AppShell({ language, setLanguage, theme, setTheme, lowBandwidth, setLow
               <Route path="/exam/mock" element={<ExamMock language={language} />} />
               <Route path="/exam/plan" element={<ExamPlan language={language} />} />
               <Route path="/exam/report" element={<ExamReport language={language} />} />
+              <Route path="/exam/mistakes" element={<ExamMistakes language={language} />} />
+              <Route path="/exam/paper" element={<PaperMaker language={language} />} />
+              <Route path="/exam/bank" element={<BankReviewPage language={language} />} />
               <Route path="/how-it-works" element={<HowItWorks language={language} />} />
               <Route path="/pricing" element={<Pricing language={language} />} />
               <Route path="/about" element={<About language={language} />} />
@@ -175,6 +181,9 @@ const routeTitles: Record<string, { ar: string; en: string }> = {
   '/exam': { ar: 'التشخيص والتدريب | تختة', en: 'Diagnose and practise | Takhta' },
   '/exam/mock': { ar: 'امتحان تجريبي | تختة', en: 'Mock exam | Takhta' },
   '/exam/plan': { ar: 'خطة المذاكرة | تختة', en: 'Study plan | Takhta' },
+  '/exam/mistakes': { ar: 'كراسة الأخطاء | تختة', en: 'Mistake notebook | Takhta' },
+  '/exam/paper': { ar: 'اعمل ورقة امتحان | تختة', en: 'Make an exam paper | Takhta' },
+  '/exam/bank': { ar: 'مراجعة بنك الأسئلة | تختة', en: 'Question bank review | Takhta' },
   '/exam/report': { ar: 'تقرير ولي الأمر | تختة', en: 'Parent report | Takhta' },
   '/how-it-works': { ar: 'كيف تعمل تختة | من المصدر إلى الدليل', en: 'How Takhta works | From source to evidence' },
   '/courses': { ar: 'مسارات تختة التعليمية', en: 'Takhta learning paths' },

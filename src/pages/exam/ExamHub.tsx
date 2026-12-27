@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { ClipboardList, FileText, Send, Stethoscope } from 'lucide-react';
+import { BookX, ClipboardList, FileText, Send, Stethoscope } from 'lucide-react';
 import MathText from '@/components/exam/MathText';
 import ReadinessBar from '@/components/exam/ReadinessBar';
 import { bandOf, masteryMap, readiness, rootCauses, type Band } from '@/exam/engine';
@@ -45,6 +45,7 @@ export default function ExamHub({ language }: { language: Lang }) {
           <Link className="btn btn-primary" to={`/exam/diagnose/${subject}`}><Stethoscope aria-hidden="true" />{map.size && [...map.values()].some((item) => item.attempts) ? (ar ? 'أعد التشخيص' : 'Diagnose again') : (ar ? 'ابدأ التشخيص: 12 سؤالًا' : 'Start the diagnostic: 12 questions')}</Link>
           <Link className="btn" to={`/exam/mock?subject=${subject}`}><FileText aria-hidden="true" />{ar ? 'امتحان تجريبي' : 'Mock exam'}</Link>
           <Link className="btn" to="/exam/plan"><ClipboardList aria-hidden="true" />{ar ? 'خطة المذاكرة' : 'Study plan'}</Link>
+          {state.attempts.length > 0 && <Link className="btn" to="/exam/mistakes"><BookX aria-hidden="true" />{ar ? 'كراسة الأخطاء' : 'Mistake notebook'}</Link>}
           <Link className="btn" to="/exam/report"><Send aria-hidden="true" />{ar ? 'تقرير لولي الأمر' : 'Report for a parent'}</Link>
         </div>
       </div>

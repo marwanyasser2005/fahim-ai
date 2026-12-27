@@ -1,6 +1,6 @@
 export type Lang = 'ar' | 'en';
 export type L = { ar: string; en: string };
-export type SubjectId = 'physics' | 'chemistry' | 'math';
+export type SubjectId = 'physics' | 'chemistry' | 'biology' | 'math' | 'mechanics';
 
 /** One node of the prerequisite graph. `weight` is a planning weight, not an official mark share. */
 export type Concept = {

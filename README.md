@@ -17,9 +17,16 @@ In a crowded Egyptian classroom, the front bench (*takhta*) is where the teacher
 | **Written answers** | Marked line by line. One early slip does not cost the later steps. |
 | **Mock exam** | Timed, half the marks written, survives a reload. |
 | **Plan** | A daily schedule to exam day, foundations first, with FSRS review dates. |
+| **Mistake notebook** | Open mistakes grouped by the thinking error, closed by solving the same idea with new numbers. |
 | **Parent report** | Numbers and topics only, sent by the student over WhatsApp or printed. |
 
-All of this runs on the device: no account, no AI cost, and no connection after the first visit. Coverage today is 25 topics and 64 question models across physics, chemistry, and pure mathematics, in Arabic and English.
+All of this runs on the device: no account, no AI cost, and no connection after the first visit. Coverage today is 41 topics and 101 question models across physics, chemistry, biology, and pure and applied mathematics, in Arabic and English.
+
+## For teachers and centres
+
+- **Exam paper** (`/exam/paper`): a printable A4 paper in up to four versions, with an answer key and marking scheme. A code rebuilds the same paper.
+- **Bank review** (`/exam/bank`): check every question model with different numbers, record a verdict and a note, and export to Excel.
+- **Class signal**: students may choose to share practice with a class. The teacher sees counts per topic and the shared mistake, only from three students up, with no names. Stopping deletes the data.
 
 With an account, or as a guest with a connection, there is also a sourced AI tutor, a tutoring agent, a private file vault, skill paths with signed certificates, and a teacher room with classes and privacy-gated error patterns.
 
@@ -27,8 +34,8 @@ With an account, or as a guest with a connection, there is also a sourced AI tut
 
 - No effect on grades has been measured with real students.
 - Question difficulty is the authors' judgement, not calibrated on answers.
-- No specialist teacher has reviewed the content. This should happen before promoting it to students.
-- The bank covers the core of three subjects, not the full syllabus.
+- No specialist teacher has reviewed the content. This should happen before promoting it to students; `/exam/bank` is built for it.
+- The bank covers the core of five subjects, not the full syllabus. Arabic, English, and the humanities are not covered.
 - The 50% written share comes from December 2026 press reports. Confirm it against the Ministry's sample papers.
 
 ## Run it

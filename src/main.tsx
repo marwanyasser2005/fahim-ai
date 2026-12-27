@@ -30,7 +30,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
       if (connection?.saveData || document.documentElement.dataset.lowBandwidth === 'true') return;
       // Load the exam tools once, then hand every file this page used to the worker.
-      await Promise.all([import('@/pages/exam/ExamHub'), import('@/pages/exam/ExamRun'), import('@/pages/exam/ExamMock'), import('@/pages/exam/ExamPlan'), import('@/pages/exam/ExamReport')]);
+      await Promise.all([import('@/pages/exam/ExamHub'), import('@/pages/exam/ExamRun'), import('@/pages/exam/ExamMock'), import('@/pages/exam/ExamPlan'), import('@/pages/exam/ExamReport'), import('@/pages/exam/ExamMistakes'), import('@/pages/exam/PaperMaker')]);
       const urls = performance.getEntriesByType('resource').map((entry) => new URL(entry.name)).filter((url) => url.origin === location.origin && url.pathname.startsWith('/assets/')).map((url) => url.pathname);
       registration.active?.postMessage({ type: 'precache', urls: [...new Set(urls)] });
     }).catch(() => undefined);

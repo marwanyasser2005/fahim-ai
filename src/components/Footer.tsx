@@ -5,7 +5,7 @@ export default function Footer({ language }: { language: 'ar' | 'en' }) {
   const ar = language === 'ar';
   const groups: Array<{ title: string; links: Array<[label: string, to: string]> }> = [
     { title: ar ? 'المذاكرة' : 'Study', links: [[ar ? 'التشخيص والتدريب' : 'Diagnose & practise', "/exam"], [ar ? 'امتحان تجريبي' : 'Mock exam', "/exam/mock"], [ar ? 'خطة المذاكرة' : 'Study plan', "/exam/plan"], [ar ? 'مسارات المهارات' : 'Skill paths', "/courses"], [ar ? 'مصادر رسمية' : 'Official sources', "/resources"]] },
-    { title: ar ? 'تختة' : 'Takhta', links: [[ar ? 'عن تختة' : 'About', "/about"], [ar ? 'كيف تعمل' : 'How it works', "/how-it-works"], [ar ? 'الأسعار' : 'Pricing', "/pricing"], [ar ? 'ما قسناه وما لم نقسه' : 'What we have measured', "/evidence"], [ar ? 'الدعم' : 'Support', "/support"]] },
+    { title: ar ? 'تختة' : 'Takhta', links: [[ar ? 'عن تختة' : 'About', "/about"], [ar ? 'كيف تعمل' : 'How it works', "/how-it-works"], [ar ? 'الأسعار' : 'Pricing', "/pricing"], [ar ? 'ما قسناه وما لم نقسه' : 'What we have measured', "/evidence"], [ar ? 'للمدرس: ورقة امتحان' : 'For teachers: exam paper', "/exam/paper"], [ar ? 'للمدرس: مراجعة الأسئلة' : 'For teachers: review questions', "/exam/bank"], [ar ? 'الدعم' : 'Support', "/support"]] },
     { title: ar ? 'الثقة' : 'Trust', links: [[ar ? 'مركز الثقة' : 'Trust Center', "/trust"], [ar ? 'الخصوصية' : 'Privacy', "/privacy"], [ar ? 'شروط الاستخدام' : 'Terms', "/terms"], [ar ? 'سياسة الذكاء الاصطناعي' : 'AI policy', "/ai-policy"], [ar ? 'الشارات والشهادات' : 'Credentials', "/credentials-policy"]] },
   ];
   return <footer className="bg-[var(--band)] pb-24 text-[#cbd4f2] sm:pb-0">

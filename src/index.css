@@ -791,11 +791,15 @@ body :is([class*="text-[7px]"], [class*="text-[8px]"], [class*="text-[9px]"], [c
   .credential-journey li:last-child { border-bottom: 0; }
 }
 @media print {
+  /* Landscape is for certificates; exam pages use the named portrait page in exam.css.
+     Only a page that holds a certificate hides the rest. */
   @page { size: A4 landscape; margin: 7mm; }
-  body * { visibility: hidden !important; }
-  .certificate-print-shell, .certificate-print-shell * { visibility: visible !important; }
+  body:has(.certificate-print-shell) * { visibility: hidden !important; }
+  body:has(.certificate-print-shell) :is(.certificate-print-shell, .certificate-print-shell *) { visibility: visible !important; }
   .certificate-print-shell { position: fixed; inset: 0; margin: 0; padding: 0; background: white; }
-  .tk-certificate { height: 190mm; border-radius: 0; box-shadow: none; }
+  .tk-certificate { height: 194mm; border-radius: 0; box-shadow: none; }
+  /* Small enough that the disclaimer under the signature always prints. */
+  .tk-certificate-content { zoom: .66; }
   .no-print { display: none !important; }
 }
 

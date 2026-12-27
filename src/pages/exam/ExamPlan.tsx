@@ -24,7 +24,7 @@ export default function ExamPlan({ language }: { language: Lang }) {
   return <main className="exam-page exam-narrow">
     <header className="exam-head"><div><h1>{ar ? 'خطة المذاكرة' : 'Study plan'}</h1><p>{plan.subjects.map((id) => subjects[id][language]).join(ar ? '، ' : ', ')}، {plan.minutesPerDay} {ar ? 'دقيقة في اليوم' : 'minutes a day'}</p></div>
       {left > 0 && <p className="exam-count"><strong>{left}</strong><span>{ar ? 'يوم على الامتحان' : 'days to the exam'}</span></p>}</header>
-    <div className="exam-actions"><button type="button" className="btn" onClick={() => setEditing(true)}>{ar ? 'عدّل الخطة' : 'Edit the plan'}</button><button type="button" className="btn no-print" onClick={() => window.print()}>{ar ? 'اطبعها' : 'Print it'}</button></div>
+    <div className="exam-actions"><button type="button" className="btn no-print" onClick={() => setEditing(true)}>{ar ? 'عدّل الخطة' : 'Edit the plan'}</button><button type="button" className="btn no-print" onClick={() => window.print()}>{ar ? 'اطبعها' : 'Print it'}</button></div>
     {days.length === 0 ? <p className="exam-right">{ar ? 'تاريخ الامتحان عدّى. عدّل الخطة لموعد جديد.' : 'The exam date has passed. Edit the plan for a new one.'}</p>
       : <ol className="plan-days">{days.map((day) => <li key={day.date} className={day.date === today ? 'is-today' : ''}>
         <h2>{day.date === today ? (ar ? 'النهارده' : 'Today') : format.format(parseDay(day.date))}</h2>

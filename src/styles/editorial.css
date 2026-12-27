@@ -90,7 +90,7 @@ textarea.atlas-field { min-height: 5.5rem; }
    3. Interaction — visible, consistent feedback everywhere.
    ------------------------------------------------------------------ */
 .tk-os :is(a, button, [role="button"], summary, input, textarea, select):focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--nile) 62%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--lapis) 62%, transparent);
   outline-offset: 2px;
   border-radius: var(--radius-control);
 }

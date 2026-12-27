@@ -23,7 +23,8 @@ export const UNITS: Record<string, L> = {
   W: { ar: 'وات', en: 'W' }, T: { ar: 'تسلا', en: 'T' }, N: { ar: 'نيوتن', en: 'N' }, Wb: { ar: 'وبر', en: 'Wb' },
   eV: { ar: 'إلكترون فولت', en: 'eV' }, J: { ar: 'جول', en: 'J' }, uF: { ar: 'ميكروفاراد', en: 'μF' }, C: { ar: 'كولوم', en: 'C' },
   g: { ar: 'جم', en: 'g' }, L: { ar: 'لتر', en: 'L' }, mol: { ar: 'مول', en: 'mol' }, M: { ar: 'مول/لتر', en: 'mol/L' }, pct: { ar: '%', en: '%' },
-  deg: { ar: 'درجة', en: '°' }, cm2s: { ar: 'سم²/ث', en: 'cm²/s' }, mps: { ar: 'م/ث', en: 'm/s' }, u: { ar: 'وحدة طول', en: 'units' }, u2: { ar: 'وحدة مساحة', en: 'square units' }, pi: { ar: 'ط (π)', en: 'π' },
+  deg: { ar: 'درجة', en: '°' }, cm2s: { ar: 'سم²/ث', en: 'cm²/s' }, mps: { ar: 'م/ث', en: 'm/s' }, u: { ar: 'وحدة طول', en: 'units' }, u2: { ar: 'وحدة مساحة', en: 'square units' }, um: { ar: 'ميكرومتر', en: 'μm' }, nm: { ar: 'نانومتر', en: 'nm' }, cm: { ar: 'سم', en: 'cm' }, m: { ar: 'م', en: 'm' }, s: { ar: 'ث', en: 's' },
+  ms2: { ar: 'م/ث²', en: 'm/s²' }, kmh: { ar: 'كم/س', en: 'km/h' }, Nm: { ar: 'نيوتن.متر', en: 'N·m' }, Ns: { ar: 'نيوتن.ثانية', en: 'N·s' }, pi: { ar: 'ط (π)', en: 'π' },
 };
 
 export function withUnit(value: number, unit: string): L {

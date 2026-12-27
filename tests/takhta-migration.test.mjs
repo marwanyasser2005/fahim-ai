@@ -110,6 +110,62 @@ describe('the whole migration chain on a clean Postgres', () => {
     await expect(db.transaction(async (tx) => { await tx.exec('set local role anon'); return tx.query('select * from public.exam_progress'); })).rejects.toThrow(/permission denied/);
   });
 
+  describe('sharing practice with a class', () => {
+    const TEACHER = '00000000-0000-4000-8000-0000000000f0';
+    const OUTSIDER = '00000000-0000-4000-8000-0000000000f9';
+    const students = [1, 2, 3, 4].map((n) => `00000000-0000-4000-8000-00000000001${n}`);
+    const CLASS = '00000000-0000-4000-8000-0000000000c1';
+    const item = (band, slip) => `[{"concept":"ohm","band":"${band}"${slip ? `,"slip":"${slip}"` : ''},"name":"secret"}]`;
+    const share = (uid, items) => as(uid, `select public.share_exam_progress_v1('${CLASS}', '${items}'::jsonb)`);
+    const signal = async () => (await as(TEACHER, `select public.class_exam_signal_v1('${CLASS}') as result`)).rows[0].result;
+
+    beforeAll(async () => {
+      await db.exec(`insert into auth.users (id, email) values ${[TEACHER, OUTSIDER, ...students].map((id) => `('${id}', '${id}@example.test')`).join(',')};
+        insert into public.organizations (id, name, slug, type, created_by) values ('00000000-0000-4000-8000-0000000000e1', 'Centre', 'centre-one', 'academy', '${TEACHER}');
+        insert into public.organization_members (organization_id, user_id, role, status) values ('00000000-0000-4000-8000-0000000000e1', '${TEACHER}', 'teacher', 'active');
+        insert into public.classes (id, organization_id, title, created_by) values ('${CLASS}', '00000000-0000-4000-8000-0000000000e1', 'Physics', '${TEACHER}');
+        insert into public.class_members (class_id, user_id, role) values ${students.map((id) => `('${CLASS}', '${id}', 'student')`).join(',')};`);
+    });
+
+    it('shows nothing about a topic until three students share it', async () => {
+      await share(students[0], item('weak', 'inverse')); await share(students[1], item('weak', 'inverse'));
+      expect(await signal()).toEqual({ sharing: 2, topics: [] });
+      await share(students[2], item('solid'));
+      // Three share the topic, but only two are weak: that count stays hidden.
+      expect(await signal()).toEqual({ sharing: 3, topics: [{ concept: 'ohm', learners: 3, weak: null, slip: null, slipLearners: null }] });
+      await share(students[3], item('weak', 'inverse'));
+      expect(await signal()).toEqual({ sharing: 4, topics: [{ concept: 'ohm', learners: 4, weak: 3, slip: 'inverse', slipLearners: 3 }] });
+    });
+
+    it('cannot be inflated by one student repeating a topic', async () => {
+      const repeated = `[${Array.from({ length: 5 }, () => '{"concept":"laser","band":"weak"}').join(',')}]`;
+      await share(students[0], repeated);
+      expect((await signal()).topics.some((topic) => topic.concept === 'laser')).toBe(false);
+    });
+
+    it('stores only the known fields and rejects anything malformed', async () => {
+      const { rows } = await db.query('select items from public.exam_class_shares');
+      expect(JSON.stringify(rows)).not.toContain('secret');
+      for (const bad of ['{}', '[1]', '[{"concept":"<b>","band":"weak"}]', '[{"concept":"ohm","band":"x"}]']) await expect(share(students[0], bad)).rejects.toThrow(/invalid_items/);
+    });
+
+    it('keeps rows private, even from the teacher, and refuses outsiders', async () => {
+      expect((await as(TEACHER, 'select * from public.exam_class_shares')).rows).toHaveLength(0);
+      expect((await as(students[1], 'select user_id from public.exam_class_shares')).rows).toEqual([{ user_id: students[1] }]);
+      await expect(as(OUTSIDER, `select public.class_exam_signal_v1('${CLASS}')`)).rejects.toThrow(/Teacher access required/);
+      await expect(as(students[0], `select public.class_exam_signal_v1('${CLASS}')`)).rejects.toThrow(/Teacher access required/);
+      await expect(share(OUTSIDER, item('weak'))).rejects.toThrow(/not a student/);
+      await expect(as(students[0], `insert into public.exam_class_shares values ('${CLASS}', '${students[0]}', '[]', now())`)).rejects.toThrow(/permission denied/);
+    });
+
+    it('deletes the data when a student stops sharing or leaves', async () => {
+      await as(students[3], `select public.stop_exam_sharing_v1('${CLASS}')`);
+      await db.exec(`delete from public.class_members where user_id = '${students[2]}'`);
+      expect((await db.query('select count(*)::int as n from public.exam_class_shares')).rows[0].n).toBe(2);
+      expect((await as(students[3], 'select title, sharing from public.my_exam_classes_v1()')).rows).toEqual([{ title: 'Physics', sharing: false }]);
+    });
+  });
+
   it('rejects exam documents that are not objects or are too large', async () => {
     await expect(as(B, `insert into public.exam_progress (user_id, state) values ('${B}', '[]')`)).rejects.toThrow();
     await expect(as(B, `insert into public.exam_progress (user_id, state) values ('${B}', jsonb_build_object('x', repeat('a', 2000001)))`)).rejects.toThrow();

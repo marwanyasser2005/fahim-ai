@@ -3,8 +3,10 @@ import { conceptById } from '../concepts';
 import { physics } from './physics';
 import { chemistry } from './chemistry';
 import { math } from './math';
+import { biology } from './biology';
+import { mechanics } from './mechanics';
 
-export const templates: Template[] = [...physics, ...chemistry, ...math];
+export const templates: Template[] = [...physics, ...chemistry, ...biology, ...math, ...mechanics];
 export const templateById = new Map(templates.map((template) => [template.id, template]));
 export const templatesOf = (conceptId: string) => templates.filter((template) => template.conceptId === conceptId);
 export const subjectOf = (template: Template): SubjectId => conceptById.get(template.conceptId)!.subject;

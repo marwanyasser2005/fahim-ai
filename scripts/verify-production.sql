@@ -28,6 +28,7 @@ select jsonb_build_object(
   'xp_is_protected', not has_column_privilege('authenticated', 'public.profiles', 'xp', 'update'),
   'credentials_are_signed', to_regprocedure('public.credential_signature_v1(text)') is not null,
   'exam_progress_ready', to_regclass('public.exam_progress') is not null,
+  'class_sharing_ready', to_regprocedure('public.class_exam_signal_v1(uuid)') is not null,
   'latest_migration', (
     select max(version) from supabase_migrations.schema_migrations
   )

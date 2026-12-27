@@ -87,3 +87,5 @@ certificate issuance (`digest` had the same schema problem), closes the two gaps
 `xp_is_protected`, `credentials_are_signed`, or `badge_triggers_split` is false, the September
 hardening never reached production; take a backup and apply the pending migrations in order.
 `tests/takhta-migration.test.mjs` now runs the full chain on every test run.
+
+`20261227000000_exam_class_sharing.sql` adds opt-in class sharing. It only adds one table and four functions.

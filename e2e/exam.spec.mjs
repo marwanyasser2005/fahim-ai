@@ -65,3 +65,35 @@ test('old links and saved settings survive the rename', async ({ page }) => {
   await page.goto('/login');
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 });
+
+test('a mistake leaves the notebook once the idea is solved', async ({ page }) => {
+  await page.goto('/exam');
+  await page.evaluate(() => localStorage.setItem('takhta-exam-v1', JSON.stringify({ version: 1, plan: null, updatedAt: new Date().toISOString(), attempts: [{ id: 'm1', questionId: 'laser-idea:1', conceptId: 'laser', kind: 'mcq', score: 0, slip: 'inversion', mode: 'practice', at: new Date().toISOString(), ms: 1000 }] })));
+  await page.goto('/exam/mistakes');
+  await expect(page.getByRole('heading', { name: 'أخطأت معنى الإسكان المعكوس' })).toBeVisible();
+  await page.getByRole('button', { name: 'حلّها تاني' }).click();
+  const correct = page.getByRole('button', { name: /يمر فوتون بذرة مثارة|عدد الذرات في المستوى المثار أكبر/ });
+  await correct.click();
+  await expect(page.getByText('إجابة صحيحة', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'ارجع للكراسة' }).click();
+  await expect(page.getByText('مفيش أخطاء مفتوحة.')).toBeVisible();
+});
+
+test('a teacher can make a four-version paper with a key', async ({ page }) => {
+  await page.goto('/exam/paper');
+  await page.getByLabel('عدد النماذج').selectOption('4');
+  await expect(page.locator('.paper')).toHaveCount(5);
+  await expect(page.locator('.paper-table tbody tr')).toHaveCount(4);
+  await noOverflow(page);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('form.sheet')).toBeHidden();
+  await expect(page.locator('.paper').first()).toBeVisible();
+});
+
+test('a reviewer verdict is kept', async ({ page }) => {
+  await page.goto('/exam/bank');
+  await page.getByRole('button', { name: 'سليم' }).first().click();
+  await page.reload();
+  await expect(page.getByRole('status')).toContainText('1/');
+  await noOverflow(page);
+});
