@@ -139,7 +139,7 @@ const checkoutResponse = await fetch(`${base}/api/billing-checkout`, {
   },
   body: JSON.stringify({
     planCode: 'plus_monthly',
-    fullName: 'Fahim Release Check',
+    fullName: 'Rassikhli Release Check',
     phone: '01000000000',
   }),
 });

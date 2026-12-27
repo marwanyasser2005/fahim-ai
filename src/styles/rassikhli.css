@@ -59,3 +59,17 @@ html[lang="en"] .fahim-os .rs-message h1 { font-size: clamp(2rem, 4vw, 4rem); le
     animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
 }
+.rs-practice [role="group"] { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.rs-practice button { border: 1px solid var(--border); border-radius: 12px; padding: .55rem .8rem; min-height: 44px; }
+.rs-practice button[aria-pressed="true"] { background: #5535b8; color: white; }
+.rs-practice [role="status"] { padding: .75rem; background: var(--soft); border-inline-start: 4px solid var(--brand-secondary); }
+@media (max-width: 640px) {
+  .fahim-navigation .fahim-v32-symbol { width: 2.35rem; height: 2.35rem; }
+  .fahim-navigation .fahim-v32-lockup { gap: .4rem; }
+  .fahim-navigation .fahim-v32-copy small { display: none; }
+  .fahim-navigation .fahim-v32-copy strong[lang] { font-size: 1rem; }
+  .fahim-navigation button[aria-pressed].hidden { display: none; }
+}
+@media (min-width: 375px) and (max-width: 640px) {
+  .fahim-navigation .fahim-brand-lockup .fahim-v32-copy { display: grid; }
+}

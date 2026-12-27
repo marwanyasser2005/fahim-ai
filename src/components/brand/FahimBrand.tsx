@@ -17,11 +17,12 @@ export default function FahimBrand({
   onDark = false,
 }: FahimBrandProps) {
   const arabic = language === 'ar';
-  const label = arabic ? 'رسّخلي، افهمها وافتكرها' : 'Rassikhli AI, verified learning';
+  const label = arabic ? 'رسّخلي، افهمها وافتكرها' : 'Rassikhli, learning that sticks';
 
   return (
     <span
       className={`fahim-v32-lockup ${compact ? 'is-compact' : ''} ${onDark ? 'on-dark' : ''} ${className}`.trim()}
+      role="img"
       aria-label={label}
     >
       <span className="fahim-v32-symbol" aria-hidden="true">

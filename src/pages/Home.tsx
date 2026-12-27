@@ -564,6 +564,8 @@ function SectionHeader({
 function ProductPreview({ language }: { language: Language }) {
   const ar = language === "ar";
   const [step, setStep] = useState(0);
+  const [choice, setChoice] = useState<number | null>(null);
+  const answers = ar ? ["تزيد للضعف", "تفضل ثابتة", "تقل للنصف"] : ["Doubles", "Stays the same", "Halves"];
   const steps = [
     {
       ar: "المحاولة",
@@ -584,9 +586,9 @@ function ProductPreview({ language }: { language: Language }) {
       ar: "تدخل رسّخلي",
       en: "Intervention",
       bodyAr:
-        "ماذا يحدث للعجلة إذا زادت القوة والكتلة بالنسبة نفسها؟ فكّر في العلاقة بينهما.",
+        "لو ضاعفنا القوة المحصلة وكتلة الجسم معًا، إيه اللي يحصل للعجلة؟",
       bodyEn:
-        "What happens to acceleration if force and mass increase by the same proportion? Think about their relationship.",
+        "If both net force and mass double, what happens to acceleration?",
     },
     {
       ar: "إعادة المحاولة",
@@ -646,6 +648,25 @@ function ProductPreview({ language }: { language: Language }) {
         </span>
         <h2>{ar ? steps[step].ar : steps[step].en}</h2>
         <p>{ar ? steps[step].bodyAr : steps[step].bodyEn}</p>
+        {step === 2 && (
+          <div className="rs-practice">
+            <div role="group" aria-label={ar ? "اختار إجابة" : "Choose an answer"}>
+              {answers.map((answer, index) => (
+                <button key={index} type="button" aria-pressed={choice === index}
+                  onClick={() => setChoice(index)}>{answer}</button>
+              ))}
+            </div>
+            {choice !== null && (
+              <p role="status">
+                {choice === 1
+                  ? ar ? "صح! العجلة هي القوة المحصلة مقسومة على الكتلة. ٦ ÷ ٢ و١٢ ÷ ٤ بيدّوا نفس النتيجة."
+                    : "Correct! Acceleration is net force divided by mass. Both 6 ÷ 2 and 12 ÷ 4 give 3."
+                  : ar ? "جرّب تاني. اقسم ٦ نيوتن على ٢ كجم، وقارن الناتج بـ ١٢ نيوتن على ٤ كجم."
+                    : "Try again. Compare 6 newtons divided by 2 kg with 12 newtons divided by 4 kg."}
+              </p>
+            )}
+          </div>
+        )}
       </div>
       <footer>
         <button

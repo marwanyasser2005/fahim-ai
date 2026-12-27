@@ -16,3 +16,11 @@ An open book represents the source. The mint fold is the learner’s check mark.
 - Account entry and billing are independent. Verify the server launch entitlement flag and the database grant policy together before enabling paid plans. This release does not change billing.
 - Run `npm run check`, `npm run audit:production` and `npm run test:e2e`. Compare mobile and desktop in Arabic and English. Test roles with isolated staging accounts.
 - No real learner results are implied by the sample. Follow [the pilot protocol](docs/PILOT_PROTOCOL.md) for delayed recall measurements.
+
+## Browser previews
+
+Captured locally with account entry enabled, using the public home route. The mobile views use Arabic at 375 px and English at 390 px.
+
+![Arabic desktop homepage](docs/rassikhli/home-1440.webp)
+
+<img src="docs/rassikhli/home-375.webp" width="320" alt="Arabic light theme" /> <img src="docs/rassikhli/home-390.webp" width="332" alt="English dark theme" />

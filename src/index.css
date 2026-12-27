@@ -1083,7 +1083,6 @@ img[src*="/brand/fahim-icon"] {
   .fahim-navigation nav { height: 4.35rem; padding-inline: .75rem; }
   .fahim-brand-mark { width: 2.75rem; height: 2.75rem; }
   .fahim-brand-mark img { width: 2.25rem; height: 2.25rem; }
-  .fahim-brand-lockup > span:last-child { display: none; }
 }
 .fahim-certificate-award h2 { max-width: 18ch; font-size: clamp(2.2rem,6vw,5.2rem); line-height: 1.28; }
 .fahim-certificate-award h3 { max-width: 24ch; color: var(--nile); font-size: clamp(1.3rem,3vw,2.35rem); line-height: 1.4; }

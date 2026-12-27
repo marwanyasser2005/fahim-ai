@@ -163,11 +163,18 @@ for (const lang of ['ar', 'en']) {
   test('Rassikhli preview and tutor links in ' + lang, async ({ page }) => {
     await fixtures(page, lang);
     await page.goto('/');
+    await expect(page.locator(".fahim-navigation .fahim-v32-symbol img")).toBeVisible();
     await expect(page.locator('.rs-message h1')).toContainText(lang === 'ar' ? 'افهمها' : 'Learn it');
     const steps = page.locator('.hero-story-steps button');
     await steps.nth(1).click();
     await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.hero-story-content h2')).toHaveText(lang === 'ar' ? 'فرضية التشخيص' : 'Hypothesis');
+    await steps.nth(2).click();
+    const choices = page.locator(".rs-practice button");
+    await choices.first().click();
+    await expect(page.locator(".rs-practice [role=status]")).toContainText(lang === "ar" ? "جرّب تاني" : "Try again");
+    await choices.nth(1).click();
+    await expect(page.locator(".rs-practice [role=status]")).toContainText(lang === "ar" ? "صح!" : "Correct!");
     await page.goto('/ask-fahim?source=bookmark');
     await expect(page).toHaveURL(/\/tutor\?source=bookmark/);
   });
