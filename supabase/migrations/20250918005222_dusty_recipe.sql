@@ -16,20 +16,24 @@
 -- Drop the problematic policy
 DROP POLICY IF EXISTS "Admins can manage all users" ON users;
 
--- Recreate admin policy with correct JSON syntax and a non-client-forgeable claim
-CREATE POLICY "Admins can manage all users"
-  ON users
-  FOR ALL
-  TO authenticated
-  USING (
-    COALESCE(
-      (auth.jwt() -> 'app_metadata' ->> 'role')::text,
-      ''
-    ) = 'admin'
-    OR EXISTS (
-      SELECT 1
-      FROM public.user_roles ur
-      JOIN public.roles r ON r.id = ur.role_id
-      WHERE ur.user_id = auth.uid() AND r.key = 'admin'
-    )
-  );
+-- Recreate admin policy with correct JSON syntax and a non-client-forgeable claim.
+-- `user_roles` arrives in a later migration, so a fresh database starts with the
+-- app_metadata check alone.
+DO $$
+BEGIN
+  IF to_regclass('public.user_roles') IS NOT NULL AND to_regclass('public.roles') IS NOT NULL THEN
+    CREATE POLICY "Admins can manage all users" ON users FOR ALL TO authenticated
+      USING (
+        COALESCE((auth.jwt() -> 'app_metadata' ->> 'role')::text, '') = 'admin'
+        OR EXISTS (
+          SELECT 1 FROM public.user_roles ur
+          JOIN public.roles r ON r.id = ur.role_id
+          WHERE ur.user_id = auth.uid() AND r.key = 'admin'
+        )
+      );
+  ELSE
+    CREATE POLICY "Admins can manage all users" ON users FOR ALL TO authenticated
+      USING (COALESCE((auth.jwt() -> 'app_metadata' ->> 'role')::text, '') = 'admin');
+  END IF;
+END;
+$$;
